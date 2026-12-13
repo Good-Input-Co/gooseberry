@@ -1,51 +1,37 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.png">
-    <img src="assets/readme/banner-light.png" alt="Gooseberry: notes, stickies and a planner for a touchscreen Linux desktop" width="100%">
-  </picture>
+  <img src="assets/readme/hero-dec.jpg" alt="A checklist note open over the desktop" width="100%">
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/KDE_Plasma-6.4%2B-1d99f3?style=flat" alt="KDE Plasma 6.4+">
-  <img src="https://img.shields.io/badge/Qt-6.9%2B-41cd52?style=flat" alt="Qt 6.9+">
-  <img src="https://img.shields.io/badge/input-touch_first-f2d98a?style=flat" alt="Touch first">
-  <img src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue?style=flat" alt="License: GPL-2.0-or-later">
-</p>
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/name-dark.png"><img src="assets/readme/name-light.png" alt="Gooseberry" width="388"></picture></h1>
 
-<p align="center">
-  <a href="#install">Install</a> · <a href="#controls">Controls</a> · <a href="docs/README.md">Docs</a> · <a href="#used-in-shuffle">Used in Shuffle</a>
-</p>
-
-<p align="center">
 Notes, stickies and a planner for a touchscreen Linux desktop. Write a thought
 down in one tap, keep it beside the work it belongs to, or put it on the
 planner when it has a time. Nothing asks for a title, a folder or a save first.
+
+<p>
+  <a href="#install"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/pill-install-dark.png"><img src="assets/readme/pill-install-light.png" alt="Install" width="88"></picture></a>
+  <a href="#controls"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/pill-controls-dark.png"><img src="assets/readme/pill-controls-light.png" alt="Controls" width="106"></picture></a>
+  <a href="docs/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/pill-docs-dark.png"><img src="assets/readme/pill-docs-light.png" alt="Docs" width="80"></picture></a>
+  <a href="https://shuffleplasma.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/pill-shuffle-dark.png"><img src="assets/readme/pill-shuffle-light.png" alt="Shuffle for Plasma" width="189"></picture></a>
 </p>
 
-
-<p align="center">
-<b>Gooseberry is Notes in <a href="https://shuffleplasma.com">Shuffle for Plasma</a></b>, a touch-first desktop for KDE Plasma that comes with every free part already set up to work together.
-</p>
-
-
-
-https://github.com/user-attachments/assets/492e9fef-372f-434d-ab93-b7b324e6898b
-
-
+For KDE Plasma 6.4 or newer with Qt 6.9, tested on Plasma 6.8.3. Free and open source.
 
 ## What you get
 
 <table>
-<tr>
-<td width="33%" valign="top"><b>Capture</b><br>New note opens a page with the cursor already in it. It is saved as you type, from the first letter.</td>
-<td width="33%" valign="top"><b>Folders</b><br>Each note is kept in a folder, Inbox unless you choose. Start a folder before any work exists, or give one to a workspace.</td>
-<td width="33%" valign="top"><b>Stuck to the work</b><br>A note can be stuck to a window. Its notes come up over it to type on, move, resize or copy from, and fold into a small dot when you go back to the window.</td>
-</tr>
-<tr>
-<td width="33%" valign="top"><b>Planner</b><br>A note with a time goes on the planner and reminds you. Everything else is an idea, and waits without a date.</td>
-<td width="33%" valign="top"><b>Find</b><br>A note turns up when you search the board, or Search where Tettegouche is installed.</td>
-<td width="33%" valign="top"><b>Never lost</b><br>Nothing asks for a title or a folder first. A removed note goes to the desktop's trash, and Undo brings it back.</td>
-</tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/readme/features/capture-dec.jpg" alt="Capture on a real Shuffle desktop"><br><b>Capture</b><br>New note opens a page with the cursor already in it. It is saved as you type, from the first letter.</td>
+    <td width="50%" valign="top"><b>Folders</b><br>Each note is kept in a folder, Inbox unless you choose. Start a folder before any work exists, or give one to a workspace.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b>Stuck to the work</b><br>A note can be stuck to a window. Its notes come up over it to type on, move, resize or copy from, and fold into a small dot when you go back to the window.</td>
+    <td width="50%" valign="top"><b>Planner</b><br>A note with a time goes on the planner and reminds you. Everything else is an idea, and waits without a date.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/readme/features/find-dec.jpg" alt="Find on a real Shuffle desktop"><br><b>Find</b><br>A note turns up when you search the board, or Search where Tettegouche is installed.</td>
+    <td width="50%" valign="top"><b>Never lost</b><br>Nothing asks for a title or a folder first. A removed note goes to the desktop's trash, and Undo brings it back.</td>
+  </tr>
 </table>
 
 Capture, the board, the planner, folders, notes stuck to windows and notes in
@@ -62,18 +48,32 @@ Search are all built. The idea behind it is in [docs/CONCEPT.md](docs/CONCEPT.md
 
 ## Controls
 
-| Task | Touch | Keyboard |
-| --- | --- | --- |
-| Capture a note | Hold Gooseberry, then tap New note | None yet |
-| Put the note away | Tap its close button | `Esc` |
-| Open the board | Tap Gooseberry, or hold it and tap All notes | None yet |
-| Set a reminder | Tap Remind | None yet |
-| Bring up a window's notes | Tap the window's notes dot | None yet |
-| Copy words from a note | Hold a word | `Ctrl+C` |
+<table>
+  <tr><th>Task</th><th>Touch</th><th>Keyboard</th></tr>
+  <tr><td><b>Capture a note</b></td><td>Hold Gooseberry, then tap New note</td><td>None yet</td></tr>
+  <tr><td><b>Put the note away</b></td><td>Tap its close button</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/key-esc-dark.png"><img src="assets/readme/key-esc-light.png" alt="Esc" width="33" height="22"></picture></td></tr>
+  <tr><td><b>Open the board</b></td><td>Tap Gooseberry, or hold it and tap All notes</td><td>None yet</td></tr>
+  <tr><td><b>Set a reminder</b></td><td>Tap Remind</td><td>None yet</td></tr>
+  <tr><td><b>Bring up a window's notes</b></td><td>Tap the window's notes dot</td><td>None yet</td></tr>
+  <tr><td><b>Copy words from a note</b></td><td>Hold a word</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/key-ctrl-c-dark.png"><img src="assets/readme/key-ctrl-c-light.png" alt="Ctrl+C" width="47" height="22"></picture></td></tr>
+</table>
 
 Every tap and key, and what happens, is in [docs/INPUT.md](docs/INPUT.md).
 
 ## Install
+
+**Quick start** for Arch Linux or CachyOS with Plasma 6.4 or newer, in Konsole:
+
+```bash
+sudo pacman -Syu
+git clone https://github.com/Good-Input-Co/gooseberry.git
+cd gooseberry && ./install.sh
+```
+
+Gooseberry starts by itself from your next sign-in. Every step, explained, is below.
+
+<details>
+<summary>Step by step</summary>
 
 These steps are for Arch Linux or CachyOS running KDE Plasma 6.4 or newer.
 Gooseberry is built on your computer from this page's code, so you type a few
@@ -181,6 +181,8 @@ its notes folder keeps the name `Gooseberry`.
 
 </details>
 
+</details>
+
 ## For developers
 
 <details>
@@ -201,15 +203,19 @@ and runs the tests.
 
 </details>
 
-## Used in Shuffle
+## Part of Shuffle
 
-[Shuffle](https://shuffleplasma.com), a touch-first desktop built on KDE
-Plasma, includes Gooseberry as its Notes. Its other open-source components are
-[Kadunce](https://github.com/Good-Input-Co/kadunce),
-[Tettegouche](https://github.com/Good-Input-Co/tettegouche),
-[Temperance](https://github.com/Good-Input-Co/temperance),
-[Shuffle Keyboard](https://github.com/Good-Input-Co/shuffle-keyboard) and
-[Split Rock](https://github.com/Good-Input-Co/split-rock).
+Gooseberry works on its own. Shuffle calls it Notes.
+[Shuffle for Plasma](https://shuffleplasma.com) is a touch-first desktop with
+the parts already set up to work together.
+
+<p align="center">
+<a href="https://github.com/Good-Input-Co/kadunce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-kadunce-dark.png"><img src="assets/readme/dock-kadunce-light.png" alt="Kadunce" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/tettegouche"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-tettegouche-dark.png"><img src="assets/readme/dock-tettegouche-light.png" alt="Tettegouche" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/temperance"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-temperance-dark.png"><img src="assets/readme/dock-temperance-light.png" alt="Temperance" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/gooseberry"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-gooseberry-dark.png"><img src="assets/readme/dock-gooseberry-light.png" alt="Gooseberry" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/split-rock"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-split-rock-dark.png"><img src="assets/readme/dock-split-rock-light.png" alt="Split Rock" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/shuffle-keyboard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-shuffle-keyboard-dark.png"><img src="assets/readme/dock-shuffle-keyboard-light.png" alt="Shuffle Keyboard" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/output-browser"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-output-dark.png"><img src="assets/readme/dock-output-light.png" alt="Output Browser" width="112"></picture></a>
+</p>
+
+## Help and bugs
+
+Report a bug in this repository's [Issues](../../issues).
 
 ## License
 
@@ -218,4 +224,4 @@ Gooseberry is licensed under GPL-2.0-or-later. See [LICENSE](LICENSE).
 The project names and marks are not covered by that licence. See
 [TRADEMARKS.md](TRADEMARKS.md).
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/good-input-white.png"><img src="assets/readme/good-input-ink.png" alt="Good Input" width="140"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/good-input-white.png"><img src="assets/readme/good-input-ink.png" alt="Good Input" width="140"></picture><br><i>Good software starts with good input.</i></p>
