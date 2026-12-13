@@ -14,7 +14,8 @@ Row {
 
     signal noteDropped(string id, date day)
     // The mock-up's mark for what is planned.
-    readonly property color mark: "#F2A65A"
+    // The planned mark: one yellow, its shade picked by the ground.
+    readonly property color mark: Kirigami.Theme.backgroundColor.hslLightness < 0.5 ? "#F5B83D" : "#9A6700"
 
     spacing: 6
 

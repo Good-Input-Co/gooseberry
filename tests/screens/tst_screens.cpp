@@ -17,6 +17,7 @@
 #include <QClipboard>
 #include <algorithm>
 #include <QGuiApplication>
+#include <QPalette>
 #include <QLocale>
 #include <QPointingDevice>
 #include <QColor>
@@ -2262,7 +2263,9 @@ private Q_SLOTS:
         QVERIFY(itemNamed(doneRow, QStringLiteral("planTitle"))->property("font").value<QFont>().strikeOut());
         QCOMPARE(nextRow->property("border").value<QObject *>()->property("width").toReal(), 1.0);
         QCOMPARE(eveningRow->property("border").value<QObject *>()->property("width").toReal(), 0.0);
-        QCOMPARE(itemNamed(nextRow, QStringLiteral("planTime"))->property("color").value<QColor>(), QColor(QStringLiteral("#F2A65A")));
+        const bool darkGround = QGuiApplication::palette().color(QPalette::Window).lightnessF() < 0.5;
+        QCOMPARE(itemNamed(nextRow, QStringLiteral("planTime"))->property("color").value<QColor>(),
+                 QColor(darkGround ? QStringLiteral("#F5B83D") : QStringLiteral("#9A6700")));
 
         // Ideas beside it: no note with a time among them; the checklist as
         // its heading and items.
