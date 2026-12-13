@@ -22,14 +22,14 @@ For KDE Plasma 6.4 or newer with Qt 6.9, tested on Plasma 6.8.3. Free and open s
 <table>
   <tr>
     <td width="50%" valign="top"><img src="assets/readme/features/capture-dec.jpg" alt="Capture on a real Shuffle desktop"><br><b>Capture</b><br>New note opens a page with the cursor already in it. It is saved as you type, from the first letter.</td>
-    <td width="50%" valign="top"><b>Folders</b><br>Each note is kept in a folder, Inbox unless you choose. Start a folder before any work exists, or give one to a workspace.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><b>Stuck to the work</b><br>A note can be stuck to a window. Its notes come up over it to type on, move, resize or copy from, and fold into a small dot when you go back to the window.</td>
-    <td width="50%" valign="top"><b>Planner</b><br>A note with a time goes on the planner and reminds you. Everything else is an idea, and waits without a date.</td>
-  </tr>
-  <tr>
     <td width="50%" valign="top"><img src="assets/readme/features/find-dec.jpg" alt="Find on a real Shuffle desktop"><br><b>Find</b><br>A note turns up when you search the board, or Search where Tettegouche is installed.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b>Folders</b><br>Each note is kept in a folder, Inbox unless you choose. Start a folder before any work exists, or give one to a workspace.</td>
+    <td width="50%" valign="top"><b>Stuck to the work</b><br>A note can be stuck to a window. Its notes come up over it to type on, move, resize or copy from, and fold into a small dot when you go back to the window.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b>Planner</b><br>A note with a time goes on the planner and reminds you. Everything else is an idea, and waits without a date.</td>
     <td width="50%" valign="top"><b>Never lost</b><br>Nothing asks for a title or a folder first. A removed note goes to the desktop's trash, and Undo brings it back.</td>
   </tr>
 </table>
