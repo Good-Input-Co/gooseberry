@@ -117,7 +117,7 @@ history.
 
 ```bash
 cd ~
-git clone https://github.com/carlsonjm/gooseberry.git
+git clone https://github.com/Good-Input-Co/gooseberry.git
 cd gooseberry
 ```
 
@@ -205,11 +205,11 @@ and runs the tests.
 
 [Shuffle](https://shuffleplasma.com), a touch-first desktop built on KDE
 Plasma, includes Gooseberry as its Notes. Its other open-source components are
-[Kadunce](https://github.com/carlsonjm/kadunce),
-[Tettegouche](https://github.com/carlsonjm/tettegouche),
-[Temperance](https://github.com/carlsonjm/temperance),
-[Shuffle Keyboard](https://github.com/carlsonjm/shuffle-keyboard) and
-[Split Rock](https://github.com/carlsonjm/split-rock).
+[Kadunce](https://github.com/Good-Input-Co/kadunce),
+[Tettegouche](https://github.com/Good-Input-Co/tettegouche),
+[Temperance](https://github.com/Good-Input-Co/temperance),
+[Shuffle Keyboard](https://github.com/Good-Input-Co/shuffle-keyboard) and
+[Split Rock](https://github.com/Good-Input-Co/split-rock).
 
 ## License
 
