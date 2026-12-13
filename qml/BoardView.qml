@@ -217,11 +217,38 @@ Item {
                 onTextChanged: board.notes.search = text
                 // Enter with words no note has starts a note with them.
                 onAccepted: board.startFromSearch()
-                background: Rectangle {
-                    radius: height / 2
-                    color: Qt.alpha(Kirigami.Theme.textColor, 0.09)
-                    border.width: search.activeFocus ? 1 : 0
-                    border.color: Kirigami.Theme.focusColor
+                // The suite's field face (Itasca 2.0): a sunk well, a step
+                // below the ground, dark along its top edge and catching the
+                // light along its bottom. It stays the same well while it
+                // holds the keys; no ring.
+                background: Item {
+                    id: well
+                    readonly property bool darkGround: Kirigami.Theme.backgroundColor.hslLightness < 0.5
+                    readonly property color ink: Kirigami.Theme.textColor
+                    readonly property color fill: darkGround
+                        ? Qt.tint(Kirigami.Theme.backgroundColor, Qt.rgba(0, 0, 0, wellHover.hovered && !search.activeFocus ? 0.30 : 0.36))
+                        : Qt.tint(Kirigami.Theme.backgroundColor, Qt.rgba(ink.r, ink.g, ink.b, wellHover.hovered && !search.activeFocus ? 0.07 : 0.05))
+                    HoverHandler { id: wellHover; cursorShape: Qt.IBeamCursor }
+                    // Bottom line, then top line, then the face between them.
+                    Rectangle {
+                        anchors.fill: parent
+                        radius: height / 2
+                        color: Qt.tint(well.fill, well.darkGround ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(1, 1, 1, 0.9))
+                    }
+                    Rectangle {
+                        anchors.fill: parent
+                        anchors.bottomMargin: 1
+                        radius: height / 2
+                        color: Qt.tint(well.fill, well.darkGround ? Qt.rgba(0, 0, 0, 0.5) : Qt.rgba(0, 0, 0, 0.10))
+                    }
+                    Rectangle {
+                        objectName: "searchFace"
+                        anchors.fill: parent
+                        anchors.topMargin: 1
+                        anchors.bottomMargin: 1
+                        radius: height / 2
+                        color: well.fill
+                    }
                     Kirigami.Icon {
                         anchors.left: parent.left
                         anchors.leftMargin: 20
@@ -229,7 +256,7 @@ Item {
                         implicitWidth: 20
                         implicitHeight: 20
                         source: Qt.resolvedUrl("icons/lucide/search.svg")
-                        color: Kirigami.Theme.disabledTextColor
+                        color: search.activeFocus || search.text.length > 0 ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
                         isMask: true
                     }
                 }
@@ -682,7 +709,7 @@ Item {
     }
 
     // New note floats in the board's corner, in reach while the list
-    // scrolls: the main button, a 40 round key with only a plus (Itasca 2.0).
+    // scrolls: the main button, drawn 36 round in a 44 touch target, with only a plus (Itasca 2.0).
     // Ghost White on dark, the ink on light; its words are its name.
     QQC2.AbstractButton {
         id: newNote
@@ -691,8 +718,8 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 24
-        implicitWidth: 40
-        implicitHeight: 40
+        implicitWidth: 44
+        implicitHeight: 44
         visible: board.carrying === null
         enabled: !board.shell.store.readOnly
         focusPolicy: Qt.NoFocus
@@ -706,14 +733,16 @@ Item {
         background: Item {
             // Its only line: one pixel darker along the bottom.
             Rectangle {
-                anchors.fill: parent
+                anchors.centerIn: parent
+                width: 36; height: 36
                 radius: height / 2
                 color: Qt.tint(newNote.faceColor, Qt.rgba(0, 0, 0, 0.16))
             }
             Rectangle {
                 objectName: "face"
-                anchors.fill: parent
-                anchors.bottomMargin: 1
+                anchors.centerIn: parent
+                anchors.verticalCenterOffset: -0.5
+                width: 36; height: 35
                 radius: height / 2
                 // The one hover wash, in the mark's colour.
                 color: newNote.down ? Qt.tint(newNote.faceColor, Qt.rgba(newNote.markColor.r, newNote.markColor.g, newNote.markColor.b, 0.16))

@@ -2015,10 +2015,10 @@ private Q_SLOTS:
         const QPointF corner = newNote->mapToScene({newNote->width(), newNote->height()});
         QCOMPARE(corner.x(), board->width() - 24);
         QCOMPARE(corner.y(), board->height() - 24);
-        // A 40 round key with no words and no ring; under the pointer its
+        // A 44 touch target drawn as a 36 round key with no words and no ring; under the pointer its
         // face takes the one hover wash.
-        QCOMPARE(newNote->width(), 40.0);
-        QCOMPARE(newNote->height(), 40.0);
+        QCOMPARE(newNote->width(), 44.0);
+        QCOMPARE(newNote->height(), 44.0);
         QVERIFY(!itemNamed(newNote, QStringLiteral("ring")));
         QQuickItem *face = itemNamed(newNote, QStringLiteral("face"));
         QVERIFY(face);
