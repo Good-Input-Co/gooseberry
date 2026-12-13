@@ -681,22 +681,56 @@ Item {
         }
     }
 
-    // New note floats in the board's corner, in the highlight colour, in
-    // reach while the list scrolls.
-    Pill {
+    // New note floats in the board's corner, in reach while the list
+    // scrolls: the main button, a 44 round key with only a plus (Itasca 2.0).
+    // Ghost White on dark, the ink on light; its words are its name.
+    QQC2.AbstractButton {
+        id: newNote
         objectName: "newNote"
         z: 1
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 24
-        implicitHeight: 56
-        tall: true
-        accent: true
+        implicitWidth: 44
+        implicitHeight: 44
         visible: board.carrying === null
-        text: i18n("New note")
-        iconName: Qt.resolvedUrl("icons/suite/shuffle-add.svg")
         enabled: !board.shell.store.readOnly
+        focusPolicy: Qt.NoFocus
+        hoverEnabled: true
+        text: i18n("New note")
+        Accessible.name: text
+        readonly property bool darkGround: Kirigami.Theme.backgroundColor.hslLightness < 0.5
+        readonly property color faceColor: darkGround ? "#F8F8FF" : Kirigami.Theme.textColor
+        readonly property color markColor: darkGround ? "#141414" : Kirigami.Theme.backgroundColor
         onClicked: board.shell.newNoteIn(board.searching ? "inbox" : board.notes.place)
+        background: Item {
+            // Its only line: one pixel darker along the bottom.
+            Rectangle {
+                anchors.fill: parent
+                radius: height / 2
+                color: Qt.tint(newNote.faceColor, Qt.rgba(0, 0, 0, 0.16))
+            }
+            Rectangle {
+                objectName: "face"
+                anchors.fill: parent
+                anchors.bottomMargin: 1
+                radius: height / 2
+                // The one hover wash, in the mark's colour.
+                color: newNote.down ? Qt.tint(newNote.faceColor, Qt.rgba(newNote.markColor.r, newNote.markColor.g, newNote.markColor.b, 0.16))
+                    : newNote.hovered ? Qt.tint(newNote.faceColor, Qt.rgba(newNote.markColor.r, newNote.markColor.g, newNote.markColor.b, 0.08))
+                    : newNote.faceColor
+            }
+        }
+        contentItem: Item {
+            Kirigami.Icon {
+                anchors.centerIn: parent
+                implicitWidth: 20
+                implicitHeight: 20
+                source: Qt.resolvedUrl("icons/suite/shuffle-add.svg")
+                isMask: true
+                color: newNote.markColor
+            }
+        }
     }
 
     // The trash, shown only while a note is carried.
