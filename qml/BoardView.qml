@@ -682,7 +682,7 @@ Item {
     }
 
     // New note floats in the board's corner, in reach while the list
-    // scrolls: the main button, a 44 round key with only a plus (Itasca 2.0).
+    // scrolls: the main button, a 40 round key with only a plus (Itasca 2.0).
     // Ghost White on dark, the ink on light; its words are its name.
     QQC2.AbstractButton {
         id: newNote
@@ -691,8 +691,8 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 24
-        implicitWidth: 44
-        implicitHeight: 44
+        implicitWidth: 40
+        implicitHeight: 40
         visible: board.carrying === null
         enabled: !board.shell.store.readOnly
         focusPolicy: Qt.NoFocus
@@ -724,8 +724,8 @@ Item {
         contentItem: Item {
             Kirigami.Icon {
                 anchors.centerIn: parent
-                implicitWidth: 20
-                implicitHeight: 20
+                implicitWidth: 16
+                implicitHeight: 16
                 source: Qt.resolvedUrl("icons/suite/shuffle-add.svg")
                 isMask: true
                 color: newNote.markColor
