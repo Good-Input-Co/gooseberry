@@ -17,6 +17,7 @@
 #include <QClipboard>
 #include <algorithm>
 #include <QGuiApplication>
+#include <QPalette>
 #include <QLocale>
 #include <QPointingDevice>
 #include <QColor>
@@ -2014,12 +2015,16 @@ private Q_SLOTS:
         const QPointF corner = newNote->mapToScene({newNote->width(), newNote->height()});
         QCOMPARE(corner.x(), board->width() - 24);
         QCOMPARE(corner.y(), board->height() - 24);
-        // Under the pointer it lights, with a ring round it.
-        QQuickItem *ring = itemNamed(newNote, QStringLiteral("ring"));
-        QVERIFY(ring);
-        QCOMPARE(ring->opacity(), 0.0);
+        // A 44 touch target drawn as a 36 round key with no words and no ring; under the pointer its
+        // face takes the one hover wash.
+        QCOMPARE(newNote->width(), 44.0);
+        QCOMPARE(newNote->height(), 44.0);
+        QVERIFY(!itemNamed(newNote, QStringLiteral("ring")));
+        QQuickItem *face = itemNamed(newNote, QStringLiteral("face"));
+        QVERIFY(face);
+        const QColor resting = face->property("color").value<QColor>();
         QTest::mouseMove(board, newNote->mapToScene({newNote->width() / 2, newNote->height() / 2}).toPoint());
-        QTRY_COMPARE(ring->opacity(), 1.0);
+        QTRY_VERIFY(face->property("color").value<QColor>() != resting);
         tap(board, newNote);
         QCOMPARE(shell.newIn, QStringLiteral("window:SpreadGesture.qml"));
 
@@ -2262,7 +2267,9 @@ private Q_SLOTS:
         QVERIFY(itemNamed(doneRow, QStringLiteral("planTitle"))->property("font").value<QFont>().strikeOut());
         QCOMPARE(nextRow->property("border").value<QObject *>()->property("width").toReal(), 1.0);
         QCOMPARE(eveningRow->property("border").value<QObject *>()->property("width").toReal(), 0.0);
-        QCOMPARE(itemNamed(nextRow, QStringLiteral("planTime"))->property("color").value<QColor>(), QColor(QStringLiteral("#F2A65A")));
+        const bool darkGround = QGuiApplication::palette().color(QPalette::Window).lightnessF() < 0.5;
+        QCOMPARE(itemNamed(nextRow, QStringLiteral("planTime"))->property("color").value<QColor>(),
+                 QColor(darkGround ? QStringLiteral("#F5B83D") : QStringLiteral("#9A6700")));
 
         // Ideas beside it: no note with a time among them; the checklist as
         // its heading and items.

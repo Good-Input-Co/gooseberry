@@ -13,7 +13,8 @@ QQC2.ScrollView {
 
     required property QtObject shell
     readonly property QtObject planner: shell.planner
-    readonly property color mark: "#F2A65A"
+    // The planned mark: one yellow, its shade picked by the ground.
+    readonly property color mark: Kirigami.Theme.backgroundColor.hslLightness < 0.5 ? "#F5B83D" : "#9A6700"
     // The desktop's short time, to the minute.
     readonly property string timeFormat: Qt.locale().timeFormat(Locale.ShortFormat).replace(/[:.]ss/, "")
 
