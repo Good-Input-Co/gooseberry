@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/hero-live.jpg" alt="A checklist note open on the desktop" width="100%">
+  <img src="assets/readme/hero-krita.jpg" alt="A sticky note open over Krita" width="100%">
 </p>
 
 <h1><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/name-dark.png"><img src="assets/readme/name-light.png" alt="Gooseberry" width="388"></picture></h1>
