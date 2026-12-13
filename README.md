@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/hero-dec.jpg" alt="A checklist note open over the desktop" width="100%">
+  <img src="assets/readme/hero-live.jpg" alt="A checklist note open on the desktop" width="100%">
 </p>
 
 <h1><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/name-dark.png"><img src="assets/readme/name-light.png" alt="Gooseberry" width="388"></picture></h1>
@@ -21,8 +21,8 @@ For KDE Plasma 6.4 or newer with Qt 6.9, tested on Plasma 6.8.3. Free and open s
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="assets/readme/features/capture-dec.jpg" alt="Capture on a real Shuffle desktop"><br><b>Capture</b><br>New note opens a page with the cursor already in it. It is saved as you type, from the first letter.</td>
-    <td width="50%" valign="top"><img src="assets/readme/features/find-dec.jpg" alt="Find on a real Shuffle desktop"><br><b>Find</b><br>A note turns up when you search the board, or Search where Tettegouche is installed.</td>
+    <td width="50%" valign="top"><img src="assets/readme/features/capture-live.jpg" alt="A new note with the cursor already in it"><br><b>Capture</b><br>New note opens a page with the cursor already in it. It is saved as you type, from the first letter.</td>
+    <td width="50%" valign="top"><img src="assets/readme/features/find-live.jpg" alt="Notes listed in Search"><br><b>Find</b><br>A note turns up when you search the board, or Search where Tettegouche is installed.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><b>Folders</b><br>Each note is kept in a folder, Inbox unless you choose. Start a folder before any work exists, or give one to a workspace.</td>
