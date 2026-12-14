@@ -214,6 +214,9 @@ Item {
                 Layout.fillWidth: true
                 implicitHeight: 56
                 placeholderText: i18n("Find or start a note")
+                // The hint at the small grey words' strength, not the
+                // style's faint placeholder.
+                placeholderTextColor: board.quietText
                 Accessible.name: i18n("Find or start a note")
                 font.pixelSize: 20
                 font.weight: Font.Medium
