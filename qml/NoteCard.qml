@@ -11,6 +11,11 @@ import org.kde.kirigami as Kirigami
 // Held, it lifts, to be carried to a folder, a day or the trash.
 Rectangle {
     id: card
+    // Small grey words: the text colour at the suite's secondary step (75%
+    // on Light, 66% on Dark), which keeps 4.5 to 1 where the theme's
+    // disabled colour fell to 2.9 to 1.
+    readonly property color quietText: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b,
+        Kirigami.Theme.textColor.hslLightness < 0.5 ? 0.75 : 0.66)
 
     required property string noteId
     required property string text
@@ -165,7 +170,7 @@ Rectangle {
                 textFormat: Text.StyledText
                 elide: Text.ElideRight
                 font.pixelSize: 12
-                color: Kirigami.Theme.disabledTextColor
+                color: card.quietText
             }
 
             QQC2.Label {
@@ -187,7 +192,7 @@ Rectangle {
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
                 font.pixelSize: 12
-                color: Kirigami.Theme.disabledTextColor
+                color: card.quietText
             }
         }
 
@@ -206,7 +211,7 @@ Rectangle {
                 textFormat: Text.PlainText
                 elide: Text.ElideLeft
                 font.pixelSize: 12
-                color: Kirigami.Theme.disabledTextColor
+                color: card.quietText
             }
             QQC2.Label {
                 objectName: "when"
@@ -216,7 +221,7 @@ Rectangle {
                 text: card.when
                 textFormat: Text.PlainText
                 font.pixelSize: 12
-                color: Kirigami.Theme.disabledTextColor
+                color: card.quietText
             }
         }
 

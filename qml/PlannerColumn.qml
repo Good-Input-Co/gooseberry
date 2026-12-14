@@ -10,6 +10,11 @@ import org.kde.kirigami as Kirigami
 // at its end marks it done, or not.
 QQC2.ScrollView {
     id: column
+    // Small grey words: the text colour at the suite's secondary step (75%
+    // on Light, 66% on Dark), which keeps 4.5 to 1 where the theme's
+    // disabled colour fell to 2.9 to 1.
+    readonly property color quietText: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b,
+        Kirigami.Theme.textColor.hslLightness < 0.5 ? 0.75 : 0.66)
 
     required property QtObject shell
     readonly property QtObject planner: shell.planner
@@ -48,7 +53,7 @@ QQC2.ScrollView {
                     font.pixelSize: 13
                     font.weight: Font.ExtraBold
                     font.letterSpacing: 0.8
-                    color: Kirigami.Theme.disabledTextColor
+                    color: column.quietText
                     Accessible.role: Accessible.Heading
                 }
 
@@ -63,7 +68,7 @@ QQC2.ScrollView {
                     rightPadding: 16
                     wrapMode: Text.Wrap
                     font.pixelSize: 14
-                    color: Kirigami.Theme.disabledTextColor
+                    color: column.quietText
                     text: dayBlock.modelData.today
                         ? i18n("Nothing planned for today. Drag a note onto a day above to plan it.")
                         : i18n("Nothing planned for this day. Drag a note onto a day above to plan it.")
@@ -113,7 +118,7 @@ QQC2.ScrollView {
                                     : Qt.locale().toString(row.modelData.time, column.timeFormat)
                                 font.pixelSize: 13
                                 font.weight: row.modelData.next ? Font.ExtraBold : Font.Bold
-                                color: row.modelData.next ? column.mark : Kirigami.Theme.disabledTextColor
+                                color: row.modelData.next ? column.mark : column.quietText
                             }
 
                             ColumnLayout {

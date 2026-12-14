@@ -11,6 +11,11 @@ import org.kde.kirigami as Kirigami
 // fills its own window, and the quick-note card when the card grows.
 Item {
     id: board
+    // Small grey words: the text colour at the suite's secondary step (75%
+    // on Light, 66% on Dark), which keeps 4.5 to 1 where the theme's
+    // disabled colour fell to 2.9 to 1.
+    readonly property color quietText: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b,
+        Kirigami.Theme.textColor.hslLightness < 0.5 ? 0.75 : 0.66)
 
     required property QtObject shell
     readonly property QtObject notes: shell.notes
@@ -220,14 +225,16 @@ Item {
                 // The suite's field face (Itasca 2.0): a sunk well, a step
                 // below the ground, dark along its top edge and catching the
                 // light along its bottom. It stays the same well while it
-                // holds the keys; no ring.
+                // holds the keys; no ring. On Light the well is a clear step
+                // darker than the page, so it reads as a field, not only an
+                // outline.
                 background: Item {
                     id: well
                     readonly property bool darkGround: Kirigami.Theme.backgroundColor.hslLightness < 0.5
                     readonly property color ink: Kirigami.Theme.textColor
                     readonly property color fill: darkGround
                         ? Qt.tint(Kirigami.Theme.backgroundColor, Qt.rgba(0, 0, 0, wellHover.hovered && !search.activeFocus ? 0.30 : 0.36))
-                        : Qt.tint(Kirigami.Theme.backgroundColor, Qt.rgba(ink.r, ink.g, ink.b, wellHover.hovered && !search.activeFocus ? 0.07 : 0.05))
+                        : Qt.tint(Kirigami.Theme.backgroundColor, Qt.rgba(ink.r, ink.g, ink.b, wellHover.hovered && !search.activeFocus ? 0.12 : 0.09))
                     HoverHandler { id: wellHover; cursorShape: Qt.IBeamCursor }
                     // Bottom line, then top line, then the face between them.
                     Rectangle {
@@ -373,7 +380,7 @@ Item {
                                     font.pixelSize: 13
                                     font.weight: Font.DemiBold
                                     color: placeButton.current ? Kirigami.Theme.textColor
-                                         : placeButton.quiet ? Kirigami.Theme.disabledTextColor
+                                         : placeButton.quiet ? board.quietText
                                          : Qt.alpha(Kirigami.Theme.textColor, 0.72)
                                 }
                                 QQC2.Label {
@@ -381,7 +388,7 @@ Item {
                                     visible: placeButton.count > 0 && placeButton.key !== "today"
                                     font.pixelSize: 12
                                     font.weight: Font.DemiBold
-                                    color: Kirigami.Theme.disabledTextColor
+                                    color: board.quietText
                                 }
                             }
                         }
@@ -411,7 +418,7 @@ Item {
                     QQC2.Label {
                         font.pixelSize: 13
                         font.weight: Font.DemiBold
-                        color: Kirigami.Theme.disabledTextColor
+                        color: board.quietText
                         text: {
                             if (board.searching) return i18n("Search");
                             const place = board.notes.place;
@@ -545,7 +552,7 @@ Item {
                         font.pixelSize: 13
                         font.weight: Font.ExtraBold
                         font.letterSpacing: 0.8
-                        color: Kirigami.Theme.disabledTextColor
+                        color: board.quietText
                         Accessible.role: Accessible.Heading
                     }
 
@@ -595,7 +602,7 @@ Item {
                                 text: i18nc("the Enter key", "Enter")
                                 font.pixelSize: 12
                                 font.weight: Font.DemiBold
-                                color: Kirigami.Theme.disabledTextColor
+                                color: board.quietText
                             }
                         }
                     }
