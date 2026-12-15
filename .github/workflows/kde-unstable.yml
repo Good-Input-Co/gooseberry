@@ -1,7 +1,7 @@
 name: Next Plasma (kde-unstable)
 
 # Builds and checks Gooseberry against the next Plasma before it ships, from
-# Arch Linux's kde-unstable repository, with the same ./verify.sh as Arch
+# Arch Linux's kde-unstable repository, with the same tests/verify.sh as Arch
 # current. A red run here is an early warning about the coming release, not a
 # failure of the released one.
 on:
@@ -52,9 +52,9 @@ jobs:
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Run ./verify.sh
+      - name: Run tests/verify.sh
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          dbus-run-session -- ./verify.sh
+          dbus-run-session -- tests/verify.sh

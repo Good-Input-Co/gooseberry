@@ -4,7 +4,7 @@ What the automated checks prove, and what only a person on a touchscreen can.
 
 ## Automated
 
-`./verify.sh` runs them all: the public text check, the check that every word
+`tests/verify.sh` runs them all: the public text check, the check that every word
 shown asks the `gooseberry` catalog (`tools/messages.py`), the build, then
 every test.
 
