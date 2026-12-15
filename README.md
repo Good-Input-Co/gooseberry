@@ -29,7 +29,7 @@ For KDE Plasma 6.4 or newer with Qt 6.9, tested on Plasma 6.8.3. Free and open s
     <td width="50%" valign="top"><b>Stuck to the work</b><br>A note can be stuck to a window. Its notes come up over it to type on, move, resize or copy from, and fold into a small dot when you go back to the window.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><b>Planner</b><br>A note with a time goes on the planner and reminds you. Everything else is an idea, and waits without a date.</td>
+    <td width="50%" valign="top"><img src="assets/readme/features/planner-1215.jpg" alt="The board with today's planner beside the ideas that need no date"><br><b>Planner</b><br>A note with a time goes on the planner and reminds you. Everything else is an idea, and waits without a date.</td>
     <td width="50%" valign="top"><b>Never lost</b><br>Nothing asks for a title or a folder first. A removed note goes to the desktop's trash, and Undo brings it back.</td>
   </tr>
 </table>
