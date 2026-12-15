@@ -43,9 +43,9 @@ jobs:
       - name: Record the KDE and Qt versions checked
         run: pacman -Q qt6-base qt6-declarative extra-cmake-modules kirigami layer-shell-qt plasma-workspace
 
-      - name: Run ./verify.sh
+      - name: Run tests/verify.sh
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          dbus-run-session -- ./verify.sh
+          dbus-run-session -- tests/verify.sh

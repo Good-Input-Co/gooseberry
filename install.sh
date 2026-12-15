@@ -5,7 +5,7 @@ project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 build_dir="${project_root}/build"
 
 cmake -S "${project_root}" -B "${build_dir}" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=/usr >/dev/null
-GOOSEBERRY_BUILD_DIR="${build_dir}" "${project_root}/verify.sh"
+GOOSEBERRY_BUILD_DIR="${build_dir}" "${project_root}/tests/verify.sh"
 # Shuffle's install key, where it is set up, installs with no password: the
 # build is laid out here with this account's own rights, and a root-owned helper
 # takes the files as a stream and puts only Gooseberry's own in place.

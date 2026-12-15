@@ -189,7 +189,7 @@ its notes folder keeps the name `Gooseberry`.
 <summary>Working in this repository</summary>
 
 Read [AGENTS.md](AGENTS.md) before working here. The documentation index is
-[docs/README.md](docs/README.md). Run `./verify.sh` before proposing a change:
+[docs/README.md](docs/README.md). Run `tests/verify.sh` before proposing a change:
 it checks public text and that every on-screen word can be translated, builds,
 and runs the tests.
 
@@ -222,6 +222,6 @@ Report a bug in this repository's [Issues](../../issues).
 Gooseberry is licensed under GPL-2.0-or-later. See [LICENSE](LICENSE).
 
 The project names and marks are not covered by that licence. See
-[TRADEMARKS.md](TRADEMARKS.md).
+[docs/TRADEMARKS.md](docs/TRADEMARKS.md).
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/good-input-white.png"><img src="assets/readme/good-input-ink.png" alt="Good Input" width="140"></picture><br><i>Good software starts with good input.</i></p>
