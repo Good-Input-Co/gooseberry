@@ -11,6 +11,9 @@ For every task, read only this startup set, in order:
    out, say that the suite plan was unavailable rather than inventing an
    order.
 
+For anything a person sees, read the suite's visual language, Itasca, first:
+`../kadunce/docs/ITASCA-VISUAL-LANGUAGE.md` in the Kadunce checkout beside this one.
+
 Then open only the documents the work touches; `docs/README.md` routes each
 subject to its document. Before proposing an approach, check
 `docs/DECISIONS.md` for one that was already rejected. What Gooseberry does not
