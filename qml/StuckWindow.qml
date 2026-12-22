@@ -472,11 +472,13 @@ Window {
                 restoreMode: Binding.RestoreNone
             }
 
+            // Itasca casts no shadow: one dark hairline round the note keeps
+            // its edge over light and dark windows alike.
             Rectangle {
                 anchors.fill: parent
-                anchors.topMargin: 3
+                anchors.margins: -1
                 z: -1
-                radius: parent.radius
+                radius: parent.radius + 1
                 color: "#33000000"
             }
 
@@ -993,8 +995,8 @@ Window {
     }
 
     // The notes folded: a dot in the top note's colour with the count in it
-    // when there are several, as in the title bar, and the notes' own shadow,
-    // so it reads over light and dark windows alike. A tap opens the notes.
+    // when there are several, as in the title bar, ringed in the notes' own
+    // dark hairline, so it reads over light and dark windows alike. A tap opens the notes.
     Item {
         id: dot
 
@@ -1021,10 +1023,9 @@ Window {
 
         Rectangle {
             anchors.centerIn: parent
-            anchors.verticalCenterOffset: 2
-            width: 18
-            height: 18
-            radius: 9
+            width: 20
+            height: 20
+            radius: 10
             color: "#33000000"
         }
 
