@@ -63,6 +63,7 @@ QQC2.AbstractButton {
             }
             QQC2.Label {
                 visible: button.showText
+                textFormat: Text.PlainText
                 text: button.text
                 font.pixelSize: 13
                 font.weight: Font.DemiBold

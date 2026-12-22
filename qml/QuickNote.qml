@@ -400,6 +400,7 @@ Item {
             QQC2.Label {
                 id: label
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: menuRow.text
                 elide: Text.ElideRight
                 font.pixelSize: 14
@@ -818,6 +819,7 @@ Item {
                         font.pixelSize: 13
                         font.weight: Font.DemiBold
                         color: Kirigami.Theme.negativeTextColor
+                        textFormat: Text.PlainText
                         text: quick.capture.problem.length > 0 ? i18n("Not kept yet: %1", quick.capture.problem)
                             : i18n("Kept by a newer %1: read only", Qt.application.displayName)
                     }
@@ -1055,6 +1057,7 @@ Item {
         }
         QQC2.Label {
             id: folderProblem
+            textFormat: Text.PlainText
             objectName: "folderProblem"
             visible: text.length > 0
             Layout.fillWidth: true
@@ -1175,6 +1178,7 @@ Item {
                 Layout.leftMargin: 10
                 QQC2.Label {
                     Layout.fillWidth: true
+                    textFormat: Text.PlainText
                     text: quick.editingColours ? i18n("Drag to reorder, × to remove") : i18n("Colours")
                     font.pixelSize: 13
                     color: Qt.alpha(Kirigami.Theme.textColor, 0.6)
@@ -1198,6 +1202,7 @@ Item {
                     }
                     contentItem: QQC2.Label {
                         id: editWords
+                        textFormat: Text.PlainText
                         text: editColours.text
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
@@ -1270,6 +1275,7 @@ Item {
                                     color: Kirigami.Theme.textColor
                                     QQC2.Label {
                                         anchors.centerIn: parent
+                                        textFormat: Text.PlainText
                                         text: "×" // not translated: a cross
                                         font.pixelSize: 12
                                         font.weight: Font.Bold

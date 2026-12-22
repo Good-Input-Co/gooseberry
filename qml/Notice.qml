@@ -43,6 +43,7 @@ Rectangle {
 
         QQC2.Label {
             id: label
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             font.pixelSize: 15
             font.weight: Font.DemiBold

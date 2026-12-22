@@ -379,6 +379,7 @@ Item {
                                     isMask: true
                                 }
                                 QQC2.Label {
+                                    textFormat: Text.PlainText
                                     text: placeButton.newFolder ? i18n("+ New folder") : placeButton.label
                                     font.pixelSize: 13
                                     font.weight: Font.DemiBold
@@ -387,6 +388,7 @@ Item {
                                          : Qt.alpha(Kirigami.Theme.textColor, 0.72)
                                 }
                                 QQC2.Label {
+                                    textFormat: Text.PlainText
                                     text: placeButton.count
                                     visible: placeButton.count > 0 && placeButton.key !== "today"
                                     font.pixelSize: 12
@@ -422,6 +424,7 @@ Item {
                         font.pixelSize: 13
                         font.weight: Font.DemiBold
                         color: board.quietText
+                        textFormat: Text.PlainText
                         text: {
                             if (board.searching) return i18n("Search");
                             const place = board.notes.place;
@@ -441,6 +444,7 @@ Item {
                         font.pixelSize: 24
                         font.weight: Font.DemiBold
                         elide: Text.ElideRight
+                        textFormat: Text.PlainText
                         text: {
                             if (board.searching) return i18np("%1 note", "%1 notes", board.notes.count);
                             const place = board.notes.place;
@@ -551,6 +555,7 @@ Item {
                     QQC2.Label {
                         objectName: "ideasHeading"
                         visible: board.planning && board.notes.count > 0
+                        textFormat: Text.PlainText
                         text: i18n("Ideas · no date needed").toUpperCase()
                         font.pixelSize: 13
                         font.weight: Font.ExtraBold
@@ -708,6 +713,7 @@ Item {
         QQC2.Label {
             anchors.fill: parent
             anchors.margins: 14
+            textFormat: Text.PlainText
             text: board.carrying ? board.carrying.title : ""
             wrapMode: Text.Wrap
             elide: Text.ElideRight

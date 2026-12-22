@@ -574,6 +574,7 @@ Window {
                                 Text {
                                     anchors.centerIn: parent
                                     visible: line.checked
+                                    textFormat: Text.PlainText
                                     text: "✓" // not translated: a tick
                                     color: note.modelData.colourHex
                                     font.pixelSize: 12
@@ -834,6 +835,7 @@ Window {
                         Text {
                             id: word
                             anchors.centerIn: parent
+                            textFormat: Text.PlainText
                             text: parent.modelData.label
                             color: "#FFFFFF"
                             font.pixelSize: 12
@@ -891,6 +893,7 @@ Window {
                         Text {
                             id: fixWord
                             anchors.centerIn: parent
+                            textFormat: Text.PlainText
                             text: parent.modelData.label
                             color: parent.modelData.name === "learn" ? Qt.rgba(0.1, 0.1, 0.1, 0.7) : "#FFFFFF"
                             font.pixelSize: 12
@@ -1040,6 +1043,7 @@ Window {
             Text {
                 anchors.centerIn: parent
                 visible: root.notes.length > 1
+                textFormat: Text.PlainText
                 text: root.notes.length > 9 ? i18nc("more than nine notes", "9+") : root.notes.length
                 color: dot.light ? "#1A1A1A" : "#FFFFFF"
                 font.pixelSize: 11

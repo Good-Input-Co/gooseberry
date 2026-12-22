@@ -49,6 +49,7 @@ QQC2.ScrollView {
                 QQC2.Label {
                     objectName: "plannerHeading"
                     Layout.bottomMargin: 4
+                    textFormat: Text.PlainText
                     text: column.heading(dayBlock.modelData, dayBlock.index === 0)
                     font.pixelSize: 13
                     font.weight: Font.ExtraBold
@@ -69,6 +70,7 @@ QQC2.ScrollView {
                     wrapMode: Text.Wrap
                     font.pixelSize: 14
                     color: column.quietText
+                    textFormat: Text.PlainText
                     text: dayBlock.modelData.today
                         ? i18n("Nothing planned for today. Drag a note onto a day above to plan it.")
                         : i18n("Nothing planned for this day. Drag a note onto a day above to plan it.")
@@ -114,6 +116,7 @@ QQC2.ScrollView {
                                 Layout.preferredWidth: 58
                                 Layout.alignment: Qt.AlignTop
                                 Layout.topMargin: 2
+                                textFormat: Text.PlainText
                                 text: row.modelData.done ? i18n("Done")
                                     : Qt.locale().toString(row.modelData.time, column.timeFormat)
                                 font.pixelSize: 13
@@ -149,6 +152,7 @@ QQC2.ScrollView {
                                         leftPadding: 9
                                         rightPadding: 9
                                         verticalAlignment: Text.AlignVCenter
+                                        textFormat: Text.PlainText
                                         text: row.modelData.place
                                         elide: Text.ElideRight
                                         font.pixelSize: 11
