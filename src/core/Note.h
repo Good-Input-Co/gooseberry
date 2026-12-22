@@ -65,6 +65,10 @@ struct Note {
     // key and the whole line as its value.
     QList<QPair<QString, QString>> extra;
 
+    // Every field counts, so a new one can't be left out and its changes from
+    // another computer go unseen.
+    bool operator==(const Note &other) const = default;
+
     // True when the note was written by a newer format: shown, never changed.
     bool newerFormat() const { return format > NoteFormat; }
 

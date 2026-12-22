@@ -765,6 +765,12 @@ private Q_SLOTS:
         writeFile(m_store->pathFor(id), edited.serialize());
         QTRY_COMPARE(capture.text(), QStringLiteral("Edited elsewhere"));
 
+        // Pinned on another computer, with nothing else about it different.
+        edited.pinned = true;
+        writeFile(m_store->pathFor(id), edited.serialize());
+        QTRY_VERIFY(capture.pinned());
+        QCOMPARE(m_store->pinnedNote()->id, id);
+
         // Removed elsewhere while open: the text stays on the sheet and the
         // next letter keeps it again.
         QFile::remove(m_store->pathFor(id));

@@ -57,6 +57,7 @@ Row {
                     spacing: 2
                     QQC2.Label {
                         anchors.horizontalCenter: parent.horizontalCenter
+                        textFormat: Text.PlainText
                         text: Qt.locale().toString(day.modelData.date, "ddd").toUpperCase()
                         font.pixelSize: 11
                         font.weight: Font.Bold
@@ -64,6 +65,7 @@ Row {
                     }
                     QQC2.Label {
                         anchors.horizontalCenter: parent.horizontalCenter
+                        textFormat: Text.PlainText
                         text: day.modelData.date.getDate()
                         font.pixelSize: 20
                         font.weight: Font.Bold

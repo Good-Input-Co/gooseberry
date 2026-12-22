@@ -122,6 +122,7 @@ ColumnLayout {
             contentItem: Item {
                 QQC2.Label {
                     anchors.centerIn: parent
+                    textFormat: Text.PlainText
                     text: "‹" // not translated: an arrow
                     font.pixelSize: 24
                 }
@@ -160,11 +161,13 @@ ColumnLayout {
                     anchors.centerIn: parent
                     spacing: 6
                     QQC2.Label {
+                        textFormat: Text.PlainText
                         text: picker.dayName(picker.chosen)
                         font.pixelSize: 15
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
+                        textFormat: Text.PlainText
                         text: "· " + picker.dayDate(picker.chosen) // not translated: a separator
                         font.pixelSize: 15
                         opacity: 0.6
@@ -193,6 +196,7 @@ ColumnLayout {
             color: Qt.alpha(Kirigami.Theme.textColor, step.down ? 0.16 : step.hovered ? 0.1 : 0)
         }
         contentItem: QQC2.Label {
+            textFormat: Text.PlainText
             text: step.glyph
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -288,6 +292,7 @@ ColumnLayout {
 
         QQC2.Label {
             anchors.centerIn: parent
+            textFormat: Text.PlainText
             text: segment.model.length > 0 ? segment.model[segment.currentIndex] : ""
             font.pixelSize: 26
             font.weight: Font.Bold
@@ -346,6 +351,7 @@ ColumnLayout {
         }
         QQC2.Label {
             height: 52
+            textFormat: Text.PlainText
             text: ":" // not translated: the clock's separator
             verticalAlignment: Text.AlignVCenter
             font.pixelSize: 26
@@ -399,6 +405,7 @@ ColumnLayout {
                     }
                 }
                 contentItem: QQC2.Label {
+                    textFormat: Text.PlainText
                     text: quickTime.text
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
@@ -422,6 +429,7 @@ ColumnLayout {
             color: parent.enabled ? (parent.down ? "#DCDCE6" : "#F8F8FF") : Qt.alpha(Kirigami.Theme.textColor, 0.12)
         }
         contentItem: QQC2.Label {
+            textFormat: Text.PlainText
             text: parent.text
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter

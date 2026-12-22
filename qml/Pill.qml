@@ -77,6 +77,7 @@ QQC2.AbstractButton {
             }
             QQC2.Label {
                 id: label
+                textFormat: Text.PlainText
                 text: pill.text
                 font.pixelSize: pill.tall ? 15 : pill.compact ? 13 : 14
                 font.weight: pill.primary || pill.accent ? Font.Bold : Font.DemiBold
