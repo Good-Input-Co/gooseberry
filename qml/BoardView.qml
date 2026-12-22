@@ -441,6 +441,7 @@ Item {
                         visible: !board.renaming
                         Layout.fillWidth: true
                         Accessible.role: Accessible.Heading
+                        Accessible.name: text
                         font.pixelSize: 24
                         font.weight: Font.DemiBold
                         elide: Text.ElideRight
@@ -562,6 +563,7 @@ Item {
                         font.letterSpacing: 0.8
                         color: board.quietText
                         Accessible.role: Accessible.Heading
+                        Accessible.name: text
                     }
 
                     // Words no note has, as a row to start a note with them.

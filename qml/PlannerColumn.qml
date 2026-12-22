@@ -56,6 +56,7 @@ QQC2.ScrollView {
                     font.letterSpacing: 0.8
                     color: column.quietText
                     Accessible.role: Accessible.Heading
+                    Accessible.name: text
                 }
 
                 // A day with nothing planned says how to plan it.
