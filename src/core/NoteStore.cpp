@@ -28,15 +28,6 @@ const QString NoteSuffix = QStringLiteral(".md");
 const QString InkSuffix = QStringLiteral(".svg");
 const QString WorkspacesName = QStringLiteral(".workspaces");
 
-bool sameNote(const Note &a, const Note &b)
-{
-    return a.text == b.text && a.colour == b.colour && a.folder == b.folder && a.stuck == b.stuck
-        && a.window == b.window && a.app == b.app && a.workspace == b.workspace && a.tucked == b.tucked
-        && a.format == b.format && a.extra == b.extra && a.created == b.created && a.changed == b.changed
-        && a.remind == b.remind && a.remindOnOpen == b.remindOnOpen && a.reminded == b.reminded && a.done == b.done
-        && a.formerProject == b.formerProject && a.place == b.place && a.size == b.size;
-}
-
 // A read that may have caught another program's write half done: one that
 // would leave a note with words empty, or that has Gooseberry's header opened
 // and never closed.
@@ -605,7 +596,7 @@ bool NoteStore::keepChangedElsewhere(const Note &note, const QString &path)
     other.folder = note.folder;
     // A version with no words of its own, or one caught half written, has
     // nothing to keep.
-    if (sameNote(other, *before) || other.text == note.text || doubtful(*before, other)) {
+    if (other == *before || other.text == note.text || doubtful(*before, other)) {
         return true;
     }
     // When it cannot be kept, nothing is written over it.
@@ -860,7 +851,7 @@ void NoteStore::rescan()
             if (existing == m_notes.constEnd()) {
                 m_notes.insert(id, read);
                 Q_EMIT noteAdded(id);
-            } else if (!sameNote(*existing, read)) {
+            } else if (*existing != read) {
                 m_notes.insert(id, read);
                 Q_EMIT noteChanged(id);
             }
