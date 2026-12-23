@@ -78,7 +78,7 @@ of its text and closed goes to the desktop's trash.
 | Tap the bell | Remind's quick times rise from it in a short list. Once set, the bell says when, with a cross to take it away. |
 | Tap ⋯ (More) | Copy all, Pin, Tuck away and Remove, over the note. Shown once the note is kept. Pin to the panel, or to the Actions Panel where Shuffle is installed, keeps the note in sight there, where the panel offers that, unpinning the note pinned before; Unpin, on the pinned note, takes it off. |
 | Tap the grid | All notes: the board opens in Gooseberry's own window and the card goes. |
-| Tap ‹ Notes on top of the card | Shown on a note opened from Search's Notes: the card goes, the note kept, and Search's Notes comes back. `Esc` does the same. |
+| Tap ‹ Notes, beside the note's colour | Shown on a note opened from Search's Notes: the card goes, the note kept, and Search's Notes comes back. `Esc` does the same. |
 
 ## Keep a note in a folder
 

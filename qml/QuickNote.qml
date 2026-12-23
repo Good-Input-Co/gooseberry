@@ -52,6 +52,11 @@ Item {
     property bool asCard: false
     signal cardRequested()
     signal backRequested()
+    // The words of the way back to whoever opened the note, such as a
+    // search's Notes; empty when there is none. It stands on the strip beside
+    // the colour, so everything on the note is where it is without it.
+    property string backLabel: ""
+    signal wayBack()
     // What the top right holds, for the words to keep clear of.
     // On the quick card, as on a Card, a strip along the top holds the
     // colour at its left and Open as Card and Close at its right, and the
@@ -716,6 +721,21 @@ Item {
                             border.color: Qt.alpha(quick.ink, 0.55)
                         }
                     }
+                }
+
+                // Back to whoever opened the note, beside the colour.
+                IconButton {
+                    objectName: "back"
+                    visible: quick.stripHeight > 0 && quick.backLabel.length > 0
+                    anchors.left: colourDot.right
+                    anchors.verticalCenter: colourDot.verticalCenter
+                    glyph: "shuffle-back"
+                    showText: true
+                    horizontalPadding: 12
+                    faceSize: 32
+                    text: quick.backLabel
+                    ink: quick.quiet
+                    onClicked: quick.wayBack()
                 }
             }
 

@@ -4,6 +4,7 @@
 #include "Board.h"
 #include "Capture.h"
 #include "ContextBar.h"
+#include "DockBand.h"
 #include "NoteStore.h"
 #include "Planner.h"
 #include "ReminderWords.h"
@@ -58,6 +59,7 @@ class FakeShell : public QObject
     Q_PROPERTY(QObject *planner MEMBER m_planner CONSTANT)
     Q_PROPERTY(QString backLabel MEMBER backLabel NOTIFY backLabelChanged)
     Q_PROPERTY(QObject *contextBar MEMBER contextBar CONSTANT)
+    Q_PROPERTY(QObject *dockBand MEMBER dockBand CONSTANT)
 
 public:
     FakeShell(NoteStore *store, Capture *capture, Places *places, PlaceNotes *notes)
@@ -73,6 +75,7 @@ public:
     QString newIn;
     QString backLabel;
     QObject *contextBar = nullptr;
+    QObject *dockBand = nullptr;
     int boards = 0;
     int wentBack = 0;
     int cards = 0;
@@ -111,7 +114,8 @@ private:
     QObject *m_planner;
 };
 
-// Stands in for Shuffle's Context Bar, as the shell gives it to the card.
+// Stands in for Shuffle's Context Bar or its dock, as the shell gives them to
+// the card.
 class FakeBar : public QObject
 {
     Q_OBJECT
@@ -1669,10 +1673,80 @@ private Q_SLOTS:
         window->setProperty("keysRect", QRectF());
         QTRY_COMPARE(card->y(), 148.0);
 
-        // A smaller screen trims it, 20 clear of each edge.
+        // A smaller screen trims it, 20 clear of each side, under a maximized
+        // window's tabs and as far from the bottom.
         window->resize(800, 600);
         QTRY_COMPARE(card->width(), 760.0);
-        QTRY_COMPARE(card->height(), 560.0);
+        QTRY_COMPARE(card->height(), 410.0);
+        QCOMPARE(card->y(), 95.0);
+    }
+
+    // Between Shuffle's bars the card stands where the desktop's search does:
+    // on a tablet just under a maximized window's tabs, with the same room
+    // below it as above and clear of the dock; on a large display at its
+    // full size, centred between the bars.
+    void cardStandsWhereTheSearchDoes_data()
+    {
+        QTest::addColumn<QSize>("display");
+        QTest::addColumn<QRectF>("place");
+        QTest::newRow("tablet") << QSize(1280, 800) << QRectF(220, 119, 840, 562);
+        QTest::newRow("large display") << QSize(2194, 1463) << QRectF(677, 365, 840, 704);
+    }
+    void cardStandsWhereTheSearchDoes()
+    {
+        QFETCH(QSize, display);
+        QFETCH(QRectF, place);
+        Places places(m_store.get());
+        PlaceNotes notes(m_store.get());
+        FakeShell shell(m_store.get(), m_capture.get(), &places, &notes);
+        FakeBar bar;
+        bar.height = 24;
+        FakeBar dock;
+        dock.height = 53;
+        shell.contextBar = &bar;
+        shell.dockBand = &dock;
+        QQmlEngine engine;
+        KLocalization::setupLocalizedContext(&engine);
+        QQmlComponent component(&engine, QStringLiteral("io.github.carlsonjm.gooseberry"), QStringLiteral("CaptureWindow"));
+        std::unique_ptr<QObject> object(component.createWithInitialProperties({{QStringLiteral("shell"), QVariant::fromValue<QObject *>(&shell)}}));
+        QVERIFY2(object, qPrintable(component.errorString()));
+        auto *window = qobject_cast<QQuickWindow *>(object.get());
+        window->resize(display);
+        QMetaObject::invokeMethod(window, "open");
+        QVERIFY(QTest::qWaitForWindowExposed(window));
+        auto *card = window->property("card").value<QQuickItem *>();
+        const auto stands = [card] {
+            return QRectF(card->x(), card->y(), card->width(), card->height());
+        };
+        QTRY_COMPARE(stands(), place);
+        const QString name = QStringLiteral("place-%1-").arg(display.width());
+        picture(window, name + QStringLiteral("direct"));
+
+        // Opened from a search's Notes it stands the same, and nothing on it
+        // moves: the way back joins the strip between the colour and the
+        // buttons.
+        const QStringList kept{QStringLiteral("colourDot"), QStringLiteral("writingColumn"), QStringLiteral("openAsCard"),
+                               QStringLiteral("closeNote"), QStringLiteral("tray")};
+        QList<QRectF> before;
+        for (const QString &item : kept) {
+            QQuickItem *found = itemNamed(card, item);
+            before << found->mapRectToItem(card, found->boundingRect());
+        }
+        shell.setBack(QStringLiteral("Notes"));
+        QQuickItem *back = itemNamed(card, QStringLiteral("back"));
+        QTRY_VERIFY(back->isVisible());
+        QTest::qWait(50);
+        QCOMPARE(stands(), place);
+        for (int i = 0; i < kept.size(); ++i) {
+            QQuickItem *found = itemNamed(card, kept[i]);
+            QCOMPARE(found->mapRectToItem(card, found->boundingRect()), before[i]);
+        }
+        const QRectF backAt = back->mapRectToItem(card, back->boundingRect());
+        QVERIFY(backAt.left() >= before[0].right());
+        QVERIFY(backAt.right() <= before[2].left());
+        QCOMPARE(backAt.center().y(), before[0].center().y());
+        QVERIFY(backAt.bottom() <= before[1].top());
+        picture(window, name + QStringLiteral("back"));
     }
 
     // Under Shuffle the card's surface covers the Context Bar too. Keys tall
@@ -1697,17 +1771,18 @@ private Q_SLOTS:
         QVERIFY(QTest::qWaitForWindowExposed(window));
         auto *card = window->property("card").value<QQuickItem *>();
         QVERIFY(card);
-        // Without the keys the card rests where it does without a bar.
+        // Without the keys the card is centred in the room under the bar, and
+        // ends as far from the bottom as it starts from the top.
         // The card's place and height settle on frames of their own.
-        QTRY_COMPARE(card->y(), 148.0);
-        QTRY_COMPARE(card->height(), 704.0);
+        QTRY_COMPARE(card->y(), 164.0);
+        QTRY_COMPARE(card->height(), 672.0);
         window->setProperty("keysRect", QRectF(0, 600, 1600, 400));
         QTRY_COMPARE(card->height(), 548.0);
         QCOMPARE(card->y(), 42.0);
         QCOMPARE(card->y() + card->height(), 590.0);
         picture(window, QStringLiteral("card-keys-bar"));
         window->setProperty("keysRect", QRectF());
-        QTRY_COMPARE(card->y(), 148.0);
+        QTRY_COMPARE(card->y(), 164.0);
     }
 
     // The Context Bar's height, from its clock extent; anything but a
@@ -1727,9 +1802,24 @@ private Q_SLOTS:
         QCOMPARE(ContextBar::heightFrom("not json"), 0);
     }
 
+    // The dock's band, from its extent, read the same way; a band given up to
+    // the on-screen keys still counts.
+    void dockBandHeightFromItsExtent()
+    {
+        QCOMPARE(DockBand::heightFrom(R"({"schema":"co.goodinput.shuffle.dock-extent","version":1,"output":"eDP-1",)"
+                                      R"("presenting":true,"reserving":false,"band":{"height":53}})"),
+                 53);
+        const QByteArray elsewhere = R"({"schema":"co.goodinput.shuffle.dock-extent","version":1,)"
+                                     R"("presenting":false,"band":{"height":53}})";
+        QVERIFY(DockBand::isExtent(elsewhere));
+        QCOMPARE(DockBand::heightFrom(elsewhere), 0);
+        QVERIFY(!DockBand::isExtent(R"({"schema":"co.goodinput.shuffle.dock-extent","version":2})"));
+        QCOMPARE(DockBand::heightFrom("not json"), 0);
+    }
+
     // All notes opens the board as Gooseberry's own window, and the card
-    // goes. A note opened from a search's Notes has a bar on top leading back
-    // there, which Esc takes too; Esc on any other puts the card away.
+    // goes. A note opened from a search's Notes has the way back there on its
+    // strip, which Esc takes too; Esc on any other puts the card away.
     void cardOpensTheBoardAndGoesBack()
     {
         m_capture->setText(QStringLiteral("Flick threshold"));
@@ -1747,7 +1837,7 @@ private Q_SLOTS:
         QVERIFY(QTest::qWaitForWindowExposed(window));
         auto *card = window->property("card").value<QQuickItem *>();
         QTRY_COMPARE(card->width(), 840.0);
-        QVERIFY(!itemNamed(card, QStringLiteral("backBar"))->isVisible());
+        QVERIFY(!itemNamed(card, QStringLiteral("back"))->isVisible());
 
         tap(window, itemNamed(card, QStringLiteral("allNotes")));
         QCOMPARE(shell.boards, 1);
@@ -1776,12 +1866,11 @@ private Q_SLOTS:
         tap(window, asCard);
         QCOMPARE(shell.cards, 1);
 
-        // From a search's Notes: the bar leads back, and so does Esc.
+        // From a search's Notes: ‹ Notes leads back, and so does Esc.
         shell.setBack(QStringLiteral("Notes"));
         QQuickItem *back = itemNamed(card, QStringLiteral("back"));
         QTRY_VERIFY(back->isVisible());
         QVERIFY(back->height() >= 44);
-        QVERIFY(itemNamed(card, QStringLiteral("page"))->mapToItem(card, QPointF()).y() >= back->mapToItem(card, QPointF()).y() + 30);
         picture(window, QStringLiteral("card-back"));
         tap(window, back);
         QCOMPARE(shell.wentBack, 1);
@@ -1790,7 +1879,7 @@ private Q_SLOTS:
         QCOMPARE(shell.wentBack, 2);
         QCOMPARE(finished.count(), 0);
         shell.setBack({});
-        QTRY_VERIFY(!itemNamed(card, QStringLiteral("backBar"))->isVisible());
+        QTRY_VERIFY(!itemNamed(card, QStringLiteral("back"))->isVisible());
         QTest::keyClick(window, Qt::Key_Escape);
         QCOMPARE(finished.count(), 1);
 

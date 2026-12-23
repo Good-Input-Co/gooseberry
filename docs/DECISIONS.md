@@ -275,9 +275,12 @@ This supersedes the bottom sheet in `mockup/Capture.dc.html`; what the card
 holds, the size of its controls and the note colours still follow the mock-up.
 
 The card's layout follows § The quick note listens. A note opened from Search's
-Notes has a bar on top, ‹ Notes, which puts the card away and brings Search's
-Notes back; `Esc` does the same. The search's own note page has that way back,
-and the card took the note's place without it. (The maintainer, 17 October.)
+Notes has ‹ Notes on the strip along its top, beside the colour, which puts the
+card away and brings Search's Notes back; `Esc` does the same. The search's own note page has that way back,
+and the card took the note's place without it. (The maintainer, 17 October; 23
+December: on the strip, so nothing on the note stands lower for having been
+opened from Search.) Rejected: a bar of its own above the note, which pushed
+the colour, the buttons and the words down.
 
 Rejected: growing the card into the board, as Apps and Files grow the search.
 The grown card stood over Shuffle's top panel with no title bar, and the board
@@ -309,11 +312,15 @@ is no Done: a close button at the page's top right or `Esc` puts the card
 away, and `Esc` first closes whatever is open on the note (see "The quick note
 stays up beside the work").
 Floating, the card is the size Search floats at on every display, 840 by at
-most 704, trimmed only by a smaller screen. Sizes and spacing come from the
+most 704, and stands where Search does: centred between the desktop's bars,
+but never higher than just under a maximized window's tabs, and as far from the
+screen's bottom as from its top, so on a tablet it covers neither the tabs nor
+the dock. Sizes and spacing come from the
 suite's visual language. (The maintainer, 17 October: "Listens", after first
 choosing "Just paper" of three directions; 3 November: the close button, and
 Search's size rather than two thirds of the screen, which on a large display
-made the note twice Search's size.) This replaces the paper page in
+made the note twice Search's size; 23 December: Search's place as well as its
+size, once Search had moved under the tabs and the note had not.) This replaces the paper page in
 the note's colour, and before it the card's layout of 4 October: the header
 with the application's tile and name, the five colours and the All notes
 pill, the Checklist and Remind pills, the Folder and Stuck to chips, and Saved

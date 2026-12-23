@@ -115,6 +115,7 @@ target_link_libraries(gooseberry-screens PUBLIC Qt6::Gui Qt6::Quick KF6::SonnetC
 # place on screen, one running copy.
 add_library(gooseberry-desktop STATIC
     src/desktop/ContextBar.cpp src/desktop/ContextBar.h
+    src/desktop/DockBand.cpp src/desktop/DockBand.h
     src/desktop/Log.h
     src/desktop/Notifier.cpp src/desktop/Notifier.h
     src/desktop/QuickNoteService.cpp src/desktop/QuickNoteService.h
