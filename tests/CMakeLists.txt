@@ -31,6 +31,16 @@ set_target_properties(tst_screens PROPERTIES QT_QML_MODULE_NO_IMPORT_SCAN ON)
 add_test(NAME tst_placeholder_kde COMMAND tst_screens placeholderIsTheNotesInk)
 set_tests_properties(tst_placeholder_kde PROPERTIES
     ENVIRONMENT "${test_environment};QT_QUICK_CONTROLS_STYLE=org.kde.desktop" TIMEOUT 120)
+# The glyphs' drawn colours, which only the desktop's own drawing shows, on a
+# display of the test's own where Xvfb is installed.
+find_program(XVFB_RUN xvfb-run)
+if(XVFB_RUN)
+    add_test(NAME tst_glyphs_drawn COMMAND ${XVFB_RUN} -a -s "-screen 0 1920x1200x24"
+        $<TARGET_FILE:tst_screens> glyphsAreTheNotesInk)
+    set_tests_properties(tst_glyphs_drawn PROPERTIES
+        ENVIRONMENT "TZ=America/Chicago;DBUS_SESSION_BUS_ADDRESS=disabled:;GOOSEBERRY_PRIVATE_DISPLAY=1;LIBGL_ALWAYS_SOFTWARE=1;QT_SCALE_FACTOR=2;QT_QUICK_CONTROLS_STYLE=org.kde.desktop"
+        TIMEOUT 120)
+endif()
 
 # The quick note's bus interface, driven by a client that loads none of
 # Gooseberry's code, against the real Gooseberry on a bus of the test's own.

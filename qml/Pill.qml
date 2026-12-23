@@ -67,13 +67,12 @@ QQC2.AbstractButton {
             id: row
             anchors.centerIn: parent
             spacing: 8
-            Kirigami.Icon {
+            InkIcon {
                 visible: String(pill.iconName).length > 0
                 source: pill.iconName
                 implicitWidth: 16
                 implicitHeight: 16
-                color: label.color
-                isMask: true
+                ink: label.color
             }
             QQC2.Label {
                 id: label

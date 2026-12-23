@@ -395,12 +395,11 @@ Item {
         contentItem: RowLayout {
             spacing: 12
             Item { implicitWidth: 0 }
-            Kirigami.Icon {
+            InkIcon {
                 source: Qt.resolvedUrl("icons/" + menuRow.glyph)
                 implicitWidth: 16
                 implicitHeight: 16
-                color: label.color
-                isMask: true
+                ink: label.color
             }
             QQC2.Label {
                 id: label
@@ -828,12 +827,11 @@ Item {
                     QQC2.ToolTip.visible: statusHover.hovered
                     QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
                     QQC2.ToolTip.text: trouble ? statusWords.text : i18n("Saved as you go")
-                    Kirigami.Icon {
+                    InkIcon {
                         implicitWidth: 16
                         implicitHeight: 16
                         source: Qt.resolvedUrl(parent.trouble ? "icons/lucide/triangle-alert.svg" : "icons/lucide/check.svg")
-                        color: parent.trouble ? Kirigami.Theme.negativeTextColor : Qt.alpha(Kirigami.Theme.textColor, 0.45)
-                        isMask: true
+                        ink: parent.trouble ? Kirigami.Theme.negativeTextColor : Qt.alpha(Kirigami.Theme.textColor, 0.45)
                         Accessible.name: parent.trouble ? statusWords.text : i18n("Saved as you go")
                     }
                     QQC2.Label {
@@ -1066,7 +1064,7 @@ Item {
                 color: folderName.activeFocus ? Qt.alpha(Kirigami.Theme.textColor, 0.07) : "transparent"
                 border.width: folderName.activeFocus ? 1 : 0
                 border.color: Kirigami.Theme.focusColor
-                Kirigami.Icon {
+                InkIcon {
                     anchors.left: parent.left
                     anchors.leftMargin: 12
                     anchors.verticalCenter: parent.verticalCenter
@@ -1075,8 +1073,7 @@ Item {
                     implicitHeight: 16
                     width: 16
                     height: 16
-                    color: Qt.alpha(Kirigami.Theme.textColor, 0.68)
-                    isMask: true
+                    ink: Qt.alpha(Kirigami.Theme.textColor, 0.68)
                 }
             }
         }
