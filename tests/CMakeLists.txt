@@ -26,6 +26,10 @@ gooseberry_test(tst_product core/tst_product.cpp)
 gooseberry_test(tst_screens screens/tst_screens.cpp
     gooseberry-desktop gooseberry-screens gooseberry-screensplugin Qt6::Gui Qt6::Quick KF6::I18n KF6::I18nQml KF6::SonnetCore)
 set_target_properties(tst_screens PROPERTIES QT_QML_MODULE_NO_IMPORT_SCAN ON)
+# The placeholder's drawn colour in KDE's own style, which Gooseberry runs in.
+add_test(NAME tst_placeholder_kde COMMAND tst_screens placeholderIsTheNotesInk)
+set_tests_properties(tst_placeholder_kde PROPERTIES
+    ENVIRONMENT "${test_environment};QT_QUICK_CONTROLS_STYLE=org.kde.desktop" TIMEOUT 120)
 
 # The quick note's bus interface, driven by a client that loads none of
 # Gooseberry's code, against the real Gooseberry on a bus of the test's own.

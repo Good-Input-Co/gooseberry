@@ -513,8 +513,10 @@ itself wherever it is written. The ink is chosen by the paper's brightness:
 near-black on a light colour, near-white on a dark one, so a dark colour typed
 as hex still reads. The lists that open over the note (folder, stick, remind,
 colours, More) keep the desktop's own colours. The colour dot keeps a fine
-edge so it shows on its own paper. (The maintainer, 6 December: "How difficult
-is it to make quick notes the same color as the sticky note choice?")
+edge so it shows on its own paper. What an empty note says to write, and a
+checklist's empty title, are the same ink seen through, never a grey of their
+own (23 December). (The maintainer, 6 December: "How difficult is it to
+make quick notes the same color as the sticky note choice?")
 
 ## With the keys up the card stops a gutter below the Context Bar
 

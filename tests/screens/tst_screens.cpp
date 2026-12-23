@@ -1286,6 +1286,62 @@ private Q_SLOTS:
         m_capture->setColour(QStringLiteral("butter"));
     }
 
+    // What an empty note says to write is drawn in the note's own ink, seen
+    // through, on any paper. Read from the pixels: a style can draw another
+    // colour than the one it is given. Run in KDE's style too
+    // (tst_placeholder_kde).
+    void placeholderIsTheNotesInk_data()
+    {
+        QTest::addColumn<QString>("paper");
+        QTest::addColumn<bool>("checklist");
+        for (const char *paper : {"#F2D98A", "#E8B4A8", "#9ED6CB", "#C9D89A", "#D9D4CC", "#D74894", "#3DAEE9", "#203040"}) {
+            QTest::newRow(paper) << QString::fromLatin1(paper) << false;
+        }
+        QTest::newRow("title, pink") << QStringLiteral("#D74894") << true;
+        QTest::newRow("title, light") << QStringLiteral("#F2D98A") << true;
+    }
+    void placeholderIsTheNotesInk()
+    {
+        QFETCH(QString, paper);
+        QFETCH(bool, checklist);
+        m_capture->setColour(paper);
+        if (checklist) {
+            tap(m_view.get(), named(QStringLiteral("checklist")));
+        }
+        const QColor ground(paper);
+        QQuickItem *quick = named(QStringLiteral("paper"))->parentItem();
+        const QColor ink = quick->property("ink").value<QColor>();
+        const auto through = [&](int on, int under) {
+            return qRound(on * 0.68 + under * 0.32);
+        };
+        const QColor wanted(through(ink.red(), ground.red()), through(ink.green(), ground.green()), through(ink.blue(), ground.blue()));
+        const auto apart = [](const QColor &a, const QColor &b) {
+            return qMax(qAbs(a.red() - b.red()), qMax(qAbs(a.green() - b.green()), qAbs(a.blue() - b.blue())));
+        };
+        // The words' first line, right of the text cursor; on a checklist,
+        // the empty title's.
+        const QString place = checklist ? QStringLiteral("titleHint") : QStringLiteral("writingColumn");
+        QTRY_VERIFY(named(place) && named(place)->isVisible());
+        const QRectF at = named(place)->mapRectToScene(QRectF(6, checklist ? 0 : 12, checklist ? 30 : 120, checklist ? 24 : 32));
+        const auto drawn = [&] {
+            const QImage shot = m_view->grabWindow();
+            const qreal ratio = shot.devicePixelRatio();
+            QColor found = ground;
+            for (int y = qRound(at.top() * ratio); y < qRound(at.bottom() * ratio); ++y) {
+                for (int x = qRound(at.left() * ratio); x < qRound(at.right() * ratio); ++x) {
+                    const QColor pixel = shot.pixelColor(x, y);
+                    if (apart(pixel, ground) > apart(found, ground)) {
+                        found = pixel;
+                    }
+                }
+            }
+            return found;
+        };
+        QTRY_VERIFY2(apart(drawn(), wanted) <= 10,
+                     qPrintable(QStringLiteral("drawn %1, wanted %2").arg(drawn().name(), wanted.name())));
+        picture(m_view.get(), QStringLiteral("placeholder-%1%2").arg(paper.mid(1), checklist ? QStringLiteral("-title") : QString()));
+    }
+
     // One line, already filled in: the folder, and the window in front.
     // Each opens its choices with a tap, and one more chooses.
     void folderAndWindowAreChips()

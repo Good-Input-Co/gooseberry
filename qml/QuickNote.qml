@@ -600,7 +600,12 @@ Item {
                         }
                         readOnly: quick.capture.readOnly
                         placeholderText: i18n("Write it down…")
-                        placeholderTextColor: Qt.alpha(quick.ink, 0.5)
+                        placeholderTextColor: quick.quiet
+                        // KDE's own text area draws its placeholder in the
+                        // desktop's disabled grey, whatever colour is asked
+                        // for above, so that grey is the note's ink here.
+                        Kirigami.Theme.inherit: false
+                        Kirigami.Theme.disabledTextColor: quick.quiet
                         color: quick.ink
                         wrapMode: TextEdit.Wrap
                         textFormat: TextEdit.PlainText
@@ -1412,7 +1417,7 @@ Item {
                 Layout.rightMargin: 6
                 implicitHeight: 44
                 placeholderText: i18n("Hex, such as #8FC3F0")
-                placeholderTextColor: Qt.alpha(Kirigami.Theme.textColor, 0.45)
+                placeholderTextColor: Qt.alpha(Kirigami.Theme.textColor, 0.68)
                 Accessible.name: i18n("Colour as hex")
                 inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhPreferUppercase
                 maximumLength: 7
