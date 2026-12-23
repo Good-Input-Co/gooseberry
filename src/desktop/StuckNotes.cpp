@@ -478,7 +478,10 @@ void StuckNotes::followRenamedWindows()
     // names its window after each page, and a page opened while the notes are
     // up is the same work going on. The notes the window had are stuck to
     // what it shows now, so they stay up, and come back with it there.
-    for (const OpenWindow &window : std::as_const(m_windows)) {
+    // Gone through as they are now: saving a note tells listeners, who may
+    // have the windows read anew.
+    const QList<OpenWindow> windows = m_windows;
+    for (const OpenWindow &window : windows) {
         const QString key = window.key();
         if (!m_shownKeys.contains(key) || window.ids.isEmpty() || window.window.isEmpty()) {
             continue;
@@ -502,7 +505,7 @@ void StuckNotes::followRenamedWindows()
             // Which window a note is on is not a change to its words.
             m_store->save(note, NoteStore::Touch::Kept);
         }
-        qCInfo(DESKTOP) << "stuck notes follow their window from" << *was << "to" << window.window << ":" << notes.size();
+        qCInfo(DESKTOP) << "stuck notes follow their window from" << before.window << "to" << window.window << ":" << notes.size();
         m_shownDocuments.insert(key, window.window);
     }
 }
@@ -730,7 +733,9 @@ bool StuckNotes::NewOn(const QString &windowId, const QString &caption, const QS
         qCDebug(DESKTOP) << "no window to start a note on for" << windowId << caption << app;
         return false;
     }
-    const OpenWindow &window = m_windows.at(at);
+    // A copy: opening the card reads the windows anew, letting this list go
+    // while the signal is still being told. The desktop bus hears it last.
+    const OpenWindow window = m_windows.at(at);
     Q_EMIT newRequested(window.window, window.app);
     return true;
 }
@@ -743,7 +748,8 @@ bool StuckNotes::StickTo(const QString &noteId, const QString &windowId, const Q
     if (at < 0 || !note || note->newerFormat() || m_store->readOnly() || m_windows.at(at).window.isEmpty()) {
         return false;
     }
-    const OpenWindow &window = m_windows.at(at);
+    // A copy, as saving tells listeners who may have the windows read anew.
+    const OpenWindow window = m_windows.at(at);
     if (note->isStuck() && note->window == window.window && note->app == window.app) {
         return true;
     }
