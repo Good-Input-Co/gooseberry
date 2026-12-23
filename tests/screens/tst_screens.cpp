@@ -15,6 +15,8 @@
 #include <KLocalizedString>
 #include <Sonnet/Speller>
 
+#include <functional>
+
 #include <QClipboard>
 #include <algorithm>
 #include <QGuiApplication>
@@ -38,6 +40,7 @@
 #include <QQuickWindow>
 #include <QSignalSpy>
 #include <QSizeF>
+#include <QSGRendererInterface>
 #include <QTest>
 #include <QtQml/qqmlextensionplugin.h>
 
@@ -1342,6 +1345,89 @@ private Q_SLOTS:
         picture(m_view.get(), QStringLiteral("placeholder-%1%2").arg(paper.mid(1), checklist ? QStringLiteral("-title") : QString()));
     }
 
+    // Every glyph on a note is drawn in the note's ink, as muted as the words
+    // beside it: the way back's arrow is the colour of its name. A see-through
+    // colour given to an icon itself is drawn as a solid grey, so none is.
+    void glyphsAreTheNotesInk_data()
+    {
+        QTest::addColumn<QString>("paper");
+        for (const char *paper : {"#F2D98A", "#E8B4A8", "#9ED6CB", "#C9D89A", "#D9D4CC", "#D74894", "#3DAEE9", "#203040"}) {
+            QTest::newRow(paper) << QString::fromLatin1(paper);
+        }
+    }
+    void glyphsAreTheNotesInk()
+    {
+        QFETCH(QString, paper);
+        m_capture->setColour(paper);
+        type(m_view.get(), QStringLiteral("Milk"));
+        note()->setProperty("closable", true);
+        note()->setProperty("backLabel", QStringLiteral("Notes"));
+        QQuickItem *back = named(QStringLiteral("back"));
+        QTRY_VERIFY(back->isVisible());
+        const QColor ink = note()->property("ink").value<QColor>();
+        const QColor ground(paper);
+
+        // The icons are told by what only an icon has.
+        QList<QQuickItem *> glyphs;
+        const std::function<void(QQuickItem *)> gather = [&](QQuickItem *item) {
+            if (item->property("isMask").toBool() && item->isVisible() && item->width() > 0) {
+                glyphs.append(item);
+            }
+            const auto children = item->childItems();
+            for (QQuickItem *child : children) {
+                gather(child);
+            }
+        };
+        gather(note());
+        QVERIFY(glyphs.size() >= 8);
+        for (QQuickItem *glyph : std::as_const(glyphs)) {
+            const QString source = glyph->property("source").toString();
+            const QColor colour = glyph->property("color").value<QColor>();
+            QVERIFY2(colour.alpha() == 255, qPrintable(source + QStringLiteral(" is given a see-through colour")));
+            QVERIFY2(colour.rgb() == ink.rgb(), qPrintable(source + QStringLiteral(" is ") + colour.name()));
+        }
+        QQuickItem *arrow = nullptr;
+        for (QQuickItem *glyph : std::as_const(glyphs)) {
+            if (back->isAncestorOf(glyph)) {
+                arrow = glyph;
+            }
+        }
+        QVERIFY(arrow);
+        QCOMPARE(qRound(arrow->opacity() * 100), 68);
+        // Without a graphics card's drawing, icons are drawn in the colours of
+        // their files; only with it can the colour itself be seen.
+        if (m_view->rendererInterface()->graphicsApi() == QSGRendererInterface::Software) {
+            QVERIFY(!qEnvironmentVariableIsSet("GOOSEBERRY_PRIVATE_DISPLAY"));
+            return;
+        }
+        const auto apart = [](const QColor &a, const QColor &b) {
+            return qMax(qAbs(a.red() - b.red()), qMax(qAbs(a.green() - b.green()), qAbs(a.blue() - b.blue())));
+        };
+        QTest::qWait(400);
+        const QImage shot = m_view->grabWindow();
+        const qreal ratio = shot.devicePixelRatio();
+        for (QQuickItem *glyph : std::as_const(glyphs)) {
+            const qreal through = glyph->opacity();
+            const auto mixed = [through](int on, int under) {
+                return qRound(on * through + under * (1 - through));
+            };
+            const QColor wanted(mixed(ink.red(), ground.red()), mixed(ink.green(), ground.green()), mixed(ink.blue(), ground.blue()));
+            const QRectF at = glyph->mapRectToScene(glyph->boundingRect());
+            QColor found = ground;
+            for (int y = qCeil(at.top() * ratio); y < qFloor(at.bottom() * ratio); ++y) {
+                for (int x = qCeil(at.left() * ratio); x < qFloor(at.right() * ratio); ++x) {
+                    const QColor pixel = shot.pixelColor(x, y);
+                    if (apart(pixel, ground) > apart(found, ground)) {
+                        found = pixel;
+                    }
+                }
+            }
+            QVERIFY2(apart(found, wanted) <= 12,
+                     qPrintable(QStringLiteral("%1 drawn %2, wanted %3").arg(glyph->property("source").toString(), found.name(), wanted.name())));
+        }
+        picture(m_view.get(), QStringLiteral("glyphs-") + paper.mid(1));
+    }
+
     // One line, already filled in: the folder, and the window in front.
     // Each opens its choices with a tap, and one more chooses.
     void folderAndWindowAreChips()
@@ -2470,9 +2556,18 @@ private Q_SLOTS:
 
 int main(int argc, char *argv[])
 {
+    // On a display of the test's own (tst_glyphs_drawn), drawn as on a
+    // desktop, icons in the colours they are given; elsewhere off screen.
+    const bool drawn = qEnvironmentVariable("GOOSEBERRY_PRIVATE_DISPLAY") == QLatin1String("1");
+    const QByteArray display = qgetenv("DISPLAY");
     TestHome home;
-    qputenv("QT_QPA_PLATFORM", "offscreen");
-    qputenv("QT_QUICK_BACKEND", "software");
+    if (drawn) {
+        qputenv("DISPLAY", display);
+        qputenv("QT_QPA_PLATFORM", "xcb");
+    } else {
+        qputenv("QT_QPA_PLATFORM", "offscreen");
+        qputenv("QT_QUICK_BACKEND", "software");
+    }
     // No tooltips under a resting pointer: they would take the next press
     // to close themselves, whatever desktop the tests run on. Controls that
     // ask for hover themselves, such as the floating New note, still have it.
