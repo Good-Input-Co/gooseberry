@@ -698,6 +698,16 @@ decides and stays the only owner of window positions.
 Rejected: Gooseberry moving or resizing windows itself, which would give windows
 two owners.
 
+## The start at sign-in has a name of its own
+
+Plasma reopens at sign-in the apps left open at sign-out, but skips one that has
+an autostart entry of the same name, as already started. Gooseberry's starts it
+out of sight, so its notes stayed closed. Its entry is therefore called
+`Gooseberry.Background`. A start switched off under the earlier name stays off.
+
+Rejected: Gooseberry reopening its own window at sign-in, which would do
+Plasma's work twice and ignore a session set to start empty.
+
 ## Written in C++ and Qt, like the rest of the suite
 
 The program uses C++, Qt and KDE's own libraries, with Kirigami for its
