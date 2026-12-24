@@ -57,13 +57,14 @@ Kirigami.ApplicationWindow {
             ground: "transparent"
             family: Kirigami.Theme.defaultFont.family
 
-            // In the middle of a wide window, all the room of a narrow one.
+            // In the middle of a wide window; in a narrow one all the room but a
+            // piece of bar to hold the window by.
             Item {
                 id: searchRoom
                 readonly property bool wide: windowBar.width >= 900
                 x: wide ? Math.round((windowBar.width - width) / 2) - parent.x : 8
                 y: 4
-                width: wide ? 500 : parent.width - 16
+                width: wide ? 500 : parent.width - 64
                 height: 36
             }
         }
