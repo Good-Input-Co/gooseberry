@@ -36,7 +36,7 @@ public:
     QVariantList openWindows() const;
     // Every window open now, but Gooseberry's own, as the desktop's window
     // list has them, with their ids and places.
-    QList<OpenWindow> windows() const;
+    virtual QList<OpenWindow> windows() const;
 
 Q_SIGNALS:
     // A window opened, closed, moved or was retitled, or another came to
