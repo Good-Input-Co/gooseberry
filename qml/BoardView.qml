@@ -18,6 +18,9 @@ Item {
         Kirigami.Theme.textColor.hslLightness < 0.5 ? 0.75 : 0.66)
 
     required property QtObject shell
+    // The room a window's own bar has for the search field; without one the
+    // field stands at the top of the board, as on the grown card.
+    property Item bar: null
     readonly property QtObject notes: shell.notes
     readonly property QtObject places: shell.places
     readonly property bool searching: search.text.trim().length > 0
@@ -202,25 +205,30 @@ Item {
         // mark, Tucked away, and New folder at the end. A carried note can be
         // let go on a place.
         ColumnLayout {
+            id: head
             Layout.fillWidth: true
             Layout.leftMargin: 24
             Layout.rightMargin: 24
-            Layout.topMargin: 20
+            Layout.topMargin: board.bar ? 8 : 20
             spacing: 12
 
             QQC2.TextField {
                 id: search
                 objectName: "search"
+                parent: board.bar ? board.bar : head
+                // Filling the bar's room, or a line of the column.
+                Binding { target: search; property: "width"; value: board.bar ? board.bar.width : 0; when: board.bar !== null }
+                Binding { target: search; property: "height"; value: 36; when: board.bar !== null }
                 Layout.fillWidth: true
-                implicitHeight: 56
+                implicitHeight: board.bar ? 36 : 56
                 placeholderText: i18n("Find or start a note")
                 // The hint at the small grey words' strength, not the
                 // style's faint placeholder.
                 placeholderTextColor: board.quietText
                 Accessible.name: i18n("Find or start a note")
-                font.pixelSize: 20
+                font.pixelSize: board.bar ? 15 : 20
                 font.weight: Font.Medium
-                leftPadding: 52
+                leftPadding: board.bar ? 42 : 52
                 rightPadding: 20
                 onTextChanged: board.notes.search = text
                 // Enter with words no note has starts a note with them.
@@ -261,10 +269,10 @@ Item {
                     }
                     Kirigami.Icon {
                         anchors.left: parent.left
-                        anchors.leftMargin: 20
+                        anchors.leftMargin: board.bar ? 14 : 20
                         anchors.verticalCenter: parent.verticalCenter
-                        implicitWidth: 20
-                        implicitHeight: 20
+                        implicitWidth: board.bar ? 18 : 20
+                        implicitHeight: board.bar ? 18 : 20
                         source: Qt.resolvedUrl("icons/lucide/search.svg")
                         color: search.activeFocus || search.text.length > 0 ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
                         isMask: true

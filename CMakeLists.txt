@@ -142,6 +142,17 @@ target_link_libraries(gooseberry PRIVATE
     Qt6::Widgets Qt6::QuickControls2
     KF6::CoreAddons KF6::DBusAddons KF6::I18n KF6::I18nQml)
 
+# The board window's own bar, the same folder in every Good Input app
+# (topbar/README.md), and the icon it shows.
+include(topbar/topbar.cmake)
+function(gooseberry_topbar target)
+    goodinput_topbar(${target})
+    qt_add_resources(${target} topbar_icon PREFIX /goodinput
+        BASE ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/data
+        FILES ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/data/io.github.carlsonjm.Gooseberry.svg)
+endfunction()
+gooseberry_topbar(gooseberry)
+
 install(TARGETS gooseberry ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 # Translations, as po/<language>/gooseberry.po; python3 tools/messages.py
 # --templates po makes the template.
