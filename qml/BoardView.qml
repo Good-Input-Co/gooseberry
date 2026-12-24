@@ -278,6 +278,7 @@ Item {
 
                 ListView {
                     id: placeList
+                    objectName: "board-places"
                     Layout.fillWidth: true
                     implicitHeight: 44
                     orientation: ListView.Horizontal
@@ -286,12 +287,14 @@ Item {
                     model: board.places
                     boundsBehavior: Flickable.StopAtBounds
                     // A wheel or a touchpad, either way, moves the row along,
-                    // at twice the distance a list moves down.
+                    // at twice the distance a list moves down. A mouse's notch
+                    // brings a small pixelDelta of its own, and Wayland names a
+                    // mouse a touchpad: only a gesture has a phase.
                     WheelHandler {
                         target: null
                         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                         onWheel: event => {
-                            const pixels = Math.abs(event.pixelDelta.x) + Math.abs(event.pixelDelta.y) > 0
+                            const pixels = event.phase !== Qt.NoScrollPhase && Math.abs(event.pixelDelta.x) + Math.abs(event.pixelDelta.y) > 0
                             const along = 2 * (pixels
                                 ? (Math.abs(event.pixelDelta.x) > Math.abs(event.pixelDelta.y) ? event.pixelDelta.x : event.pixelDelta.y)
                                 : (Math.abs(event.angleDelta.x) > Math.abs(event.angleDelta.y) ? event.angleDelta.x : event.angleDelta.y) / 120 * 80);

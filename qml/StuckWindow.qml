@@ -522,9 +522,10 @@ Window {
                     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                     enabled: words.overflows
                     target: null
-                    // A notch scrolls 80 pixels, as on the note card.
+                    // A notch scrolls 80 pixels, as on the note card. It brings
+                    // a small pixelDelta of its own; only a gesture has a phase.
                     onWheel: event => {
-                        const step = event.pixelDelta.y !== 0 ? event.pixelDelta.y : event.angleDelta.y / 120 * 80;
+                        const step = event.phase !== Qt.NoScrollPhase && event.pixelDelta.y !== 0 ? event.pixelDelta.y : event.angleDelta.y / 120 * 80;
                         words.scrollTo(words.contentY - step);
                     }
                 }

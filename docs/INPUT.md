@@ -286,4 +286,6 @@ notes stuck over a window. On a checklist, Copy does not show.
 
 | Input | What happens |
 | --- | --- |
-| Turn the wheel over the quick-note card's page, or over the row of places along the board's top | Each notch moves 80 pixels, at Plasma's usual three lines a notch; more lines a notch in Plasma's settings move further. |
+| Turn the wheel over the quick-note card's page | Each notch moves 80 pixels, at Plasma's usual three lines a notch; more lines a notch in Plasma's settings move further. |
+| Turn the wheel over a long note on the screen | Each notch moves 80 pixels. |
+| Turn the wheel over the row of places along the board's top | Each notch moves the row along 160 pixels. |
