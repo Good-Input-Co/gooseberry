@@ -40,6 +40,14 @@ with tempfile.TemporaryDirectory(prefix="gooseberry-install-") as stage:
         if names != ["notes.search", "notes.read", "notes.create"]:
             failures.append(f"notes.json offers {names}")
 
+    # Plasma does not reopen an app at sign-in that has an autostart entry of
+    # the same name as its launcher entry.
+    entries = {folder: {name for root, _, names in os.walk(stage) for name in names
+                        if root.endswith(folder) and name.endswith(".desktop")}
+               for folder in ("/applications", "/autostart")}
+    if len(entries["/autostart"]) != 1 or entries["/autostart"] & entries["/applications"]:
+        failures.append(f"the autostart entry shares the app's name: {entries}")
+
 with open(os.path.join(source_dir, "uninstall.sh"), encoding="utf-8") as script:
     text = script.read()
 listed = re.search(r"^installed=\(\n(.*?)^\)", text, re.S | re.M)
@@ -47,6 +55,9 @@ patterns = listed.group(1).split() if listed else []
 patterns += re.findall(r"^installed\+=\((\S+)\)", text, re.M)
 if "/usr/share/good-input/capabilities/notes.json" not in patterns:
     failures.append("uninstall.sh leaves notes.json behind")
+for name in entries["/autostart"]:
+    if f"/etc/xdg/autostart/{name}" not in patterns:
+        failures.append(f"uninstall.sh leaves {name} behind")
 
 for failure in failures:
     print(failure, file=sys.stderr)
