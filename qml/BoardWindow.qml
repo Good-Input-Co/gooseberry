@@ -56,6 +56,13 @@ Kirigami.ApplicationWindow {
             ink: Kirigami.Theme.textColor
             ground: "transparent"
             family: Kirigami.Theme.defaultFont.family
+            words: ({
+                menu: i18n("%1, window menu", name),
+                minimize: i18n("Minimize"),
+                maximize: i18n("Maximize"),
+                restore: i18n("Restore size"),
+                close: i18n("Close")
+            })
 
             // In the middle of a wide window; in a narrow one all the room but a
             // piece of bar to hold the window by.
