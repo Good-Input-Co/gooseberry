@@ -824,7 +824,9 @@ Item {
                     HoverHandler {
                         id: statusHover
                     }
-                    QQC2.ToolTip.visible: statusHover.hovered
+                    // The words stand here already, so the tooltip is only for
+                    // the ones cut short.
+                    QQC2.ToolTip.visible: statusHover.hovered && statusWords.truncated
                     QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
                     QQC2.ToolTip.text: trouble ? statusWords.text : i18n("Saved as you go")
                     InkIcon {
