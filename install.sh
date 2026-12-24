@@ -30,6 +30,12 @@ if [[ -x "${install_key}" ]] \
 else
     sudo cmake --install "${build_dir}"
 fi
+# The autostart entry had the app's own name before, which kept Plasma from
+# reopening Gooseberry at sign-in.
+earlier=/etc/xdg/autostart/io.github.carlsonjm.Gooseberry.desktop
+if [[ -f $earlier ]]; then
+    sudo rm -f -- "${earlier}"
+fi
 # Plasma's list of applications gains Gooseberry, which is also what lets the
 # desktop tell Gooseberry which window is in front.
 kbuildsycoca6 >/dev/null 2>&1 || true

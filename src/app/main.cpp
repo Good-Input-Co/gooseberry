@@ -20,15 +20,33 @@
 #include <QQmlEngine>
 #include <QQuickStyle>
 #include <QSessionManager>
+#include <QSettings>
+#include <QStandardPaths>
 #include <QtQml/qqmlextensionplugin.h>
 
 #include <csignal>
 
 Q_IMPORT_QML_PLUGIN(io_github_carlsonjm_gooseberryPlugin)
 
+namespace
+{
+// Whether the person switched off the start at sign-in while its entry still
+// had the app's own name: the desktop keeps that as a hidden entry of theirs.
+bool startSwitchedOff()
+{
+    const QSettings entry(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
+                              + QStringLiteral("/autostart/" GOOSEBERRY_APP_ID ".desktop"),
+                          QSettings::IniFormat);
+    return entry.value(QStringLiteral("Desktop Entry/Hidden")).toBool();
+}
+}
+
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
+    if (app.arguments().contains(QLatin1String("--background")) && startSwitchedOff()) {
+        return 0;
+    }
     KLocalizedString::setApplicationDomain("gooseberry");
 
     // Named once, before anything shows: Notes where Shuffle is installed,

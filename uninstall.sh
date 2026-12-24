@@ -9,6 +9,7 @@ installed=(
     /usr/bin/gooseberry
     /usr/share/applications/io.github.carlsonjm.Gooseberry.desktop
     /usr/share/dbus-1/services/io.github.carlsonjm.gooseberry.service
+    /etc/xdg/autostart/io.github.carlsonjm.Gooseberry.Background.desktop
     /etc/xdg/autostart/io.github.carlsonjm.Gooseberry.desktop
     /usr/share/icons/hicolor/scalable/apps/io.github.carlsonjm.Gooseberry.svg
     /usr/share/good-input/capabilities/notes.json

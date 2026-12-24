@@ -181,7 +181,7 @@ today again.
 
 | Input | What happens |
 | --- | --- |
-| Tap All notes on the card | The card goes and the board opens on the note's place, in Gooseberry's own window with its title bar, as tapping Gooseberry opens it. In Kadunce's Spread the window opens as any other card. |
+| Tap All notes on the card | The card goes and the board opens on the note's place, in Gooseberry's own window, its search in the window's own bar, as tapping Gooseberry opens it. In Kadunce's Spread the window opens as any other card. |
 | Tap Gooseberry, or hold it and tap All notes | The board opens on Today, as an ordinary window: it resizes, and a card workspace can place it beside another window. |
 
 ## Open a note

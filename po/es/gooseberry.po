@@ -608,3 +608,19 @@ msgstr "Nada planeado para hoy. Arrastra una nota a un día de arriba para plane
 #: qml/PlannerColumn.qml
 msgid "Nothing planned for this day. Drag a note onto a day above to plan it."
 msgstr "Nada planeado para este día. Arrastra una nota a un día de arriba para planearla."
+
+#: qml/BoardWindow.qml
+msgid "%1, window menu"
+msgstr "%1, menú de la ventana"
+
+#: qml/BoardWindow.qml
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: qml/BoardWindow.qml
+msgid "Maximize"
+msgstr "Maximizar"
+
+#: qml/BoardWindow.qml
+msgid "Restore size"
+msgstr "Restaurar tamaño"

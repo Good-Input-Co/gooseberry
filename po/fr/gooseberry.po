@@ -608,3 +608,19 @@ msgstr "Rien de prévu aujourd'hui. Faites glisser une note sur un jour ci-dessu
 #: qml/PlannerColumn.qml
 msgid "Nothing planned for this day. Drag a note onto a day above to plan it."
 msgstr "Rien de prévu ce jour-là. Faites glisser une note sur un jour ci-dessus pour la prévoir."
+
+#: qml/BoardWindow.qml
+msgid "%1, window menu"
+msgstr "%1, menu de la fenêtre"
+
+#: qml/BoardWindow.qml
+msgid "Minimize"
+msgstr "Réduire"
+
+#: qml/BoardWindow.qml
+msgid "Maximize"
+msgstr "Agrandir"
+
+#: qml/BoardWindow.qml
+msgid "Restore size"
+msgstr "Restaurer la taille"

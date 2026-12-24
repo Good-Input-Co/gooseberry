@@ -27,6 +27,7 @@ gooseberry_test(tst_stuck_requests desktop/tst_stuck_requests.cpp gooseberry-des
 gooseberry_test(tst_screens screens/tst_screens.cpp
     gooseberry-desktop gooseberry-screens gooseberry-screensplugin Qt6::Gui Qt6::Quick KF6::I18n KF6::I18nQml KF6::SonnetCore)
 set_target_properties(tst_screens PROPERTIES QT_QML_MODULE_NO_IMPORT_SCAN ON)
+gooseberry_topbar(tst_screens)
 # The placeholder's drawn colour in KDE's own style, which Gooseberry runs in.
 add_test(NAME tst_placeholder_kde COMMAND tst_screens placeholderIsTheNotesInk)
 set_tests_properties(tst_placeholder_kde PROPERTIES
@@ -64,6 +65,7 @@ target_include_directories(tst_spread PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(tst_spread PRIVATE
     gooseberry-desktop gooseberry-screensplugin Qt6::DBus Qt6::Test KF6::I18n KF6::I18nQml)
 set_target_properties(tst_spread PROPERTIES QT_QML_MODULE_NO_IMPORT_SCAN ON)
+gooseberry_topbar(tst_spread)
 add_test(NAME tst_spread COMMAND ${DBUS_RUN_SESSION}
     --config-file=${CMAKE_CURRENT_SOURCE_DIR}/bus/private-bus.conf -- $<TARGET_FILE:tst_spread>)
 set_tests_properties(tst_spread PROPERTIES

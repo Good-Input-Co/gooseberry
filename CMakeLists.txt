@@ -142,6 +142,17 @@ target_link_libraries(gooseberry PRIVATE
     Qt6::Widgets Qt6::QuickControls2
     KF6::CoreAddons KF6::DBusAddons KF6::I18n KF6::I18nQml)
 
+# The board window's own bar, the same folder in every Good Input app
+# (topbar/README.md), and the icon it shows.
+include(topbar/topbar.cmake)
+function(gooseberry_topbar target)
+    goodinput_topbar(${target})
+    qt_add_resources(${target} topbar_icon PREFIX /goodinput
+        BASE ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/data
+        FILES ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/data/io.github.carlsonjm.Gooseberry.svg)
+endfunction()
+gooseberry_topbar(gooseberry)
+
 install(TARGETS gooseberry ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 # Translations, as po/<language>/gooseberry.po; python3 tools/messages.py
 # --templates po makes the template.
@@ -152,8 +163,10 @@ configure_file(data/io.github.carlsonjm.gooseberry.service.in io.github.carlsonj
 # A search that calls the quick note before Gooseberry has started starts it.
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/io.github.carlsonjm.gooseberry.service DESTINATION ${KDE_INSTALL_DBUSSERVICEDIR})
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${GOOSEBERRY_APP_ID}.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+# Not under the app's own name: Plasma reopens the apps left open at sign-out,
+# but not one it finds an autostart entry of the same name for.
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${GOOSEBERRY_APP_ID}-autostart.desktop
-    DESTINATION ${KDE_INSTALL_AUTOSTARTDIR} RENAME ${GOOSEBERRY_APP_ID}.desktop)
+    DESTINATION ${KDE_INSTALL_AUTOSTARTDIR} RENAME ${GOOSEBERRY_APP_ID}.Background.desktop)
 install(FILES data/${GOOSEBERRY_APP_ID}.svg DESTINATION ${KDE_INSTALL_FULL_ICONDIR}/hicolor/scalable/apps)
 # The notes tool an assistant broker offers, beside the bus service it calls
 # (DESKTOP.md § Split Rock: the notes tool). Removing Gooseberry removes it.
