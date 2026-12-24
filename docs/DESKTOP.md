@@ -113,8 +113,8 @@ and its folder or window, opening the note rather than a file.
 Since 1.1, Search's Notes mode is a board of its own: every note before
 anything is typed and the ones with the words as they are typed (`Find` with no
 words, below). A note chosen there, or started with the words typed, opens on
-Gooseberry's own card and Search closes (`OpenOnCard`). The card then has a
-bar on top, "‹ Notes", leading back to Search's Notes (`Back`). Tettegouche's
+Gooseberry's own card and Search closes (`OpenOnCard`). The card then has
+"‹ Notes" on its top strip, leading back to Search's Notes (`Back`). Tettegouche's
 quick-note island on the panel starts a quick note on the card and keeps the
 pinned note in sight (`Pinned`; its `docs/AMBIENT-CONTRACT.md` § Quick note).
 
@@ -185,7 +185,7 @@ dictionary of strings to variants:
 | `OpenBoard(s noteId, s requestToken) → b` | Opens the board as an ordinary window, on the place that note sits in, or on Today for an empty id |
 | `Find(s words, u limit) → av` | The notes with those words in their text, their folder's name or the window they are stuck to, as the board's search finds them, tucked away ones included; no words, or only spaces, gives every note; the most recently changed first, and no more than `limit` (0 for all). Each a dictionary: `id`, `title` (the first words), `excerpt` (the line with the words, when they are not in the title; else empty), `colour`, `colourHex`, `folder`, `folderLabel`, `stuck` (`b`), `window` and `app` (when stuck), `tucked` (`b`), `changed` (ISO 8601), and from 1.1 `remind` (as the note's `remind` key) and `done` (`b`, marked done on the planner). It changes nothing and opens nothing |
 | `OpenNote(s noteId) → b` | Opens that note on Gooseberry's own card, as a tap on the board does; false for a note that is not there |
-| `OpenOnCard(a{sv} request) → b` | Opens Gooseberry's own card on the note `id`, as a tap on the board does, or, with no `id`, on a new note holding `text`. With `back`, the card has a bar on top bearing those words; taking it, or Esc, sends `Back` and puts the card away. False for an `id` that is not there. From 1.1 |
+| `OpenOnCard(a{sv} request) → b` | Opens Gooseberry's own card on the note `id`, as a tap on the board does, or, with no `id`, on a new note holding `text`. With `back`, the card has a button on its top strip bearing those words; taking it, or Esc, sends `Back` and puts the card away. False for an `id` that is not there. From 1.1 |
 | `ToggleCard()` | What the Capture action does, on a Gooseberry already running: the card on a new note, or, with the card up, forward again, or away while it is in use. After 1.1 |
 | `RemindOnCard(a{sv} request) → b` | Opens Gooseberry's own card on a new note holding `text`, with its reminder set to `remind`, an ISO 8601 time, and `back` as `OpenOnCard` takes it. The note is kept, and the card's Remind shows the time, where it is changed or taken away. False, with nothing opened or kept, for no words or for anything that is not a time. After 1.1 |
 | `Edit(s noteId) → a{sv}` | Makes that note the open one, for the search to write on as on a note `Start` began, finishing the one open before as `Done` does; a note that is not there is refused. From 1.1 |

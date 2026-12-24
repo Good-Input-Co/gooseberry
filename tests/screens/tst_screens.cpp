@@ -4,6 +4,7 @@
 #include "Board.h"
 #include "Capture.h"
 #include "ContextBar.h"
+#include "DockBand.h"
 #include "NoteStore.h"
 #include "Planner.h"
 #include "ReminderWords.h"
@@ -13,6 +14,8 @@
 #include <KLocalizedQmlContext>
 #include <KLocalizedString>
 #include <Sonnet/Speller>
+
+#include <functional>
 
 #include <QClipboard>
 #include <algorithm>
@@ -37,6 +40,7 @@
 #include <QQuickWindow>
 #include <QSignalSpy>
 #include <QSizeF>
+#include <QSGRendererInterface>
 #include <QTest>
 #include <QtQml/qqmlextensionplugin.h>
 
@@ -58,6 +62,7 @@ class FakeShell : public QObject
     Q_PROPERTY(QObject *planner MEMBER m_planner CONSTANT)
     Q_PROPERTY(QString backLabel MEMBER backLabel NOTIFY backLabelChanged)
     Q_PROPERTY(QObject *contextBar MEMBER contextBar CONSTANT)
+    Q_PROPERTY(QObject *dockBand MEMBER dockBand CONSTANT)
 
 public:
     FakeShell(NoteStore *store, Capture *capture, Places *places, PlaceNotes *notes)
@@ -73,6 +78,7 @@ public:
     QString newIn;
     QString backLabel;
     QObject *contextBar = nullptr;
+    QObject *dockBand = nullptr;
     int boards = 0;
     int wentBack = 0;
     int cards = 0;
@@ -111,7 +117,8 @@ private:
     QObject *m_planner;
 };
 
-// Stands in for Shuffle's Context Bar, as the shell gives it to the card.
+// Stands in for Shuffle's Context Bar or its dock, as the shell gives them to
+// the card.
 class FakeBar : public QObject
 {
     Q_OBJECT
@@ -1282,6 +1289,145 @@ private Q_SLOTS:
         m_capture->setColour(QStringLiteral("butter"));
     }
 
+    // What an empty note says to write is drawn in the note's own ink, seen
+    // through, on any paper. Read from the pixels: a style can draw another
+    // colour than the one it is given. Run in KDE's style too
+    // (tst_placeholder_kde).
+    void placeholderIsTheNotesInk_data()
+    {
+        QTest::addColumn<QString>("paper");
+        QTest::addColumn<bool>("checklist");
+        for (const char *paper : {"#F2D98A", "#E8B4A8", "#9ED6CB", "#C9D89A", "#D9D4CC", "#D74894", "#3DAEE9", "#203040"}) {
+            QTest::newRow(paper) << QString::fromLatin1(paper) << false;
+        }
+        QTest::newRow("title, pink") << QStringLiteral("#D74894") << true;
+        QTest::newRow("title, light") << QStringLiteral("#F2D98A") << true;
+    }
+    void placeholderIsTheNotesInk()
+    {
+        QFETCH(QString, paper);
+        QFETCH(bool, checklist);
+        m_capture->setColour(paper);
+        if (checklist) {
+            tap(m_view.get(), named(QStringLiteral("checklist")));
+        }
+        const QColor ground(paper);
+        QQuickItem *quick = named(QStringLiteral("paper"))->parentItem();
+        const QColor ink = quick->property("ink").value<QColor>();
+        const auto through = [&](int on, int under) {
+            return qRound(on * 0.68 + under * 0.32);
+        };
+        const QColor wanted(through(ink.red(), ground.red()), through(ink.green(), ground.green()), through(ink.blue(), ground.blue()));
+        const auto apart = [](const QColor &a, const QColor &b) {
+            return qMax(qAbs(a.red() - b.red()), qMax(qAbs(a.green() - b.green()), qAbs(a.blue() - b.blue())));
+        };
+        // The words' first line, right of the text cursor; on a checklist,
+        // the empty title's.
+        const QString place = checklist ? QStringLiteral("titleHint") : QStringLiteral("writingColumn");
+        QTRY_VERIFY(named(place) && named(place)->isVisible());
+        const QRectF at = named(place)->mapRectToScene(QRectF(6, checklist ? 0 : 12, checklist ? 30 : 120, checklist ? 24 : 32));
+        const auto drawn = [&] {
+            const QImage shot = m_view->grabWindow();
+            const qreal ratio = shot.devicePixelRatio();
+            QColor found = ground;
+            for (int y = qRound(at.top() * ratio); y < qRound(at.bottom() * ratio); ++y) {
+                for (int x = qRound(at.left() * ratio); x < qRound(at.right() * ratio); ++x) {
+                    const QColor pixel = shot.pixelColor(x, y);
+                    if (apart(pixel, ground) > apart(found, ground)) {
+                        found = pixel;
+                    }
+                }
+            }
+            return found;
+        };
+        QTRY_VERIFY2(apart(drawn(), wanted) <= 10,
+                     qPrintable(QStringLiteral("drawn %1, wanted %2").arg(drawn().name(), wanted.name())));
+        picture(m_view.get(), QStringLiteral("placeholder-%1%2").arg(paper.mid(1), checklist ? QStringLiteral("-title") : QString()));
+    }
+
+    // Every glyph on a note is drawn in the note's ink, as muted as the words
+    // beside it: the way back's arrow is the colour of its name. A see-through
+    // colour given to an icon itself is drawn as a solid grey, so none is.
+    void glyphsAreTheNotesInk_data()
+    {
+        QTest::addColumn<QString>("paper");
+        for (const char *paper : {"#F2D98A", "#E8B4A8", "#9ED6CB", "#C9D89A", "#D9D4CC", "#D74894", "#3DAEE9", "#203040"}) {
+            QTest::newRow(paper) << QString::fromLatin1(paper);
+        }
+    }
+    void glyphsAreTheNotesInk()
+    {
+        QFETCH(QString, paper);
+        m_capture->setColour(paper);
+        type(m_view.get(), QStringLiteral("Milk"));
+        note()->setProperty("closable", true);
+        note()->setProperty("backLabel", QStringLiteral("Notes"));
+        QQuickItem *back = named(QStringLiteral("back"));
+        QTRY_VERIFY(back->isVisible());
+        const QColor ink = note()->property("ink").value<QColor>();
+        const QColor ground(paper);
+
+        // The icons are told by what only an icon has.
+        QList<QQuickItem *> glyphs;
+        const std::function<void(QQuickItem *)> gather = [&](QQuickItem *item) {
+            if (item->property("isMask").toBool() && item->isVisible() && item->width() > 0) {
+                glyphs.append(item);
+            }
+            const auto children = item->childItems();
+            for (QQuickItem *child : children) {
+                gather(child);
+            }
+        };
+        gather(note());
+        QVERIFY(glyphs.size() >= 8);
+        for (QQuickItem *glyph : std::as_const(glyphs)) {
+            const QString source = glyph->property("source").toString();
+            const QColor colour = glyph->property("color").value<QColor>();
+            QVERIFY2(colour.alpha() == 255, qPrintable(source + QStringLiteral(" is given a see-through colour")));
+            QVERIFY2(colour.rgb() == ink.rgb(), qPrintable(source + QStringLiteral(" is ") + colour.name()));
+        }
+        QQuickItem *arrow = nullptr;
+        for (QQuickItem *glyph : std::as_const(glyphs)) {
+            if (back->isAncestorOf(glyph)) {
+                arrow = glyph;
+            }
+        }
+        QVERIFY(arrow);
+        QCOMPARE(qRound(arrow->opacity() * 100), 68);
+        // Without a graphics card's drawing, icons are drawn in the colours of
+        // their files; only with it can the colour itself be seen.
+        if (m_view->rendererInterface()->graphicsApi() == QSGRendererInterface::Software) {
+            QVERIFY(!qEnvironmentVariableIsSet("GOOSEBERRY_PRIVATE_DISPLAY"));
+            return;
+        }
+        const auto apart = [](const QColor &a, const QColor &b) {
+            return qMax(qAbs(a.red() - b.red()), qMax(qAbs(a.green() - b.green()), qAbs(a.blue() - b.blue())));
+        };
+        QTest::qWait(400);
+        const QImage shot = m_view->grabWindow();
+        const qreal ratio = shot.devicePixelRatio();
+        for (QQuickItem *glyph : std::as_const(glyphs)) {
+            const qreal through = glyph->opacity();
+            const auto mixed = [through](int on, int under) {
+                return qRound(on * through + under * (1 - through));
+            };
+            const QColor wanted(mixed(ink.red(), ground.red()), mixed(ink.green(), ground.green()), mixed(ink.blue(), ground.blue()));
+            const QRectF at = glyph->mapRectToScene(glyph->boundingRect());
+            QColor found = ground;
+            for (int y = qCeil(at.top() * ratio); y < qFloor(at.bottom() * ratio); ++y) {
+                for (int x = qCeil(at.left() * ratio); x < qFloor(at.right() * ratio); ++x) {
+                    const QColor pixel = shot.pixelColor(x, y);
+                    if (apart(pixel, ground) > apart(found, ground)) {
+                        found = pixel;
+                    }
+                }
+            }
+            QVERIFY2(apart(found, wanted) <= 12,
+                     qPrintable(QStringLiteral("%1 drawn %2, wanted %3").arg(glyph->property("source").toString(), found.name(), wanted.name())));
+        }
+        picture(m_view.get(), QStringLiteral("glyphs-") + paper.mid(1));
+    }
+
     // One line, already filled in: the folder, and the window in front.
     // Each opens its choices with a tap, and one more chooses.
     void folderAndWindowAreChips()
@@ -1669,10 +1815,80 @@ private Q_SLOTS:
         window->setProperty("keysRect", QRectF());
         QTRY_COMPARE(card->y(), 148.0);
 
-        // A smaller screen trims it, 20 clear of each edge.
+        // A smaller screen trims it, 20 clear of each side, under a maximized
+        // window's tabs and as far from the bottom.
         window->resize(800, 600);
         QTRY_COMPARE(card->width(), 760.0);
-        QTRY_COMPARE(card->height(), 560.0);
+        QTRY_COMPARE(card->height(), 410.0);
+        QCOMPARE(card->y(), 95.0);
+    }
+
+    // Between Shuffle's bars the card stands where the desktop's search does:
+    // on a tablet just under a maximized window's tabs, with the same room
+    // below it as above and clear of the dock; on a large display at its
+    // full size, centred between the bars.
+    void cardStandsWhereTheSearchDoes_data()
+    {
+        QTest::addColumn<QSize>("display");
+        QTest::addColumn<QRectF>("place");
+        QTest::newRow("tablet") << QSize(1280, 800) << QRectF(220, 119, 840, 562);
+        QTest::newRow("large display") << QSize(2194, 1463) << QRectF(677, 365, 840, 704);
+    }
+    void cardStandsWhereTheSearchDoes()
+    {
+        QFETCH(QSize, display);
+        QFETCH(QRectF, place);
+        Places places(m_store.get());
+        PlaceNotes notes(m_store.get());
+        FakeShell shell(m_store.get(), m_capture.get(), &places, &notes);
+        FakeBar bar;
+        bar.height = 24;
+        FakeBar dock;
+        dock.height = 53;
+        shell.contextBar = &bar;
+        shell.dockBand = &dock;
+        QQmlEngine engine;
+        KLocalization::setupLocalizedContext(&engine);
+        QQmlComponent component(&engine, QStringLiteral("io.github.carlsonjm.gooseberry"), QStringLiteral("CaptureWindow"));
+        std::unique_ptr<QObject> object(component.createWithInitialProperties({{QStringLiteral("shell"), QVariant::fromValue<QObject *>(&shell)}}));
+        QVERIFY2(object, qPrintable(component.errorString()));
+        auto *window = qobject_cast<QQuickWindow *>(object.get());
+        window->resize(display);
+        QMetaObject::invokeMethod(window, "open");
+        QVERIFY(QTest::qWaitForWindowExposed(window));
+        auto *card = window->property("card").value<QQuickItem *>();
+        const auto stands = [card] {
+            return QRectF(card->x(), card->y(), card->width(), card->height());
+        };
+        QTRY_COMPARE(stands(), place);
+        const QString name = QStringLiteral("place-%1-").arg(display.width());
+        picture(window, name + QStringLiteral("direct"));
+
+        // Opened from a search's Notes it stands the same, and nothing on it
+        // moves: the way back joins the strip between the colour and the
+        // buttons.
+        const QStringList kept{QStringLiteral("colourDot"), QStringLiteral("writingColumn"), QStringLiteral("openAsCard"),
+                               QStringLiteral("closeNote"), QStringLiteral("tray")};
+        QList<QRectF> before;
+        for (const QString &item : kept) {
+            QQuickItem *found = itemNamed(card, item);
+            before << found->mapRectToItem(card, found->boundingRect());
+        }
+        shell.setBack(QStringLiteral("Notes"));
+        QQuickItem *back = itemNamed(card, QStringLiteral("back"));
+        QTRY_VERIFY(back->isVisible());
+        QTest::qWait(50);
+        QCOMPARE(stands(), place);
+        for (int i = 0; i < kept.size(); ++i) {
+            QQuickItem *found = itemNamed(card, kept[i]);
+            QCOMPARE(found->mapRectToItem(card, found->boundingRect()), before[i]);
+        }
+        const QRectF backAt = back->mapRectToItem(card, back->boundingRect());
+        QVERIFY(backAt.left() >= before[0].right());
+        QVERIFY(backAt.right() <= before[2].left());
+        QCOMPARE(backAt.center().y(), before[0].center().y());
+        QVERIFY(backAt.bottom() <= before[1].top());
+        picture(window, name + QStringLiteral("back"));
     }
 
     // Under Shuffle the card's surface covers the Context Bar too. Keys tall
@@ -1697,17 +1913,18 @@ private Q_SLOTS:
         QVERIFY(QTest::qWaitForWindowExposed(window));
         auto *card = window->property("card").value<QQuickItem *>();
         QVERIFY(card);
-        // Without the keys the card rests where it does without a bar.
+        // Without the keys the card is centred in the room under the bar, and
+        // ends as far from the bottom as it starts from the top.
         // The card's place and height settle on frames of their own.
-        QTRY_COMPARE(card->y(), 148.0);
-        QTRY_COMPARE(card->height(), 704.0);
+        QTRY_COMPARE(card->y(), 164.0);
+        QTRY_COMPARE(card->height(), 672.0);
         window->setProperty("keysRect", QRectF(0, 600, 1600, 400));
         QTRY_COMPARE(card->height(), 548.0);
         QCOMPARE(card->y(), 42.0);
         QCOMPARE(card->y() + card->height(), 590.0);
         picture(window, QStringLiteral("card-keys-bar"));
         window->setProperty("keysRect", QRectF());
-        QTRY_COMPARE(card->y(), 148.0);
+        QTRY_COMPARE(card->y(), 164.0);
     }
 
     // The Context Bar's height, from its clock extent; anything but a
@@ -1727,9 +1944,24 @@ private Q_SLOTS:
         QCOMPARE(ContextBar::heightFrom("not json"), 0);
     }
 
+    // The dock's band, from its extent, read the same way; a band given up to
+    // the on-screen keys still counts.
+    void dockBandHeightFromItsExtent()
+    {
+        QCOMPARE(DockBand::heightFrom(R"({"schema":"co.goodinput.shuffle.dock-extent","version":1,"output":"eDP-1",)"
+                                      R"("presenting":true,"reserving":false,"band":{"height":53}})"),
+                 53);
+        const QByteArray elsewhere = R"({"schema":"co.goodinput.shuffle.dock-extent","version":1,)"
+                                     R"("presenting":false,"band":{"height":53}})";
+        QVERIFY(DockBand::isExtent(elsewhere));
+        QCOMPARE(DockBand::heightFrom(elsewhere), 0);
+        QVERIFY(!DockBand::isExtent(R"({"schema":"co.goodinput.shuffle.dock-extent","version":2})"));
+        QCOMPARE(DockBand::heightFrom("not json"), 0);
+    }
+
     // All notes opens the board as Gooseberry's own window, and the card
-    // goes. A note opened from a search's Notes has a bar on top leading back
-    // there, which Esc takes too; Esc on any other puts the card away.
+    // goes. A note opened from a search's Notes has the way back there on its
+    // strip, which Esc takes too; Esc on any other puts the card away.
     void cardOpensTheBoardAndGoesBack()
     {
         m_capture->setText(QStringLiteral("Flick threshold"));
@@ -1747,7 +1979,7 @@ private Q_SLOTS:
         QVERIFY(QTest::qWaitForWindowExposed(window));
         auto *card = window->property("card").value<QQuickItem *>();
         QTRY_COMPARE(card->width(), 840.0);
-        QVERIFY(!itemNamed(card, QStringLiteral("backBar"))->isVisible());
+        QVERIFY(!itemNamed(card, QStringLiteral("back"))->isVisible());
 
         tap(window, itemNamed(card, QStringLiteral("allNotes")));
         QCOMPARE(shell.boards, 1);
@@ -1776,12 +2008,11 @@ private Q_SLOTS:
         tap(window, asCard);
         QCOMPARE(shell.cards, 1);
 
-        // From a search's Notes: the bar leads back, and so does Esc.
+        // From a search's Notes: ‹ Notes leads back, and so does Esc.
         shell.setBack(QStringLiteral("Notes"));
         QQuickItem *back = itemNamed(card, QStringLiteral("back"));
         QTRY_VERIFY(back->isVisible());
         QVERIFY(back->height() >= 44);
-        QVERIFY(itemNamed(card, QStringLiteral("page"))->mapToItem(card, QPointF()).y() >= back->mapToItem(card, QPointF()).y() + 30);
         picture(window, QStringLiteral("card-back"));
         tap(window, back);
         QCOMPARE(shell.wentBack, 1);
@@ -1790,7 +2021,7 @@ private Q_SLOTS:
         QCOMPARE(shell.wentBack, 2);
         QCOMPARE(finished.count(), 0);
         shell.setBack({});
-        QTRY_VERIFY(!itemNamed(card, QStringLiteral("backBar"))->isVisible());
+        QTRY_VERIFY(!itemNamed(card, QStringLiteral("back"))->isVisible());
         QTest::keyClick(window, Qt::Key_Escape);
         QCOMPARE(finished.count(), 1);
 
@@ -2325,9 +2556,18 @@ private Q_SLOTS:
 
 int main(int argc, char *argv[])
 {
+    // On a display of the test's own (tst_glyphs_drawn), drawn as on a
+    // desktop, icons in the colours they are given; elsewhere off screen.
+    const bool drawn = qEnvironmentVariable("GOOSEBERRY_PRIVATE_DISPLAY") == QLatin1String("1");
+    const QByteArray display = qgetenv("DISPLAY");
     TestHome home;
-    qputenv("QT_QPA_PLATFORM", "offscreen");
-    qputenv("QT_QUICK_BACKEND", "software");
+    if (drawn) {
+        qputenv("DISPLAY", display);
+        qputenv("QT_QPA_PLATFORM", "xcb");
+    } else {
+        qputenv("QT_QPA_PLATFORM", "offscreen");
+        qputenv("QT_QUICK_BACKEND", "software");
+    }
     // No tooltips under a resting pointer: they would take the next press
     // to close themselves, whatever desktop the tests run on. Controls that
     // ask for hover themselves, such as the floating New note, still have it.

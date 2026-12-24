@@ -9,10 +9,12 @@
 
 class QQmlEngine;
 class QQuickWindow;
+class QScreen;
 
 namespace Gooseberry {
 
 class ContextBar;
+class DockBand;
 class NoteStore;
 class Notifier;
 class PlaceNotes;
@@ -38,6 +40,8 @@ class Shell : public QObject
     Q_PROPERTY(QObject *stuck READ stuckObject CONSTANT)
     // Shuffle's Context Bar on the card's display (ContextBar).
     Q_PROPERTY(QObject *contextBar READ contextBarObject CONSTANT)
+    // Shuffle's dock on the card's display (DockBand).
+    Q_PROPERTY(QObject *dockBand READ dockBandObject CONSTANT)
     // Words for a bar on the card leading back to whoever opened the note
     // there, such as a search's Notes; empty for none.
     Q_PROPERTY(QString backLabel READ backLabel NOTIFY backLabelChanged)
@@ -129,11 +133,15 @@ private:
     QObject *plannerObject() const;
     QObject *stuckObject() const;
     QObject *contextBarObject() const;
+    QObject *dockBandObject() const;
     void setBack(const QString &label);
     QQuickWindow *captureWindow();
     QQuickWindow *boardWindow();
     QQuickWindow *create(const QString &name);
     void raiseCard();
+    // The bars along the top and bottom of a display, between which the card
+    // stands.
+    void readRoom(const QScreen *screen);
     // Lets presses through to the work everywhere but on the card.
     void pressOnlyOnCard();
 
@@ -153,6 +161,7 @@ private:
     Notifier *m_notifier;
     StuckNotes *m_stuck;
     ContextBar *m_contextBar;
+    DockBand *m_dockBand;
     QString m_backLabel;
 };
 

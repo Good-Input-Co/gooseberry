@@ -4,6 +4,7 @@
 #include "Board.h"
 #include "Capture.h"
 #include "ContextBar.h"
+#include "DockBand.h"
 #include "NoteStore.h"
 #include "Notifier.h"
 #include "Planner.h"
@@ -56,6 +57,7 @@ Shell::Shell(NoteStore *store, QQmlEngine *engine, QObject *parent)
         return create(QStringLiteral("StuckWindow"));
     }, this))
     , m_contextBar(new ContextBar(this))
+    , m_dockBand(new DockBand(this))
 {
     // The title bar's + starts a note stuck to its window, on the card.
     connect(m_stuck, &StuckNotes::newRequested, this, [this](const QString &window, const QString &app) {
@@ -154,6 +156,19 @@ QObject *Shell::stuckObject() const
 QObject *Shell::contextBarObject() const
 {
     return m_contextBar;
+}
+
+QObject *Shell::dockBandObject() const
+{
+    return m_dockBand;
+}
+
+void Shell::readRoom(const QScreen *screen)
+{
+    if (screen) {
+        m_contextBar->read(screen->name());
+        m_dockBand->read(screen->name());
+    }
 }
 
 void Shell::sleeping(bool goingToSleep)
@@ -277,6 +292,8 @@ QQuickWindow *Shell::captureWindow()
     if (!m_captureWindow) {
         return nullptr;
     }
+    // Known before the card first shows, so it opens where it will stand.
+    readRoom(QGuiApplication::primaryScreen());
     // Notes shown over a window come back once the card is gone, however it
     // went.
     connect(m_captureWindow, &QWindow::visibleChanged, this, [this](bool visible) {
@@ -284,8 +301,8 @@ QQuickWindow *Shell::captureWindow()
                         << "still meant to be up:" << m_captureWindow->property("shown").toBool();
         if (!visible) {
             m_stuck->setCardOpen(false);
-        } else if (m_captureWindow->screen()) {
-            m_contextBar->read(m_captureWindow->screen()->name());
+        } else {
+            readRoom(m_captureWindow->screen());
         }
     });
     // The compositor can place the card on another display once it is shown.
@@ -298,8 +315,8 @@ QQuickWindow *Shell::captureWindow()
         }
     });
     connect(m_captureWindow, &QWindow::screenChanged, this, [this](QScreen *screen) {
-        if (screen && m_captureWindow->isVisible()) {
-            m_contextBar->read(screen->name());
+        if (m_captureWindow->isVisible()) {
+            readRoom(screen);
         }
     });
     if (QGuiApplication::platformName().startsWith(QLatin1String("wayland"))) {

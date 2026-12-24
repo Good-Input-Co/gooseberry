@@ -52,6 +52,11 @@ Item {
     property bool asCard: false
     signal cardRequested()
     signal backRequested()
+    // The words of the way back to whoever opened the note, such as a
+    // search's Notes; empty when there is none. It stands on the strip beside
+    // the colour, so everything on the note is where it is without it.
+    property string backLabel: ""
+    signal wayBack()
     // What the top right holds, for the words to keep clear of.
     // On the quick card, as on a Card, a strip along the top holds the
     // colour at its left and Open as Card and Close at its right, and the
@@ -390,12 +395,11 @@ Item {
         contentItem: RowLayout {
             spacing: 12
             Item { implicitWidth: 0 }
-            Kirigami.Icon {
+            InkIcon {
                 source: Qt.resolvedUrl("icons/" + menuRow.glyph)
                 implicitWidth: 16
                 implicitHeight: 16
-                color: label.color
-                isMask: true
+                ink: label.color
             }
             QQC2.Label {
                 id: label
@@ -595,7 +599,12 @@ Item {
                         }
                         readOnly: quick.capture.readOnly
                         placeholderText: i18n("Write it down…")
-                        placeholderTextColor: Qt.alpha(quick.ink, 0.5)
+                        placeholderTextColor: quick.quiet
+                        // KDE's own text area draws its placeholder in the
+                        // desktop's disabled grey, whatever colour is asked
+                        // for above, so that grey is the note's ink here.
+                        Kirigami.Theme.inherit: false
+                        Kirigami.Theme.disabledTextColor: quick.quiet
                         color: quick.ink
                         wrapMode: TextEdit.Wrap
                         textFormat: TextEdit.PlainText
@@ -717,6 +726,21 @@ Item {
                         }
                     }
                 }
+
+                // Back to whoever opened the note, beside the colour.
+                IconButton {
+                    objectName: "back"
+                    visible: quick.stripHeight > 0 && quick.backLabel.length > 0
+                    anchors.left: colourDot.right
+                    anchors.verticalCenter: colourDot.verticalCenter
+                    glyph: "shuffle-back"
+                    showText: true
+                    horizontalPadding: 12
+                    faceSize: 32
+                    text: quick.backLabel
+                    ink: quick.quiet
+                    onClicked: quick.wayBack()
+                }
             }
 
             // What the words offer, each taken with a tap.
@@ -803,12 +827,11 @@ Item {
                     QQC2.ToolTip.visible: statusHover.hovered
                     QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
                     QQC2.ToolTip.text: trouble ? statusWords.text : i18n("Saved as you go")
-                    Kirigami.Icon {
+                    InkIcon {
                         implicitWidth: 16
                         implicitHeight: 16
                         source: Qt.resolvedUrl(parent.trouble ? "icons/lucide/triangle-alert.svg" : "icons/lucide/check.svg")
-                        color: parent.trouble ? Kirigami.Theme.negativeTextColor : Qt.alpha(Kirigami.Theme.textColor, 0.45)
-                        isMask: true
+                        ink: parent.trouble ? Kirigami.Theme.negativeTextColor : Qt.alpha(Kirigami.Theme.textColor, 0.45)
                         Accessible.name: parent.trouble ? statusWords.text : i18n("Saved as you go")
                     }
                     QQC2.Label {
@@ -1041,7 +1064,7 @@ Item {
                 color: folderName.activeFocus ? Qt.alpha(Kirigami.Theme.textColor, 0.07) : "transparent"
                 border.width: folderName.activeFocus ? 1 : 0
                 border.color: Kirigami.Theme.focusColor
-                Kirigami.Icon {
+                InkIcon {
                     anchors.left: parent.left
                     anchors.leftMargin: 12
                     anchors.verticalCenter: parent.verticalCenter
@@ -1050,8 +1073,7 @@ Item {
                     implicitHeight: 16
                     width: 16
                     height: 16
-                    color: Qt.alpha(Kirigami.Theme.textColor, 0.68)
-                    isMask: true
+                    ink: Qt.alpha(Kirigami.Theme.textColor, 0.68)
                 }
             }
         }
@@ -1392,7 +1414,7 @@ Item {
                 Layout.rightMargin: 6
                 implicitHeight: 44
                 placeholderText: i18n("Hex, such as #8FC3F0")
-                placeholderTextColor: Qt.alpha(Kirigami.Theme.textColor, 0.45)
+                placeholderTextColor: Qt.alpha(Kirigami.Theme.textColor, 0.68)
                 Accessible.name: i18n("Colour as hex")
                 inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhPreferUppercase
                 maximumLength: 7

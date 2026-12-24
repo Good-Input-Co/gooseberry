@@ -4,12 +4,14 @@ import QtQuick
 import QtQuick.Window
 import org.kde.kirigami as Kirigami
 
-// The quick note's surface: the whole display, with the note on a card the
-// size of the desktop search's, centred: one size on every display, 840 by
-// at most 704, trimmed only by a smaller screen. With the on-screen keys up the card
+// The quick note's surface: the whole display, with the note on a card where
+// the desktop's search stands and of its size: 840 by at most 704 on every
+// display, centred between the bars, but never higher than just under a
+// maximized window's tabs, and as far from the screen's bottom as from its
+// top. With the on-screen keys up the card
 // rises only as far as it must to stay above them, then shortens. All notes
 // opens the board as Gooseberry's own window and the card goes. A note opened
-// here from a search's Notes has a bar on top leading back there. The card
+// here from a search's Notes has the way back there on its top strip. The card
 // stays up while the person works around it: presses beside it reach the
 // work (Shell::pressOnlyOnCard), and the keyboard goes where they press. Only
 // its close button, Esc, or Notes' own button while the card is in use puts
@@ -24,8 +26,14 @@ Window {
     // Where the card may stand: the whole surface, as the desktop's search.
     property rect area: Qt.rect(0, 0, width, height)
     // Shuffle's Context Bar along the top, which the card keeps a gutter
-    // below as it keeps one above the keys; 0 without one.
+    // below as it keeps one above the keys, and its dock along the bottom; 0
+    // without them.
     readonly property real barHeight: shell.contextBar ? shell.contextBar.height : 0
+    readonly property real dockHeight: shell.dockBand ? shell.dockBand.height : 0
+    // The least the card rests below the top of the room: a maximized
+    // window's title bar, toolbar and tab row end just above it, as they do
+    // above the desktop's search (Tettegouche's Launcher.restingClear).
+    readonly property real restingClear: 95
     // Holding Kadunce's Spread centre, and the place Kadunce gives it.
     readonly property QtObject guest: shell.guest !== undefined ? shell.guest : null
     readonly property bool asGuest: guest !== null && guest.placed
@@ -175,15 +183,24 @@ Window {
         objectName: "card"
 
         // Floating, as Search floats: as wide as Search and as tall as Search
-        // with both its sections, never scaled up with a large display.
+        // at its working size, never scaled up with a large display.
         readonly property real universalWidth: 840
         readonly property real universalHeight: 704
+        // The room between the bars, and the card's place in it with the
+        // keys down: centred at its full height, or lower where that would
+        // cover a maximized window's tabs. Its lower edge is as far from the
+        // screen's bottom as its upper one is from the top, clear of the dock.
+        readonly property real roomTop: Math.max(root.area.y, root.barHeight)
+        readonly property real roomBottom: root.area.y + root.area.height - root.dockHeight
+        readonly property real fullHeight: Math.min(universalHeight, roomBottom - roomTop - 40)
+        readonly property real restTop: roomTop + Math.max(0, Math.round((roomBottom - roomTop - fullHeight) / 2),
+            Math.min(root.restingClear, roomBottom - roomTop - 10 - Math.min(fullHeight, 160)))
         readonly property real restHeight: root.asGuest ? root.guestRect.height
-            : Math.min(universalHeight, root.area.height - 40)
+            : Math.min(fullHeight, Math.min(roomBottom - 10, root.height - restTop) - restTop)
         readonly property real keysLine: root.height - root.keysReach
         // In Spread the card keeps the place Kadunce gave it and only shortens.
         readonly property real highest: root.asGuest ? root.guestRect.y
-            : Math.max(root.area.y, root.barHeight) + Math.min(10, Math.round((root.area.height - restHeight) / 2))
+            : roomTop + Math.min(10, Math.round((root.area.height - restHeight) / 2))
 
         Kirigami.Theme.colorSet: Kirigami.Theme.Window
         Kirigami.Theme.inherit: false
@@ -193,7 +210,7 @@ Window {
         height: Math.max(Math.min(restHeight, 160), Math.min(restHeight, keysLine - highest))
         x: root.asGuest ? root.guestRect.x : root.area.x + (root.area.width - width) / 2
         y: root.asGuest ? root.guestRect.y
-           : Math.max(highest, Math.min(keysLine - height, root.area.y + Math.round((root.area.height - height) / 2)))
+           : Math.max(highest, Math.min(keysLine - height, restTop))
         Behavior on x {
             enabled: root.asGuest
             NumberAnimation {
@@ -234,41 +251,19 @@ Window {
             y: root.asGuest || root.reducedMotion ? 0 : (1 - root.arrival) * 12
         }
 
-        // The way back to whoever opened the note here, as the search's own
-        // note page has.
-        Item {
-            id: backBar
-            objectName: "backBar"
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.top: parent.top
-            height: visible ? 56 : 0
-            visible: root.backLabel.length > 0
-            Kirigami.Theme.colorSet: Kirigami.Theme.Window
-            Kirigami.Theme.inherit: false
-            Kirigami.Theme.textColor: note.ink
-
-            Pill {
-                objectName: "back"
-                x: 16
-                y: 12
-                iconName: Qt.resolvedUrl("icons/suite/shuffle-back.svg")
-                text: root.backLabel
-                onClicked: root.shell.goBack()
-            }
-        }
-
         QuickNote {
             id: note
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.top: backBar.bottom
+            anchors.top: parent.top
             anchors.bottom: parent.bottom
             capture: root.shell.capture
             title: root.shell.applicationName()
             words: root.shell.reminderLabel !== undefined ? root.shell : null
             paperRadius: card.radius
             closable: true
+            backLabel: root.backLabel
+            onWayBack: root.shell.goBack()
             onBoardRequested: root.allNotes()
             onCardRequested: root.shell.openAsCard()
             onCloseRequested: {

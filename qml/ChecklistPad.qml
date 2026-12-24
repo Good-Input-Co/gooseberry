@@ -104,7 +104,7 @@ QQC2.ScrollView {
                 x: 20
                 anchors.verticalCenter: parent.verticalCenter
                 text: i18n("Title")
-                color: Qt.alpha(pad.ink, 0.4)
+                color: Qt.alpha(pad.ink, 0.68)
                 font.pixelSize: 20
                 font.weight: Font.Bold
             }
@@ -207,9 +207,10 @@ QQC2.ScrollView {
                     }
                     // An empty title says what it is for.
                     Text {
+                        objectName: "titleHint"
                         visible: row.index === 0 && !row.line.item && input.text.length === 0
                         text: i18n("Title")
-                        color: Qt.alpha(pad.ink, 0.4)
+                        color: Qt.alpha(pad.ink, 0.68)
                         font: input.font
                     }
                     Spelling {
