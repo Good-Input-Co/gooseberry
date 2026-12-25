@@ -170,6 +170,19 @@ msgstr "Guardar"
 msgid "Yesterday"
 msgstr "Ayer"
 
+#: qml/NoteWindow.qml
+msgctxt "a note's window: its first line, then the application"
+msgid "%1 — %2"
+msgstr "%1 — %2"
+
+#: qml/NoteWindow.qml
+msgid "Back to quick note"
+msgstr "Volver a la nota rápida"
+
+#: qml/NoteWindow.qml
+msgid "Close. The note is already kept."
+msgstr "Cerrar. La nota ya está guardada."
+
 #: qml/PlannerColumn.qml src/desktop/Notifier.cpp
 msgid "Done"
 msgstr "Hecho"
@@ -211,6 +224,10 @@ msgstr "Lista de verificación"
 msgid "Colour"
 msgstr "Color"
 
+#: qml/NoteWindow.qml
+msgid "Full screen"
+msgstr "Pantalla completa"
+
 #: qml/QuickNote.qml qml/StuckWindow.qml
 msgid "Copy"
 msgstr "Copiar"
@@ -218,6 +235,14 @@ msgstr "Copiar"
 #: qml/QuickNote.qml qml/StuckWindow.qml
 msgid "Copy all"
 msgstr "Copiar todo"
+
+#: qml/QuickNote.qml
+msgid "Drag to reorder, × to remove"
+msgstr "Arrastra para reordenar, × para eliminar"
+
+#: qml/QuickNote.qml
+msgid "Edit"
+msgstr "Editar"
 
 #: qml/QuickNote.qml
 msgid "Don't stick to a window"
@@ -228,12 +253,24 @@ msgid "Folder: %1"
 msgstr "Carpeta: %1"
 
 #: qml/QuickNote.qml
+msgid "Hex, such as #8FC3F0"
+msgstr "Hexadecimal, como #8FC3F0"
+
+#: qml/QuickNote.qml
 msgid "Keep in %1"
 msgstr "Guardar en %1"
 
 #: qml/QuickNote.qml
+msgid "Keep it"
+msgstr "Conservar"
+
+#: qml/QuickNote.qml
 msgid "Kept by a newer %1: read only"
 msgstr "Guardada por una versión más reciente de %1: solo lectura"
+
+#: qml/QuickNote.qml
+msgid "Make a colour"
+msgstr "Crear un color"
 
 #: qml/QuickNote.qml
 msgid "Make the lines a checklist"
@@ -263,6 +300,14 @@ msgstr "No pegada a una ventana"
 msgid "Note"
 msgstr "Nota"
 
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Open as Card"
+msgstr "Abrir como tarjeta"
+
+#: qml/QuickNote.qml
+msgid "Open as Card: the note in a window of its own, beside your apps"
+msgstr "Abrir como tarjeta: la nota en su propia ventana, junto a tus apps"
+
 #: qml/QuickNote.qml
 msgid "Pin to the Actions Panel"
 msgstr "Fijar en el panel de acciones"
@@ -283,6 +328,10 @@ msgstr "Recordar %1"
 #: qml/QuickNote.qml
 msgid "Remove"
 msgstr "Eliminar"
+
+#: qml/QuickNote.qml
+msgid "Remove this colour"
+msgstr "Eliminar este color"
 
 #: qml/QuickNote.qml
 msgid "Saved as you go"
@@ -336,6 +385,53 @@ msgid "A day later"
 msgstr "Un día después"
 
 #: qml/TimePicker.qml
+msgid "Back to the quick times"
+msgstr "Volver a las horas rápidas"
+
+#: qml/TimePicker.qml
+msgid "Down"
+msgstr "Bajar"
+
+#: qml/TimePicker.qml
+msgid "Hour"
+msgstr "Hora"
+
+#: qml/TimePicker.qml
+msgid "Minutes"
+msgstr "Minutos"
+
+#: qml/TimePicker.qml
+msgid "Morning or afternoon"
+msgstr "Mañana o tarde"
+
+#: qml/TimePicker.qml
+msgid "Noon"
+msgstr "Mediodía"
+
+#: qml/TimePicker.qml
+msgid "Pick a later time"
+msgstr "Elige una hora más tarde"
+
+#: qml/TimePicker.qml
+msgid "Pick a time"
+msgstr "Elegir una hora"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the day, then the time"
+msgid "Remind %1 at %2"
+msgstr "Recordar %1 a las %2"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the time"
+msgid "Remind today at %1"
+msgstr "Recordar hoy a las %1"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the time"
+msgid "Remind tomorrow at %1"
+msgstr "Recordar mañana a las %1"
+
+#: qml/TimePicker.qml
 msgid "A quarter hour earlier"
 msgstr "Un cuarto de hora antes"
 
@@ -358,6 +454,10 @@ msgstr "Fijar"
 #: qml/TimePicker.qml
 msgid "Tomorrow"
 msgstr "Mañana"
+
+#: qml/TimePicker.qml
+msgid "Up"
+msgstr "Subir"
 
 #: src/app/main.cpp
 msgid "Notes, stickies and a planner"
@@ -516,6 +616,19 @@ msgid "In 10 minutes"
 msgstr "En 10 minutos"
 
 #: src/desktop/QuickNoteService.cpp
+msgid "A note needs some words."
+msgstr "Una nota necesita algunas palabras."
+
+#: src/desktop/QuickNoteService.cpp
+msgid ""
+"These notes were kept by a newer Gooseberry, so nothing is added to them."
+msgstr "Estas notas son de una versión más reciente de Gooseberry, así que no se les añade nada."
+
+#: src/desktop/QuickNoteService.cpp
+msgid "There is no folder called %1."
+msgstr "No hay ninguna carpeta llamada %1."
+
+#: src/desktop/QuickNoteService.cpp
 msgid "This window · %1"
 msgstr "Esta ventana · %1"
 
@@ -577,6 +690,10 @@ msgid "Stuck to %1. Choose another window, or none"
 msgstr "Pegada a %1. Elige otra ventana, o ninguna"
 
 #: qml/QuickNote.qml
+msgid "Surprise me"
+msgstr "Sorpréndeme"
+
+#: qml/QuickNote.qml
 msgid "Choose a window to stick this note to"
 msgstr "Elige una ventana a la que pegar esta nota"
 
@@ -601,6 +718,14 @@ msgstr "Cerrar"
 msgid "Close (Esc). The note is already kept."
 msgstr "Cerrar (Esc). La nota ya está guardada."
 
+#: qml/QuickNote.qml
+msgid "Colour as hex"
+msgstr "Color en hexadecimal"
+
+#: qml/QuickNote.qml
+msgid "Colours"
+msgstr "Colores"
+
 #: qml/PlannerColumn.qml
 msgid "Nothing planned for today. Drag a note onto a day above to plan it."
 msgstr "Nada planeado para hoy. Arrastra una nota a un día de arriba para planearla."
@@ -624,3 +749,11 @@ msgstr "Maximizar"
 #: qml/BoardWindow.qml
 msgid "Restore size"
 msgstr "Restaurar tamaño"
+
+#: qml/ChecklistPad.qml
+msgid "Add a title"
+msgstr "Añadir un título"
+
+#: qml/ChecklistPad.qml qml/StuckWindow.qml
+msgid "Title"
+msgstr "Título"
