@@ -2,6 +2,10 @@
 Type=Application
 Name=Gooseberry
 Comment=Ready for a note from the first tap
+Comment[de]=Bereit für eine Notiz ab dem ersten Tippen
+Comment[es]=Lista para una nota desde el primer toque
+Comment[fr]=Prêt pour une note dès le premier toucher
+Comment[pt_BR]=Pronto para uma nota desde o primeiro toque
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/gooseberry --background --at-sign-in
 Icon=@GOOSEBERRY_APP_ID@
 NoDisplay=true
