@@ -4,9 +4,9 @@ What Gooseberry doesn't do yet, and what it won't do.
 
 ## Not yet
 
-- **Notes over a window need help from the desktop.** Tettegouche's panel, which
-  Shuffle includes, or Kadunce's Spread has to bring them up. On plain Plasma, a
-  window's notes are on the board under its name ([DESKTOP.md](DESKTOP.md) §
+- **Notes on windows need Kadunce.** Shuffle includes it. On plain Plasma you can
+  choose a window for a note, but the note stays on the board, under the window's
+  name. The notes dot is in Tettegouche's panel ([DESKTOP.md](DESKTOP.md) §
   Stuck notes on the bus).
 - **A renamed document loses its notes.** They stay in their folder, and on the
   board under the old name.

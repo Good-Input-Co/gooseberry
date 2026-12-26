@@ -129,7 +129,8 @@ virtual desktop.)
 ## Stick a note to a window
 
 A new note is stuck to nothing until you choose a window. A note started from a
-window's notes is already stuck to that window.
+window's notes is already stuck to that window. To see the note on its window, you
+need Kadunce. Without it, the note is on the board under the window's name.
 
 | Input | What happens |
 | --- | --- |

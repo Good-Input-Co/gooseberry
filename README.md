@@ -32,7 +32,7 @@ every Plasma release since 6.7. Works on its own; part of Shuffle for Plasma.
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="assets/readme/features/beside-1226.jpg" alt="The booking page scrolled down to the sauna times while the note stays open beside it"><br><b>Beside the work</b><br>Keep a note open next to the page you are using. This one is open as a window, side by side with the browser.</td>
-    <td width="50%" valign="top"><b>Stuck to a window</b><br>Stick a note to a window and it stays with the document in it. The note's own file keeps the name of that window or document. On plain Plasma you find it on the board, under the window's name. With Shuffle, Tettegouche or Kadunce it also shows over the window.<br><br><b>Plain files</b><br>Each note is a Markdown file that any editor can open. A note you remove goes to the desktop's trash, and Undo brings it back.</td>
+    <td width="50%" valign="top"><b>Stuck to a window (needs Kadunce)</b><br>Stick a note to a window and it comes back with the document in it. You need <a href="https://github.com/Good-Input-Co/kadunce">Kadunce</a>, which Shuffle includes. Without it, the note waits on the board under the window's name. The note's own file keeps the name of that window or document.<br><br><b>Plain files</b><br>Each note is a Markdown file that any editor can open. A note you remove goes to the desktop's trash, and Undo brings it back.</td>
   </tr>
 </table>
 
@@ -64,8 +64,9 @@ mouse, right-click where it says hold.
   <tr><td><b>Copy words from a note</b></td><td>Hold a word</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/key-ctrl-c-dark.png"><img src="assets/readme/key-ctrl-c-light.png" alt="Ctrl+C" width="47" height="22"></picture></td></tr>
 </table>
 
-A window's notes dot appears only with Shuffle or Tettegouche. With Kadunce
-alone, open Spread, its view of all your windows, and tap the notes on a card.
+Notes on windows need Kadunce. Open Spread, its view of all your windows, and tap
+the notes on a card. The notes dot is in the panel that comes with Shuffle or
+Tettegouche.
 
 Every tap and key, and what happens, is in [docs/INPUT.md](docs/INPUT.md).
 
