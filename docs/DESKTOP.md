@@ -1,406 +1,431 @@
-# With cards and Search
+# D-Bus and desktop reference
 
-What Gooseberry adds where Kadunce's card workspace or Tettegouche's Search is
-present, what it reads from them, and what it would need from them. Gooseberry
-is complete without either; it looks for each at run time.
+How other programs work with Gooseberry: how to start it, the D-Bus calls it
+offers, and what it does when Kadunce, Tettegouche, Shuffle or Split Rock is
+installed. It needs none of them, and looks for each while it runs.
 
-## What Gooseberry offers any desktop
+- [Starting Gooseberry](#starting-gooseberry)
+- [What it reads from the desktop](#what-it-reads-from-the-desktop)
+- [Tettegouche: notes in Search](#tettegouche-notes-in-search), with [the quick
+  note in Search](#the-quick-note-in-search), the `QuickNote` interface
+- [Stuck notes on the bus](#stuck-notes-on-the-bus), the `StuckNotes` interface
+- [Kadunce: cards and Spread](#kadunce-cards-and-spread)
+- [Shuffle's bars](#shuffles-bars)
+- [Split Rock](#split-rock)
+- [Needs](#needs)
 
-Gooseberry needs nothing from Kadunce, Tettegouche or Shuffle. On any Plasma
-desktop it reads two things from the desktop itself: the window in front, which
-a new note is stuck to by default, and the current workspace's name, whose
-folder a new note is kept in. It also notices a window opening
-on a document, for "next time this opens", and shows reminders through the
-desktop's standard notifications (`org.freedesktop.Notifications` on the
-session bus), so whatever shows notifications on that desktop shows them. Both
-come from Plasma's own window list, which Plasma opens to Gooseberry because
-its desktop file asks for it. Plasma's own shell, its panels, dock and their
-menus, never counts as the window in front: New note from a dock icon's menu
-sticks to the window that was in front before the menu opened. Where the
-desktop says nothing, a note starts stuck to nothing, in the workspace's folder
-or Inbox.
+Kadunce shows windows as cards, and Spread is its view of all of them.
+Tettegouche is the search. Split Rock is the assistant. Shuffle for Plasma is
+the desktop that bundles them.
 
-A dock, a panel or Search starts Gooseberry by its desktop file,
-`io.github.carlsonjm.Gooseberry`:
+D-Bus names and dictionary keys use British spelling, such as `colour`. Copy
+them exactly.
 
-| To | Start |
+## Starting Gooseberry
+
+Start Gooseberry by its desktop file, `io.github.carlsonjm.Gooseberry`, or by
+command:
+
+| To | Desktop file | Command |
+| --- | --- | --- |
+| Open the board, an ordinary window | The entry, or its `Board` action, All notes | `gooseberry` or `gooseberry --board` |
+| Open the quick note | Its `Capture` action, New note | `gooseberry --capture` |
+| Start with nothing on screen | The autostart entry | `gooseberry --background` |
+
+- Gooseberry starts at sign-in and keeps running. Every later start reaches that
+  copy.
+- The quick note is a layer, not a window. A program that waits for an app's
+  window to appear shouldn't wait for this one.
+- To show the quick note in your own window, use the interface in § The quick
+  note in Search.
+
+## What it reads from the desktop
+
+On any Plasma desktop, Gooseberry uses:
+
+| What | For |
 | --- | --- |
-| Open the board, as an ordinary window | The desktop file, `gooseberry`, its Board action, All notes, or `gooseberry --board` |
-| Capture a note, on the quick-note card | Its Capture action, New note, or `gooseberry --capture` |
+| Plasma's window list | Listing the open windows under the pin, the one in front first. It also shows when a document opens, for "next time this opens" |
+| The current workspace's name | Choosing the folder for a new note. A workspace is a Plasma virtual desktop |
+| `org.freedesktop.Notifications` on the session bus | Showing reminders |
 
-The quick-note card is not a window: a desktop that waits for an opened
-application's window does not wait for it. A search that hosts the quick note
-itself uses the interface in § The quick note in Search instead.
-
-Every start reaches the one running Gooseberry, which comes up with the
-session.
-
-## Kadunce: notes that belong to a card
-
-### What Kadunce offers today
-
-Kadunce publishes a versioned, read-only workspace snapshot on the session bus
-(its `docs/TETTEGOUCHE-CONTEXT.md`, version 1): the window in front, every
-application window with its card membership, the Active card and its Stack.
-Gooseberry reads one thing from it, to place the quick-note card (below):
-whether Kadunce is showing Spread. The window a note is stuck to comes from
-Plasma's window list, with or without Kadunce. Kadunce's own terms, such as
-Spread, Active card, Stack and Bento, are defined in its `docs/TERMINOLOGY.md`.
-
-A Stack and a Bento pair are made by hand in Kadunce. Robin can already hold a
-Gooseberry window and let it go on a card to stack them, or drag it to an edge
-to sit beside a card. Gooseberry cannot make either happen itself.
-
-### The quick note in Spread
-
-Kadunce lets an application hold Spread's centre as a companion guest (its
-`docs/TETTEGOUCHE-CONTEXT.md` § Companion guests, protocol 1), and the
-quick-note card does. Each time the card opens, Gooseberry reads Kadunce's
-workspace snapshot:
-
-| Kadunce shows | The card |
-| --- | --- |
-| Spread (`cardStage.presentation` is `cardLine`) | Asks for the centre if `companionGuestProtocolVersion()` is exactly `1`, and if given it is drawn at the reply's `card` rectangle; a press outside the card is Spread's |
-| An Active card (`active`) | Asks for nothing and stands on its own, as without Kadunce |
-| Anything else, or no Kadunce, or an older one | Stands on its own, as without Kadunce |
-
-The card asks with `beginCompanionGuest(its unique bus name, "/CompanionGuest",
-"io.github.carlsonjm.Gooseberry.CompanionGuest")`, and answers there:
-
-| Method | Gooseberry |
-| --- | --- |
-| `dismissGuest()` | Another guest took the centre: the card closes, the note kept. Nothing is asked back |
-
-A card that closes on its own, by Esc, its close button, All notes, or a card chosen in Spread, calls
-`endLauncherGuest()` once.
-
-**All notes.** In Spread, over an Active card and without Kadunce alike, All
-notes opens the board as Gooseberry's own window, the one its entry opens, and
-the card goes. Kadunce shows that window as it shows any other, with its title
-bar. The card neither grows nor asks Kadunce to place the board
-(`setLauncherGuestExpanded`, `prepareLauncherGuestLaunch`): a board placed in
-the card's room had no title bar and stood over Shuffle's top panel.
-
-### What Kadunce does not offer
-
-- **Room beside a card.** Kadunce makes room on the Active card for the keys
-  and for nothing else. Gooseberry shows a card's notes over its window and as
-  a stack in Spread instead, and asks for room only if a rail beside the card
-  is ever revisited.
-- **Stacking on request.** Kadunce takes a request to open an application at
-  a point (its `docs/REQUESTS.md`), but none to stack a window with a card.
-  Stacking a Gooseberry window with its card for Robin would need one.
-- **Identity that outlives a window.** A card's identity lasts as long as its
-  window. A note that comes back with a document uses an anchor Gooseberry
-  keeps itself: the application and the document's name, read from the
-  window's title.
+- Plasma gives Gooseberry the window list because its desktop file asks for it.
+- Plasma's panels, dock and menus never count as a window.
+- A new note is stuck to nothing, in the workspace's folder or in Inbox.
 
 ## Tettegouche: notes in Search
 
-### What Tettegouche offers today
+Search finds notes in three ways:
 
-Search draws only from a closed list of local sources: applications, KDE's file
-index and recent documents, settings, a calculator, unit conversion and notes
-from a running Gooseberry (its `docs/SEARCH-CONTRACT.md`). Notes are plain
-files, so KDE's file index already finds them by name, and by content where
-indexing allows, and Search lists them as files with no extra work. Tettegouche is the bridge that makes them look
-like notes.
+- **As files.** Notes are plain files, so KDE's file index finds them by name,
+  and by content where indexing allows.
+- **As notes among its results.** Search calls `Find` with the words typed. It
+  lists each note with its color and its folder or window, and opens it with
+  `OpenNote`.
+- **In its Notes mode,** a board of every note, from `Find` with no words. A
+  note chosen there, or started with the words typed, opens on Gooseberry's card
+  with `OpenOnCard`, and Search closes. The card then has **‹ Notes** on its top
+  strip, which sends `Back`.
 
-Search also asks Gooseberry for the notes with the words
-typed (`Find`, below) and lists them among its results, each with its colour
-and its folder or window, opening the note rather than a file.
-
-Since 1.1, Search's Notes mode is a board of its own: every note before
-anything is typed and the ones with the words as they are typed (`Find` with no
-words, below). A note chosen there, or started with the words typed, opens on
-Gooseberry's own card and Search closes (`OpenOnCard`). The card then has
-"‹ Notes" on its top strip, leading back to Search's Notes (`Back`). Tettegouche's
-quick-note island on the panel starts a quick note on the card and keeps the
-pinned note in sight (`Pinned`; its `docs/AMBIENT-CONTRACT.md` § Quick note).
+Tettegouche's quick note island on the panel starts a quick note, keeps the
+pinned note in sight (`Pinned`), and draws the dot for the window in use (§
+Stuck notes on the bus).
 
 ### The quick note in Search
 
-Search can host the quick note as one of its modes (`DECISIONS.md`), as it
-does with a Gooseberry that has no `OpenOnCard`. Search draws the note pad in its
-own window; Gooseberry keeps the note and offers it on the session bus. Search
-loads none of Gooseberry's code.
+A search can draw the quick note in its own window, using this interface.
+Gooseberry keeps the note, and the search loads none of its code. Tettegouche
+does this with a Gooseberry that has no `OpenOnCard`.
 
-- **Service:** `io.github.carlsonjm.gooseberry`, owned by the one running
-  Gooseberry. A call before Gooseberry has started starts it, from its bus
-  service file, and is answered once it is ready.
-- **Object:** `/QuickNote`. **Interface:**
-  `io.github.carlsonjm.Gooseberry.QuickNote`.
-- **Version:** `ProtocolVersion()` returns `1`. A caller uses the interface only
-  when the number is one it knows. A method or a key added later, which a
-  version-1 caller can ignore, keeps the number; any other change raises it.
-  What was added within version 1 is listed under the tables below, so a
-  caller knows what an older Gooseberry may lack.
+| | |
+| --- | --- |
+| Service | `io.github.carlsonjm.gooseberry` |
+| Object | `/QuickNote` |
+| Interface | `io.github.carlsonjm.Gooseberry.QuickNote` |
+| Version | `ProtocolVersion()` returns `1` |
 
-The quick note in Search is a session of its own, separate from the note on
-Gooseberry's card. Every method that changes the note writes it to the folder
-before it returns, and every method returns the note as Gooseberry keeps it, a
-dictionary of strings to variants:
+- **Starting:** a call starts Gooseberry if it isn't running, and gets its reply
+  once Gooseberry is ready.
+- **Version:** use the interface only if you know the number. A new method or
+  key that you can ignore doesn't raise it; any other change does. § Added
+  within version 1 lists what an older Gooseberry may lack.
+- **One open note:** the note open through this interface is separate from the
+  note on Gooseberry's card.
+- **Saving:** every method that changes the note saves it before it returns.
+- **Errors:** the `Set…` methods return a D-Bus error if no note is open, or if
+  a value isn't valid.
+
+#### The note's state
+
+Most methods return the open note as a dictionary of strings to variants
+(`a{sv}`):
 
 | Key | Type | What it is |
 | --- | --- | --- |
-| `open` | `b` | A note is open in this session |
-| `id` | `s` | The note's id; empty until it has text and is kept |
-| `kept` | `b` | The note is in the folder |
-| `pinned` | `b` | The note is the pinned one. From 1.1 |
+| `open` | `b` | A note is open |
+| `id` | `s` | The note's id. Empty until it has text and is saved |
+| `kept` | `b` | The note is saved in the folder |
+| `pinned` | `b` | The note is the pinned one |
 | `text` | `s` | The note's text |
-| `colour` | `s` | Its colour's name |
-| `colours`, `colourHexes` | `as`, `as` | The five colours in order, and their colours as `#RRGGBB` |
-| `folder` | `s` | The folder it is kept in, by name; empty for Inbox |
-| `folderLabel` | `s` | That folder in the words Folder shows on the card |
-| `folders` | `av` | What Folder offers, in the card's order: the workspace's folder, Inbox, then the rest; each a dictionary: `name` (empty for Inbox), `label`, `chosen` (`b`) and `workspace` (`b`, the workspace's own) |
+| `colour` | `s` | Its color: one of the five names, or `#RRGGBB` |
+| `colours`, `colourHexes` | `as`, `as` | The person's color list in order, and the same colors as `#RRGGBB`. It starts as the five named colors, has at most twelve, and may be empty. Entries may be names or `#RRGGBB` |
+| `folder` | `s` | Its folder's name. Empty for Inbox |
+| `folderLabel` | `s` | That folder in the words the card shows |
+| `folders` | `av` | The folders to offer, in the card's order: the workspace's, Inbox, then the rest. Each has `name` (empty for Inbox), `label`, `chosen` (`b`) and `workspace` (`b`, it's the workspace's own) |
 | `stuck` | `b` | The note is stuck to `window` |
-| `windows` | `av` | What Stuck to offers, in the card's order: the note's own window when it is no longer open, then the open windows, the one in front first; each a dictionary: `window`, `app`, `label` (the words to show) and `chosen` (`b`) |
-| `window`, `app`, `workspace` | `s` | The window the note was written on or stuck to, its application, and the workspace it was written on |
-| `belongs`, `project`, `choices` | `s`, `s`, `av` | Belongs to, for a caller from before folders: `belongs` is `window` when stuck, else `project` in a folder and `loose` in Inbox; `project` is the folder; `choices` offers the window, then Inbox as `loose` and each folder as a `project`, each a dictionary: `kind`, `label`, `project`, `chosen` (`b`) |
-| `readOnly` | `b` | The note or folder is kept by a newer Gooseberry and is not changed |
-| `problem` | `s` | Why the last change could not be kept; empty when it was |
-| `remind` | `s` | The reminder: an ISO 8601 time with its offset, `opens` for the next time the note's window opens, or empty for none |
-| `remindLabel` | `s` | The reminder in the words Remind shows on the card, such as "Tomorrow 9:00 AM"; empty for none |
-| `remindChoices` | `av` | What Remind offers, in the card's order, each a dictionary: `kind` (`later`, `evening`, `tomorrow`, `opens` or `pick`), `label` (the words to show) and `time` (ISO 8601, for the first three; empty otherwise). `opens` only for a note written on a window; `pick` is for the search's own way to choose a day and time |
+| `windows` | `av` | The windows to offer, in the card's order: the note's own window if it's closed, then the open ones, the one in front first. Each has `window`, `app`, `label` and `chosen` (`b`) |
+| `window`, `app` | `s` | The window the note is stuck to, or was last stuck to, and its application |
+| `workspace` | `s` | The workspace the note was written on |
+| `readOnly` | `b` | A newer Gooseberry wrote the note or folder, so it can't be changed here |
+| `problem` | `s` | Why the last change couldn't be saved. Empty when it was |
+| `remind` | `s` | The reminder: an ISO 8601 time with its offset, `opens` for the next time the note's window opens, or empty |
+| `remindLabel` | `s` | The reminder in the words the card shows, such as "Tomorrow 9:00 AM". Empty for none |
+| `remindChoices` | `av` | The times to offer, in the card's order. Each has `kind` (`later`, `evening`, `tomorrow`, `opens` or `pick`), `label`, and `time` (ISO 8601 for the first three, otherwise empty). `opens` is there only for a note that is or was stuck to a window. `pick` stands for your own way to choose a day and time |
 | `checklist` | `b` | The note is a checklist |
-| `lines` | `av` | Every line of the text in order, each a dictionary: `text` (without the box), `item` (`b`, it has a box) and `checked` (`b`) |
+| `lines` | `av` | Every line in order. Each has `text` (without the box), `item` (`b`, it has a box) and `checked` (`b`) |
+| `belongs`, `project`, `choices` | `s`, `s`, `av` | For callers from before folders. `belongs` is `window` when stuck, otherwise `project` in a folder and `loose` in Inbox. `project` is the folder. `choices` offers the window, Inbox as `loose`, and each folder as a `project`. Each has `kind`, `label`, `project` and `chosen` (`b`) |
+
+#### Writing a note
 
 | Method | What it does |
 | --- | --- |
-| `ProtocolVersion() → u` | The version, `1` |
-| `Start() → a{sv}` | Starts a note, stuck to nothing and kept in the workspace's folder, or resumes the one the last `Start` began and nothing has finished |
-| `State() → a{sv}` | The note as it is |
-| `SetText(s text) → a{sv}` | Sets the text. Search sends it at each pause, as Gooseberry's card writes; the first text keeps the note |
-| `SetColour(s name) → a{sv}` | One of the five colours, or a colour of the person's own as `#RRGGBB`; anything else is refused |
-| `SetBelongs(s kind, s project) → a{sv}` | Belongs to, for a caller from before folders: `window` sticks the note to its window; `project` keeps it in that folder, made when new, `workspace` in the workspace's folder and `loose` in Inbox, each unsticking it |
-| `SetFolder(s name) → a{sv}` | Keeps the note in that folder, made when new; empty is Inbox. A name that cannot be a folder's is refused |
-| `SetStuck(s window, s app) → a{sv}` | Sticks the note to that window, by its document's name and application, as `windows` gives them; an empty window unsticks it. The folder stays |
-| `SetReminder(s when) → a{sv}` | Sets the reminder: an ISO 8601 time, `opens`, or empty to take it away. A new reminder replaces the old one and is shown once more. `opens` on a note written on no window, and anything else that is not a time, are refused |
-| `SetChecklist(b on) → a{sv}` | Turns the text into a checklist, as Checklist on the card does, or back into plain text |
-| `SetLineChecked(u line, b checked) → a{sv}` | Ticks or unticks the item on that line, counted from 0 as in `lines`; a line that is not an item is refused |
-| `Done() → a{sv}` | Finishes the note, as putting the card away does; a note left empty goes to the trash. The next `Start` begins a new one |
-| `TuckAway() → a{sv}` | Tucks the note away and finishes it |
+| `ProtocolVersion() → u` | Returns the version, `1` |
+| `Start() → a{sv}` | Starts a note, stuck to nothing, in the workspace's folder. If the last `Start` note isn't finished, it resumes that one |
+| `Edit(s noteId) → a{sv}` | Makes an existing note the open one, and finishes the one open before. Error if the note isn't there |
+| `State() → a{sv}` | Returns the open note |
+| `SetText(s text) → a{sv}` | Sets the text. Call it at each pause in typing. The first text saves the note |
+| `SetColour(s name) → a{sv}` | Sets one of the five colors by name, or any color as `#RRGGBB`. Anything else is an error |
+| `SetFolder(s name) → a{sv}` | Moves the note to that folder, and makes the folder if it's new. Empty is Inbox. A name that can't be a folder's is an error |
+| `SetStuck(s window, s app) → a{sv}` | Sticks the note to that window, as `windows` names it. An empty window unsticks it. The folder doesn't change |
+| `SetReminder(s when) → a{sv}` | Sets an ISO 8601 time or `opens`, or clears the reminder if empty. It replaces the old one and is shown once. `opens` is an error for a note that was never stuck to a window, and so is anything that isn't a time |
+| `SetChecklist(b on) → a{sv}` | Turns the text into a checklist, or back into plain text |
+| `SetLineChecked(u line, b checked) → a{sv}` | Ticks or unticks a line, counted from 0 as in `lines`. A line that isn't an item is an error |
+| `SetBelongs(s kind, s project) → a{sv}` | For callers from before folders. `window` sticks the note to its window. `project` puts it in that folder, made if new; `workspace` in the workspace's folder; `loose` in Inbox. Those three also unstick it |
+| `Done() → a{sv}` | Finishes the note. An empty one goes to the trash. The next `Start` begins a new note |
+| `TuckAway() → a{sv}` | Tucks the note away and finishes it. Does nothing to a note that isn't saved yet |
 | `Remove() → a{sv}` | Moves the note to the desktop's trash and finishes it |
-| `UndoRemove() → a{sv}` | Brings back the note `Remove` sent to the trash; the reply's `restored` says whether it did |
-| `OpenBoard(s noteId, s requestToken) → b` | Opens the board as an ordinary window, on the place that note sits in, or on Today for an empty id |
-| `Find(s words, u limit) → av` | The notes with those words in their text, their folder's name or the window they are stuck to, as the board's search finds them, tucked away ones included; no words, or only spaces, gives every note; the most recently changed first, and no more than `limit` (0 for all). Each a dictionary: `id`, `title` (the first words), `excerpt` (the line with the words, when they are not in the title; else empty), `colour`, `colourHex`, `folder`, `folderLabel`, `stuck` (`b`), `window` and `app` (when stuck), `tucked` (`b`), `changed` (ISO 8601), and from 1.1 `remind` (as the note's `remind` key) and `done` (`b`, marked done on the planner). It changes nothing and opens nothing |
-| `OpenNote(s noteId) → b` | Opens that note on Gooseberry's own card, as a tap on the board does; false for a note that is not there |
-| `OpenOnCard(a{sv} request) → b` | Opens Gooseberry's own card on the note `id`, as a tap on the board does, or, with no `id`, on a new note holding `text`. With `back`, the card has a button on its top strip bearing those words; taking it, or Esc, sends `Back` and puts the card away. False for an `id` that is not there. From 1.1 |
-| `ToggleCard()` | What the Capture action does, on a Gooseberry already running: the card on a new note, or, with the card up, forward again, or away while it is in use. After 1.1 |
-| `RemindOnCard(a{sv} request) → b` | Opens Gooseberry's own card on a new note holding `text`, with its reminder set to `remind`, an ISO 8601 time, and `back` as `OpenOnCard` takes it. The note is kept, and the card's Remind shows the time, where it is changed or taken away. False, with nothing opened or kept, for no words or for anything that is not a time. After 1.1 |
-| `Edit(s noteId) → a{sv}` | Makes that note the open one, for the search to write on as on a note `Start` began, finishing the one open before as `Done` does; a note that is not there is refused. From 1.1 |
-| `SetPinned(b on) → a{sv}` | Pins the open note, or unpins it. One note is pinned at a time: pinning another unpins the first. A note not kept yet is refused. From 1.1 |
-| `Pinned() → a{sv}` | The pinned note: `id`, `title`, `colour` and `colourHex`; an empty dictionary when none is. From 1.1 |
-| `Read(s noteId) → a{sv}` | The whole of that note: `id`, `title` (the first words), `text` (all of it, as Markdown), `folder`, `folderLabel` and `changed` (ISO 8601). It changes nothing and opens nothing; an empty dictionary for a note that is not there. For the notes tool |
-| `Create(s text, s folder) → a{sv}` | Keeps a new note with that text in one call, in that folder, found by its name in any case, or in Inbox for an empty name or `Inbox`. It is a note of its own, stuck to nothing; the note open with `Start` or `Edit`, and the one on Gooseberry's card, are left as they are and told nothing. Returns `id` and `title`, or `problem`, in plain words, when nothing was kept: no words, a folder that is not there (which is never made), or notes kept by a newer Gooseberry. For the notes tool |
+| `UndoRemove() → a{sv}` | Brings back the note that `Remove` sent to the trash. `restored` in the reply says whether it did |
+
+#### Finding and opening notes
+
+| Method | What it does |
+| --- | --- |
+| `Find(s words, u limit) → av` | Finds notes (below). Changes and opens nothing |
+| `OpenBoard(s noteId, s requestToken) → b` | Opens the board on the place that note is in, or on Today for an empty id |
+| `OpenNote(s noteId) → b` | Opens the note on Gooseberry's card. If it's already open as a Card window, that window comes forward. False if the note isn't there |
+| `OpenOnCard(a{sv} request) → b` | Opens Gooseberry's card (below) |
+| `RemindOnCard(a{sv} request) → b` | Opens the card on a new note with `text` and a reminder at `remind`, an ISO 8601 time. The note is saved, and the person can change the time on the card. Takes `back`, as `OpenOnCard` does. False, with nothing opened or saved, if there is no text or the time isn't valid |
+| `ToggleCard()` | Does what the `Capture` action does: opens the card on a new note. If the card is up, brings it forward, or closes it when it's in use |
+
+`Find` looks in the notes' text, their folder's name and the window they're
+stuck to. It includes tucked-away notes. No words, or only spaces, gives every
+note. Results come most recently changed first, at most `limit` of them (0 for
+all). Each is a dictionary:
+
+- `id` and `title` (the first words)
+- `excerpt`: the line with the words. Empty if they're in the title
+- `colour`, `colourHex`, `folder`, `folderLabel`
+- `stuck` (`b`), with `window` and `app` when stuck
+- `tucked` (`b`), `changed` (ISO 8601), `remind` (as in the state above) and
+  `done` (`b`)
+
+`OpenOnCard` takes these keys, all optional:
+
+- `id` opens that note. If it's open as a Card window, that window comes
+  forward. The call returns false if the note isn't there.
+- `text`, without an `id`, starts a new note with those words.
+- `back` adds a button with those words to the card's top strip. Tapping it, or
+  `Esc`, sends `Back` and closes the card.
+
+`OpenNote` and `OpenOnCard` finish a note that is open through `Start` or
+`Edit`.
+
+#### The pin and the assistant
+
+| Method | What it does |
+| --- | --- |
+| `SetPinned(b on) → a{sv}` | Pins or unpins the open note. Only one note is pinned, so this unpins any other. Error if the note isn't saved yet |
+| `Pinned() → a{sv}` | Returns the pinned note's `id`, `title`, `colour` and `colourHex`, or an empty dictionary |
+| `Read(s noteId) → a{sv}` | Returns the whole note: `id`, `title`, `text` (Markdown), `folder`, `folderLabel` and `changed`. Empty dictionary if it isn't there. Changes and opens nothing |
+| `Create(s text, s folder) → a{sv}` | Saves a new note in one call, stuck to nothing, and returns `id` and `title` |
+
+For `Create`:
+
+- `folder` matches a folder's name in any mix of capitals. An empty name or
+  `Inbox` is Inbox.
+- Open notes are left alone, and no `Changed` signal is sent for them.
+- If nothing was saved, the reply has `problem`, in plain words. That happens
+  with no text, a folder that doesn't exist (it's never made), or notes written
+  by a newer Gooseberry.
+
+#### Signals
 
 | Signal | When |
 | --- | --- |
-| `Changed(a{sv})` | The open note changed other than by a call here: on the board, on Gooseberry's card, or by another program writing its file |
-| `BoardShown(s requestToken)` | The board's window, asked for by `OpenBoard` with that token, has drawn its first frame |
-| `PinnedChanged(a{sv})` | A note was pinned or unpinned, or the pinned note's first words or colour changed, or it was tucked away or removed, which unpins it. It carries what `Pinned()` returns. From 1.1 |
-| `Back()` | The card's way back, which an `OpenOnCard` with `back` asked for, was taken: the caller shows what the note was opened from. From 1.1 |
+| `Changed(a{sv})` | The open note changed other than by a call here: on the board, on Gooseberry's card, or in its file. This includes reminders and ticks |
+| `BoardShown(s requestToken)` | The board that `OpenBoard` asked for with that token has drawn its first frame |
+| `PinnedChanged(a{sv})` | A note was pinned or unpinned, or the pinned note's first words or color changed. Tucking away or removing a note unpins it. Carries what `Pinned()` returns |
+| `Back()` | The person took the way back that `back` asked for. Show what the note was opened from |
 
-**Reminders and checklists, added within version 1.** The keys `remind`,
-`remindLabel`, `remindChoices`, `checklist` and `lines`, and the methods
-`SetReminder`, `SetChecklist` and `SetLineChecked`. A version-1 caller that
-does not know them ignores them and keeps working as before. A search that
-offers them shows Remind and Checklist as the
-card does: Remind offers `remindChoices` and sends the chosen `time`, or
-`opens`; Checklist calls `SetChecklist`, each box calls `SetLineChecked`, and
-words typed in an item go with `SetText` as any typing does, the text keeping
-its `- [ ] ` and `- [x] ` markers. Gooseberry shows the reminder itself,
-wherever the note was written. `Changed` also reports a reminder or a tick made
-elsewhere.
+#### Added within version 1
 
-**Folders and Stuck to, added within version 1.** The keys `folder`,
-`folderLabel`, `folders`, `stuck`, `windows` and `app`, and the methods
-`SetFolder` and `SetStuck`. A caller from before folders keeps working: its Belongs
-to row now offers the window, Inbox and the folders, and each choice does what
-the row says. A search that offers them shows the card's two chips in place of
-Belongs to: Folder offers `folders` and a field for a new one, sending
-`SetFolder`; Stuck to offers `windows` and "Don't stick to a window", sending
-`SetStuck`.
+An older Gooseberry returns an unknown-method error for a method it lacks, and
+leaves out keys it lacks. Old callers keep working.
 
-**Find, added within version 1.** The methods `Find` and
-`OpenNote`. A search lists what `Find` gives among its results as notes, each
-saying its folder or window, and a tap calls `OpenNote`. Since a search asks
-as each letter is typed, it calls `Find` only while Gooseberry is running,
-without starting it, and never waits on the reply.
+| Added | Since | What a caller should do |
+| --- | --- | --- |
+| Keys `remind`, `remindLabel`, `remindChoices`, `checklist`, `lines`; methods `SetReminder`, `SetChecklist`, `SetLineChecked` | Before 1.1 | Offer Remind and Checklist only if the keys are there |
+| Keys `folder`, `folderLabel`, `folders`, `stuck`, `windows`, `app`; methods `SetFolder`, `SetStuck` | Before 1.1 | Use these in place of `SetBelongs` |
+| `Find` with words, `OpenNote` | Before 1.1 | Call `Find` only while Gooseberry is running, without starting it, and never wait on the reply |
+| `Find` with no words, and its keys `remind` and `done`; `Edit`, `OpenOnCard`, `Back`; the key `pinned`, `SetPinned`, `Pinned`, `PinnedChanged` | 1.1 | Without `OpenOnCard`, draw the quick note yourself |
+| `RemindOnCard` | 1.1.2 | Without it, send the words to `OpenOnCard`. If they name a day, the note offers the reminder |
+| `ToggleCard` | 1.1.14 | Call it only while Gooseberry runs, so the panel shows no app starting. Without it, run the `Capture` action |
+| `Read`, `Create` | 1.1 | The installed tool file says they exist (§ Split Rock) |
 
-**Added in 1.1, within version 1.** `Find` with no words, the keys
-`remind` and `done` on what it gives, the methods `Edit` and `OpenOnCard` and
-the signal `Back`, and the pin: the key `pinned`, the methods `SetPinned` and
-`Pinned` and the signal `PinnedChanged`. A search can then list the notes before
-anything is typed, as Gooseberry's board does, and hand a note, or a new one
-with the words typed, to Gooseberry's own card with `OpenOnCard`, with a way
-back to its Notes; a panel can keep the pinned note in sight. `OpenNote` and
-`OpenOnCard` finish a note a search had open with `Start` or `Edit`, as the
-card takes over. A caller that does not
-know them keeps working as before.
+#### Using it from a search
 
-**A reminder from a search, added after 1.1, within version 1.** The method
-`RemindOnCard`. A search that reads "remind me to check the build tomorrow"
-hands the words and the time to Gooseberry's own card in one call. An older
-Gooseberry answers it with an unknown-method error, and the caller hands the
-words to `OpenOnCard` instead, the day still among them, where the note
-offers to remind as it does for any note naming a day.
-
-**The card's button over the bus, added after 1.1, within version 1.** The
-method `ToggleCard() → ()` does what the Capture action does: the card on a
-new note, or, with the card up, forward again, or away while it is in use. A
-search's quick-note button calls it on a Gooseberry already running, so
-nothing is launched and the panel shows no application starting; an older
-Gooseberry answers with an unknown-method error and the caller runs the
-Capture action instead.
-
-**The notes tool, added within version 1.** The methods `Read` and `Create`,
-which an assistant broker calls for its `notes.read` and `notes.create` tools
-(§ Split Rock). They add to the interface and change nothing a search uses, so
-the number stays `1`, as Tettegouche's quick note and panel island ask for
-exactly. A caller that needs them knows they are there from the tool file
-installed with them; an older Gooseberry answers either with an unknown-method
-error.
-
-For All notes, Search calls `OpenBoard` with a token of its own and waits for
-`BoardShown` with that token: from then the board's window, whose application
-is `io.github.carlsonjm.Gooseberry`, is on screen, and Search can hand the
-moment to Kadunce so the window takes the card's place.
+- **Checklists:** a box calls `SetLineChecked`. Send words typed in an item with
+  `SetText`, keeping the text's `- [ ] ` and `- [x] ` markers.
+- **Reminders:** send the chosen `time`, or `opens`, with `SetReminder`.
+  Gooseberry shows the reminder itself.
+- **Folder:** offer `folders` and a field for a new name, and send `SetFolder`.
+- **Window:** offer `windows` and a choice for none. The card calls that "Not
+  stuck to a window". Send `SetStuck`.
+- **All notes:** call `OpenBoard` with a token and wait for `BoardShown` with
+  that token. The board's window, with the application id
+  `io.github.carlsonjm.Gooseberry`, is then on screen, and Kadunce can put it in
+  the card's place.
 
 ## Stuck notes on the bus
 
-Gooseberry tells the desktop which open windows have notes
-stuck to them, and answers a tap on them. A title bar draws the dot from it
-(Shuffle), and Spread draws each card's notes (Kadunce). Neither stores notes;
-each draws what this interface last reported.
+Gooseberry tells the desktop which open windows have notes, and the desktop
+draws them:
 
-- **Service:** `io.github.carlsonjm.gooseberry`, as for the quick note. A
-  caller never starts Gooseberry for this: it watches for the name and, while
-  it is absent, draws no dot and no stack.
-- **Object:** `/StuckNotes`. **Interface:**
-  `io.github.carlsonjm.Gooseberry.StuckNotes`.
-- **Version:** `ProtocolVersion()` returns `1`, with the same rule as the quick
-  note: a key or method a version-1 caller can ignore keeps the number.
-- **Callers inside the compositor** (a window decoration, an effect) call only
-  asynchronously, and never wait for a reply while drawing.
+- **A dot** for a window with notes. Tettegouche's quick note island on the
+  panel draws it for the window in use; in Shuffle that's in the Actions Panel.
+  A title bar can draw one too, but Shuffle's doesn't.
+- **The notes on each card** in Kadunce's Spread.
 
-One entry for each open window with at least one stuck note that is not
-tucked away, a dictionary of strings to variants:
+Without one of these, nothing brings a window's notes up over it. They're still
+on the board under the window's name. Callers store no notes. They draw what
+this interface last reported.
+
+| | |
+| --- | --- |
+| Service | `io.github.carlsonjm.gooseberry` |
+| Object | `/StuckNotes` |
+| Interface | `io.github.carlsonjm.Gooseberry.StuckNotes` |
+| Version | `ProtocolVersion()` returns `1`, with the same rule as the quick note's |
+
+- Don't start Gooseberry for this. Watch for the service name, and draw nothing
+  while it's absent.
+- Inside the compositor, such as in a window decoration or an effect, make only
+  asynchronous calls. Never wait for a reply while drawing.
+
+There is one entry for each open window with at least one stuck note that isn't
+tucked away. It's a dictionary of strings to variants:
 
 | Key | Type | What it is |
 | --- | --- | --- |
-| `windowIds` | `as` | The desktop's ids for that window, as Plasma's window list gives them: on Wayland the compositor's own id for the window, a UUID written with braces; on X11 the window id in decimal |
-| `caption` | `s` | The window's title as the desktop reports it now |
+| `windowIds` | `as` | The window's ids in Plasma's window list. On Wayland, the compositor's UUID in braces. On X11, the window id in decimal |
+| `caption` | `s` | The window's title now |
 | `app` | `s` | Its application, by desktop file name without `.desktop` |
-| `window` | `s` | The document the notes are stuck to, as a note's `window` header names it |
+| `window` | `s` | The document the notes are stuck to, as in a note's `window` header |
 | `count` | `u` | How many notes are stuck to it |
-| `colour`, `colourHex` | `s`, `s` | The top note's colour, by name and as `#RRGGBB` |
-| `notes` | `av` | Its notes, the top one first (the one changed last), each a dictionary: `id`, `title` (the first words), `text`, `colour`, `colourHex`, and where it stands on the window as `x`, `y`, `width` and `height` (`d`) |
-| `shown` | `b` | Its notes are up: brought up and not yet put away. They stay up while the window is behind another or Spread is open, and are drawn again when it comes back |
-| `folded` | `b` | Its notes are up but folded into one dot, 18 px across in the top note's colour within a 44 px target, whose top-right corner is the top note's: Robin went back to the window or to another. Spread draws the dot in their place. False when they are not up |
+| `colour`, `colourHex` | `s`, `s` | The top note's color, by name (or hex, if it has no name) and as `#RRGGBB` |
+| `notes` | `av` | Its notes, the last changed first. Each has `id`, `title`, `text`, `colour`, `colourHex`, and `x`, `y`, `width`, `height` (`d`) |
+| `shown` | `b` | Its notes are up. This stays true while the window is behind another or Spread is open |
+| `folded` | `b` | Always false in this version. It meant that the notes were up but folded into a dot |
 
 | Method | What it does |
 | --- | --- |
-| `ProtocolVersion() → u` | The version, `1` |
-| `Windows() → av` | Every entry as above, in no set order; empty when no open window has notes |
-| `Toggle(s windowId, s caption, s app) → b` | Shows that window's notes over it, open, each where it was last placed, or puts them away when they are shown, open or folded. The window is found by `windowId` when it is given and open, otherwise by `caption` and `app`. Returns whether they are shown now; false when no window with notes matches |
-| `Show(s windowId, s caption, s app) → b` | Brings that window's notes up, found as `Toggle` finds it, open; folded, they open; nothing changes when they are open already. Returns false when no window with notes matches |
+| `ProtocolVersion() → u` | Returns the version, `1` |
+| `Windows() → av` | Returns every entry, in no set order |
+| `Toggle(s windowId, s caption, s app) → b` | Shows the window's notes over it, or puts them away if they're up. Returns whether they're up now. False if no window with notes matches |
+| `Show(s windowId, s caption, s app) → b` | Shows the window's notes, and changes nothing if they're up. False if no window with notes matches |
 | `Hide()` | Puts away every window's notes |
-| `Pause(b paused)` | While paused, notes that are up step aside without being put away, and come back when the pause ends; a note being typed on is kept and the typing ends. Spread pauses while it is open, so the notes it draws on its cards are the only notes on screen, and Kadunce while a window is carried, so the notes do not stay behind as it moves. Notes that folded in the moment before a pause, as the press that picked their window up took the keys, come back open |
-| `NewOn(s windowId, s caption, s app) → b` | Opens the quick-note card on a new note stuck to that window, found as `Toggle` finds it; it is kept from its first letter, as any quick note. Returns false when no open window matches or notes cannot be written. A title bar calls it from its + button |
-| `StickTo(s noteId, s windowId, s caption, s app) → b` | Sticks the note to that window, found as `Toggle` finds it, keeping its folder. Returns false when the note or the window is not found, or the note cannot be changed |
-| `Write(s noteId, s windowId, s caption, s app) → b` | Brings that window's notes up open, as `Show` does, with that note ready to type on where it stands: once they are drawn over the window, the cursor is in it and the on-screen keys come up. While paused it waits for the pause to end. Returns false when the window is not found or the note is not stuck to it. Spread calls it when a note or a folded dot on a card is tapped, and opens the card; a caller from before it calls `Show` |
-| `DrawFolded(b drawn)` | The caller draws folded notes itself, as a panel's island does, so Gooseberry leaves no dot over the window while their notes are folded. False ends it, as does the caller leaving the bus; with no caller drawing them, the dot is back over the window. A caller from before it leaves the dot there |
+| `Write(s noteId, s windowId, s caption, s app) → b` | Shows the window's notes with that note ready to type on, and the on-screen keyboard up. During a pause, it waits for the pause to end. False if the window isn't found or the note isn't stuck to it |
+| `NewOn(s windowId, s caption, s app) → b` | Opens the quick note on a new note stuck to that window. False if no open window matches or notes can't be written |
+| `StickTo(s noteId, s windowId, s caption, s app) → b` | Sticks the note to that window. Its folder doesn't change. False if the note or window isn't found, or the note can't be changed |
+| `Pause(b paused)` | While paused, notes that are up aren't drawn, and typing on them ends and is saved. They return when the pause ends. Kadunce pauses while Spread is open and while a window is carried |
+| `DrawFolded(b drawn)` | Says that the caller draws folded notes itself. It has no visible effect in this version, because notes don't fold. It ends with false, or when the caller leaves the bus |
 
 | Signal | When |
 | --- | --- |
-| `WindowsChanged(av windows)` | Any entry came, went or changed: a note stuck, unstuck, tucked, recoloured or retitled, a window opened, closed or retitled, or notes shown or put away. It carries every entry, as `Windows()` returns them |
+| `WindowsChanged(av windows)` | Any entry came, went or changed. Carries every entry, as `Windows()` returns them |
 
-**Where a note stands.** `x` and `y` are the note's `place` (`FORMAT.md`):
-its top-left corner as shares of the window's width and height, from 0 to 1,
-negative when it was never placed. `width` and `height` are its `size`, in the
-desktop's pixels, negative when it was never resized there; it is then drawn
-at the size every note starts at. They are in pixels, not shares, so resizing
-a window sends nothing new. Spread draws a placed note on the card in that
-place, scaled with the card, and keeps notes never placed in the corner stack.
-A caller that ignores these keys draws every note in the stack.
+`NewOn` is meant for a + beside the dot, shown while the window's notes are up.
+Nothing in Shuffle, Tettegouche or Kadunce draws one today.
 
-**Matching a window.** A caller that knows the compositor's id for a window,
-as Kadunce does, matches on `windowIds`. A title bar that knows only the
-window's title and class matches on `caption`, with any ` <2>`-style suffix the
-compositor adds to tell same-titled windows apart taken off both sides, and
-uses `app` only to choose between entries with the same caption (compared
-without case, and also matching when either ends with the other after a dot).
+**Matching a window.** The methods find a window by `windowId` if it's given and
+open, otherwise by `caption` and `app`.
 
-**Shown over the window.** A tap on the dot brings the notes up on a surface of
-Gooseberry's own. The surface sits above the windows, laid exactly over the one
-with the notes, and follows it as it moves or is resized. Gooseberry does not
-move or resize the window itself. Each note stands where it was last let go
-there, written as the note's `place` (`FORMAT.md`); one never placed starts at
-the top-right, the newest on top. Each is as big as it was last resized there,
-written as its `size`. Notes brought up stay up until Robin puts them away with
-the dot again, and only the dot puts them away. The surface takes presses only
-on the notes, so a tap anywhere else on the window reaches the window.
+- If you know the compositor's id for a window, match on `windowIds`.
+- If you know only its title and class, match on `caption`. First take any
+  ` <2>`-style ending off both sides, which the compositor adds to tell windows
+  apart.
+- Use `app` only to choose between entries with the same caption. Compare
+  without case. It also matches when either name ends with the other after a
+  dot.
 
-A note is typed on where it stands, not in a popup: a tap on it puts the cursor
-in it, and its words are kept as the quick note keeps them, from the first
-letter (`Capture`). While the notes are open the surface holds the keys, asking
-for them once it has drawn. The desktop brings a top-layer surface to the front
-as soon as it will take the keys, and hands them back to whatever Robin taps or
-types into next. When the keys go elsewhere, to the window or another, the
-notes fold into one dot where the top note stands, as `folded` describes. The
-dot takes no keys, and a tap on it opens the notes with the top note ready to
-type. Stepping aside, for Spread or the quick-note card, does not fold them,
-but open notes left over a window that goes behind another do fold. A tap
-anywhere else, `Esc`, Spread opening or another window's notes coming up ends
-the typing; what was typed is kept.
+**Where a note is.**
 
-While a window's notes are up, its title bar shows a + to the left of the dot,
-which starts a new note stuck to it (`NewOn`). While the window is behind
-another, while Spread is open and while a note is open on the quick-note card,
-the notes step aside, and they come back with it.
+- `x` and `y` are the top-left corner as shares of the window's width and
+  height, from 0 to 1. They're negative if the note was never placed.
+- `width` and `height` are in the desktop's pixels, so resizing a window sends
+  nothing new. They're negative if the note was never resized. Draw it at the
+  size every note starts at.
+- Spread draws a placed note at that spot on the card, scaled with it, and the
+  others in the corner stack. If you ignore these keys, draw every note in the
+  stack.
+- Gooseberry saves them as `place` and `size` ([FORMAT.md](FORMAT.md)).
 
-## Shuffle's Context Bar
+**Notes over a window.** Gooseberry draws them on a layer exactly over the
+window, and the layer follows the window. It never moves or resizes the window.
 
-The quick-note card's surface covers the whole display, so on its own it does
-not know where Shuffle's Context Bar stands along the top. As the card opens,
-Gooseberry reads the bar's height on the card's display from
-`co.goodinput.ContextBar`'s `clockExtent`, as the desktop's search does, and
-with the keys up the card keeps a 10 px gutter below the bar as it keeps one
-above the keys. With no bar on the bus, or one not presenting on that display,
-the height is 0 and the card behaves as on any desktop.
+- A note that was never placed starts at the top right, with the newest on top.
+- Taps outside the notes reach the window.
+- The layer asks for the keyboard only while a note is typed on or its words are
+  selected. The desktop gives it back to whatever you tap next.
+- Typing ends, saved, with `Esc`, a tap elsewhere, Spread opening, or another
+  window's notes coming up. The notes stay up.
+- They go away with `Toggle` or `Hide`, when the window closes, or when its last
+  note leaves.
+- They aren't drawn while the window is behind another, during a pause, or while
+  the quick note is up. A note that is open as a Card isn't drawn over its
+  window either.
+- While they're up, they stay with the window when its title changes, such as at
+  a browser's next page.
+
+## Kadunce: cards and Spread
+
+Kadunce publishes a read-only snapshot of the workspace on the session bus (its
+`docs/TETTEGOUCHE-CONTEXT.md`, version 1). Gooseberry reads it for one purpose:
+to place the quick note. Windows for sticking come from Plasma's list, with or
+without Kadunce. Kadunce's `docs/TERMINOLOGY.md` defines its terms, such as
+Spread, Active card and Stack.
+
+### The quick note in Spread
+
+Kadunce lets an app hold the center of Spread as a companion guest (its
+`docs/TETTEGOUCHE-CONTEXT.md` § Companion guests, protocol 1). Each time the
+card opens, Gooseberry reads the snapshot:
+
+| Kadunce shows | What the card does |
+| --- | --- |
+| Spread (`cardStage.presentation` is `cardLine`) | Asks for the center, if `companionGuestProtocolVersion()` is exactly `1`. If it gets it, the card is drawn at the reply's `card` rectangle, and taps outside it go to Spread |
+| An Active card (`active`), anything else, an older Kadunce, or none | Asks for nothing and opens in its usual place |
+
+1. The card asks with
+   `beginCompanionGuest(<its unique bus name>, "/CompanionGuest", "io.github.carlsonjm.Gooseberry.CompanionGuest")`.
+2. If another guest takes the center, Kadunce calls `dismissGuest()` there. The
+   card closes with the note saved, and makes no call back.
+3. If the card closes for any other reason, such as `Esc`, its close button, All
+   notes, or a card chosen in Spread, it calls `endLauncherGuest()` once.
+
+All notes closes the card and opens the board as an ordinary window, in Spread
+and everywhere else. Gooseberry doesn't use `setLauncherGuestExpanded` or
+`prepareLauncherGuestLaunch`. A board placed in the card's space covered
+Shuffle's top panel.
+
+### Limits
+
+- **No room beside a card.** Kadunce makes room on the Active card for the
+  on-screen keyboard only. Gooseberry shows notes over the window instead.
+- **No stacking on request.** Kadunce can open an app at a point (its
+  `docs/REQUESTS.md`), but can't be asked to stack a window with a card. You can
+  stack a Gooseberry window by hand, or drag it to an edge.
+- **No lasting card id.** A card's id lasts as long as its window. To bring
+  notes back, Gooseberry stores the app and the document's name, from the
+  window's title.
+
+## Shuffle's bars
+
+The quick note's layer covers the whole display, so Gooseberry asks Shuffle
+where its bars are. It reads both as the card opens, for the display the card is
+on:
+
+| Bar | Service | Method |
+| --- | --- | --- |
+| Context Bar, along the top | `co.goodinput.ContextBar` | `clockExtent` |
+| Dock, along the bottom | `co.goodinput.BottomSurface`, object `/BottomSurface` | `dockExtent` |
+
+The card stays between the bars. With the on-screen keyboard up, it keeps
+a 10 px gap below the Context Bar and above the keyboard. A bar that isn't on the
+bus, or isn't showing on that display, counts as 0.
 
 ## Split Rock
 
-Where Split Rock is installed and set up, Gooseberry is one of its tools: the
-assistant can find notes, read one, and add one when Robin asks, and says when
-it reads one. From a note, "next step" sends only that note, and offers a
-checklist, a reminder or a better home; nothing changes until Robin chooses.
-What Robin keeps from the assistant becomes notes here too (`DECISIONS.md`).
-Gooseberry has no assistant of its own.
+Where Split Rock is installed and set up, the assistant can find notes, read
+one, and add one when you ask. It says when it reads one. Gooseberry has no
+assistant of its own.
 
-Gooseberry describes its notes tool in a file a broker reads,
-`notes.json`, installed in `good-input/capabilities` under the system's data
-folder (`/usr/share` for a package) and removed with Gooseberry. It names the
-quick note's bus service and three tools, each one of its calls: `notes.search`
-is `Find`, `notes.read` is `Read`, and `notes.create` is `Create`, the last
-marked as a change, which the broker makes only once Robin says so. The file's
-layout is Split Rock's to keep; Gooseberry keeps it matching its calls, and a
-bus test checks that every tool names a call it answers, with the arguments in
-order. What the assistant says about a note it read, and the card that asks
-Robin before a note is added, are Split Rock's.
+Gooseberry describes its tools in `notes.json`, installed in
+`good-input/capabilities` under the system's data folder (`/usr/share` for a
+package) and removed with Gooseberry:
+
+| Tool | Call | Changes something |
+| --- | --- | --- |
+| `notes.search` | `Find` | No |
+| `notes.read` | `Read` | No |
+| `notes.create` | `Create` | Yes, so Split Rock's broker asks you first |
+
+- Split Rock defines the file's layout. A test here checks that every tool names
+  a real call, with its arguments in order.
+- Split Rock's broker reads the file and lists these tools. It has been tested
+  only with a stand-in for Gooseberry, not with real notes.
+- Split Rock draws the card that asks before a note is added, and says what was
+  read.
+- Not built yet: "next step" from a note. It will send only that note and offer
+  a checklist, a reminder or a better folder. Nothing changes until you choose.
 
 ## Needs
 
-Each component takes up its needs in the open, under its own contracts, and
-Gooseberry counts on none of them. Already taken up: Kadunce draws each card's
-notes in Spread and carries a note to another card (`StickTo`); Shuffle's title
-bar draws the dot; Tettegouche lists notes among its results (`Find`), keeps a
-board of every note as its Notes mode that opens each on Gooseberry's card, and
-keeps the pinned note on its panel (`Pinned`).
+What we'd like from the other parts. Gooseberry works without all of it. Each
+project decides on its own changes, in the open.
 
-| Component | Need | Holds up |
+| Component | Need | What it would allow |
 | --- | --- | --- |
-| Kadunce | Accepting a note carried to the top edge: opening Spread and telling Gooseberry which card it was dropped on | Sticking a note to a card by carrying it there |
+| Kadunce | Accept a note dragged to the top edge: open Spread, and say which card it was dropped on | Sticking a note to a card by dragging it there |
 | Kadunce | A request to stack a window with a card | Stacking without a hand gesture |
-| Split Rock | Use Gooseberry's notes tool where present | The assistant finding, reading and adding notes |
+| Split Rock | A check of the notes tool with the real Gooseberry | The assistant finding, reading and adding notes |
