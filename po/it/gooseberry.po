@@ -1,0 +1,754 @@
+# Italian translation of gooseberry.
+# No native speaker has read this yet. Made by machine; corrections are welcome.
+msgid ""
+msgstr ""
+"Project-Id-Version: gooseberry\n"
+"Report-Msgid-Bugs-To: https://github.com/Good-Input-Co/gooseberry/issues\n"
+"POT-Creation-Date: 2026-12-26 12:00+0000\n"
+"PO-Revision-Date: 2026-12-26 12:00+0000\n"
+"Last-Translator: none yet\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: qml/BoardView.qml
+msgid "%1 note"
+msgid_plural "%1 notes"
+msgstr[0] "%1 nota"
+msgstr[1] "%1 note"
+
+#: qml/BoardView.qml
+msgid "%1 removed; its notes are in Inbox"
+msgstr "%1: rimossa; le sue note sono in «In arrivo»"
+
+#: qml/BoardView.qml
+msgid "+ New folder"
+msgstr "+ Nuova cartella"
+
+#: qml/BoardView.qml
+msgid "A note lands here when no folder is chosen."
+msgstr "Una nota arriva qui quando non si sceglie una cartella."
+
+#: qml/BoardView.qml
+msgid "A tucked-away note waits here, out of sight. Tap or click it to bring it back."
+msgstr "Una nota riposta aspetta qui, fuori vista. Toccala o fai clic per riportarla."
+
+#: qml/BoardView.qml
+msgid "Back in %1"
+msgstr "Di nuovo in %1"
+
+#: qml/BoardView.qml
+msgid "Bring back"
+msgstr "Riporta"
+
+#: qml/BoardView.qml
+msgctxt "the Enter key"
+msgid "Enter"
+msgstr "Invio"
+
+#: qml/BoardView.qml
+msgid "Find or start a note"
+msgstr "Trova o inizia una nota"
+
+#: qml/BoardView.qml
+msgid "Folder"
+msgstr "Cartella"
+
+#: qml/BoardView.qml
+msgid "Folder name"
+msgstr "Nome della cartella"
+
+#: qml/BoardView.qml
+msgid "Folders"
+msgstr "Cartelle"
+
+#: qml/BoardView.qml
+msgid "Hold a note on the board and drag it here, or tap or click New note."
+msgstr "Tieni premuta una nota sulla bacheca e trascinala qui, o scegli Nuova nota."
+
+#: qml/BoardView.qml
+msgid "Ideas · no date needed"
+msgstr "Idee · senza data"
+
+#: qml/BoardView.qml
+msgid "Inbox is empty"
+msgstr "«In arrivo» è vuota"
+
+#: qml/BoardView.qml
+msgid "Keep the name"
+msgstr "Tieni il nome"
+
+#: qml/BoardView.qml
+msgid "Moved to %1"
+msgstr "Spostata in %1"
+
+#: qml/BoardView.qml
+msgid "Moved to the trash"
+msgstr "Spostata nel Cestino"
+
+#: qml/BoardView.qml qml/QuickNote.qml
+msgid "New folder"
+msgstr "Nuova cartella"
+
+#: qml/BoardView.qml
+msgctxt "a new folder's name, numbered"
+msgid "New folder %1"
+msgstr "Nuova cartella %1"
+
+#: qml/BoardView.qml
+msgid "New note"
+msgstr "Nuova nota"
+
+#: qml/BoardView.qml
+msgid "New notes on %1 go here"
+msgstr "Le nuove note su %1 vanno qui"
+
+#: qml/BoardView.qml
+msgid "No note has those words yet"
+msgstr "Nessuna nota contiene ancora queste parole"
+
+#: qml/BoardView.qml
+msgid "No notes here"
+msgstr "Nessuna nota qui"
+
+#: qml/BoardView.qml
+msgid "Notes stuck to %1"
+msgstr "Note attaccate a %1"
+
+#: qml/BoardView.qml
+msgid "Nothing tucked away"
+msgstr "Nessuna nota riposta"
+
+#: qml/BoardView.qml
+msgid "Nothing written today yet"
+msgstr "Oggi non hai ancora scritto nulla"
+
+#: qml/BoardView.qml
+msgid "Planned for %1"
+msgstr "In programma per %1"
+
+#: qml/BoardView.qml
+msgid "Remove folder"
+msgstr "Rimuovi la cartella"
+
+#: qml/BoardView.qml
+msgid "Rename"
+msgstr "Rinomina"
+
+#: qml/BoardView.qml
+msgid "Search"
+msgstr "Cerca"
+
+#: qml/BoardView.qml
+msgid "Start a note: %1"
+msgstr "Inizia una nota: %1"
+
+#: qml/BoardView.qml
+msgid "Stuck to"
+msgstr "Attaccata a"
+
+#: qml/BoardView.qml
+msgid "Stuck to windows"
+msgstr "Attaccate alle finestre"
+
+#: qml/BoardView.qml
+msgid "Tap or click New note to write one."
+msgstr "Scegli Nuova nota per scriverne una."
+
+#: qml/BoardView.qml
+msgid "Trash"
+msgstr "Cestino"
+
+#: qml/BoardView.qml
+msgid "Tucked away"
+msgstr "Riposte"
+
+#: qml/BoardView.qml
+msgid "Undo"
+msgstr "Annulla la modifica"
+
+#: qml/BoardView.qml qml/PlannerColumn.qml src/desktop/ReminderWords.cpp
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMMM"
+msgstr "d MMMM"
+
+#: qml/BoardWindow.qml
+msgid "%1, window menu"
+msgstr "%1, menu della finestra"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml qml/QuickNote.qml
+msgid "Close"
+msgstr "Chiudi"
+
+#: qml/BoardWindow.qml
+msgid "Maximize"
+msgstr "Massimizza"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml
+msgid "Minimize"
+msgstr "Minimizza"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml
+msgid "Restore size"
+msgstr "Ripristina dimensione"
+
+#: qml/ChecklistPad.qml
+msgid "Add a title"
+msgstr "Aggiungi un titolo"
+
+#: qml/ChecklistPad.qml qml/StuckWindow.qml
+msgid "Title"
+msgstr "Titolo"
+
+#: qml/DayStrip.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "dddd d MMMM"
+msgstr "dddd d MMMM"
+
+#: qml/NoteCard.qml qml/QuickNote.qml
+msgid "Stuck to %1"
+msgstr "Attaccata a %1"
+
+#: qml/NoteCard.qml qml/QuickNote.qml
+msgid "Tuck away"
+msgstr "Riponi"
+
+#: qml/NoteCard.qml
+msgid "Yesterday"
+msgstr "Ieri"
+
+#: qml/NoteCard.qml qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMM"
+msgstr "d MMM"
+
+#: qml/NoteWindow.qml
+msgctxt "a note's window: its first line, then the application"
+msgid "%1 — %2"
+msgstr "%1 · %2"
+
+#: qml/NoteWindow.qml
+msgid "Back to quick note"
+msgstr "Torna alla nota rapida"
+
+#: qml/NoteWindow.qml
+msgid "Close. The note is already kept."
+msgstr "Chiudi. La nota è già salvata."
+
+#: qml/NoteWindow.qml qml/QuickNote.qml
+msgid "Colour"
+msgstr "Colore"
+
+#: qml/NoteWindow.qml
+msgid "Full screen"
+msgstr "Schermo intero"
+
+#: qml/PlannerColumn.qml qml/QuickNote.qml src/desktop/Notifier.cpp
+msgid "Done"
+msgstr "Fatto"
+
+#: qml/PlannerColumn.qml
+msgid "Nothing planned for this day. Drag a note onto a day above to plan it."
+msgstr "Nulla in programma per questo giorno. Trascina una nota su un giorno qui sopra per pianificarla."
+
+#: qml/PlannerColumn.qml
+msgid "Nothing planned for today. Drag a note onto a day above to plan it."
+msgstr "Nulla in programma per oggi. Trascina una nota su un giorno qui sopra per pianificarla."
+
+#: qml/PlannerColumn.qml
+msgid "Planner · %1"
+msgstr "Agenda · %1"
+
+#: qml/PlannerColumn.qml qml/TimePicker.qml
+msgid "Today"
+msgstr "Oggi"
+
+#: qml/QuickNote.qml src/desktop/QuickNoteService.cpp
+msgctxt "application · document"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#: qml/QuickNote.qml
+msgid "%1 · in front"
+msgstr "%1 · in primo piano"
+
+#: qml/QuickNote.qml
+msgid "%1 · this workspace"
+msgstr "%1 · questo spazio di lavoro"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Add to dictionary"
+msgstr "Aggiungi al dizionario"
+
+#: qml/QuickNote.qml
+msgid "All notes"
+msgstr "Tutte le note"
+
+#: qml/QuickNote.qml
+msgid "Checklist"
+msgstr "Elenco da spuntare"
+
+#: qml/QuickNote.qml
+msgid "Choose a window to stick this note to"
+msgstr "Scegli una finestra a cui attaccare questa nota"
+
+#: qml/QuickNote.qml
+msgid "Choose the folder this note is kept in"
+msgstr "Scegli la cartella in cui tenere questa nota"
+
+#: qml/QuickNote.qml
+msgid "Close (Esc). The note is already kept."
+msgstr "Chiudi (Esc). La nota è già salvata."
+
+#: qml/QuickNote.qml
+msgid "Colour as hex"
+msgstr "Colore in esadecimale"
+
+#: qml/QuickNote.qml
+msgid "Colours"
+msgstr "Colori"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Copy"
+msgstr "Copia"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Copy all"
+msgstr "Copia tutto"
+
+#: qml/QuickNote.qml
+msgid "Drag to reorder, × to remove"
+msgstr "Trascina per riordinare, × per togliere"
+
+#: qml/QuickNote.qml
+msgid "Edit"
+msgstr "Modifica"
+
+#: qml/QuickNote.qml
+msgid "Folder: %1"
+msgstr "Cartella: %1"
+
+#: qml/QuickNote.qml
+msgid "Hex, such as #8FC3F0"
+msgstr "Esadecimale, come #8FC3F0"
+
+#: qml/QuickNote.qml
+msgid "Keep in %1"
+msgstr "Tieni in %1"
+
+#: qml/QuickNote.qml
+msgid "Keep it"
+msgstr "Mantieni"
+
+#: qml/QuickNote.qml
+msgid "Kept by a newer %1: read only"
+msgstr "Creata con una versione più recente di %1: sola lettura"
+
+#: qml/QuickNote.qml
+msgid "Make a colour"
+msgstr "Crea un colore"
+
+#: qml/QuickNote.qml
+msgid "Make the lines a checklist"
+msgstr "Trasforma le righe in un elenco da spuntare"
+
+#: qml/QuickNote.qml
+msgid "More"
+msgstr "Altro"
+
+#: qml/QuickNote.qml
+msgid "No reminder"
+msgstr "Nessun promemoria"
+
+#: qml/QuickNote.qml
+msgid "Not kept yet: %1"
+msgstr "Non ancora salvata: %1"
+
+#: qml/QuickNote.qml
+msgid "Not stuck to a window"
+msgstr "Non attaccata a una finestra"
+
+#: qml/QuickNote.qml
+msgid "Note"
+msgstr "Nota"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Open as Card"
+msgstr "Apri come scheda"
+
+#: qml/QuickNote.qml
+msgid "Open as Card: the note in a window of its own, beside your apps"
+msgstr "Apri come scheda: la nota in una finestra tutta sua, accanto alle tue app"
+
+#: qml/QuickNote.qml
+msgid "Pin to the Actions Panel"
+msgstr "Fissa al Pannello delle azioni"
+
+#: qml/QuickNote.qml
+msgid "Pin to the panel"
+msgstr "Fissa al pannello"
+
+#: qml/QuickNote.qml
+msgid "Remind"
+msgstr "Ricorda"
+
+#: qml/QuickNote.qml
+msgctxt "offer to remind at a time"
+msgid "Remind %1"
+msgstr "Ricorda %1"
+
+#: qml/QuickNote.qml
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: qml/QuickNote.qml
+msgid "Remove this colour"
+msgstr "Togli questo colore"
+
+#: qml/QuickNote.qml
+msgid "Saved as you go"
+msgstr "Si salva mentre scrivi"
+
+#: qml/QuickNote.qml
+msgid "Stick to a window"
+msgstr "Attacca a una finestra"
+
+#: qml/QuickNote.qml
+msgid "Stuck to %1. Choose another window, or none"
+msgstr "Attaccata a %1. Scegli un'altra finestra, o nessuna"
+
+#: qml/QuickNote.qml
+msgid "Surprise me"
+msgstr "Sorprendimi"
+
+#: qml/QuickNote.qml
+msgid "Unpin from the Actions Panel"
+msgstr "Togli dal Pannello delle azioni"
+
+#: qml/QuickNote.qml
+msgid "Unpin from the panel"
+msgstr "Togli dal pannello"
+
+#: qml/QuickNote.qml
+msgid "Write it down…"
+msgstr "Scrivila qui…"
+
+#: qml/StuckWindow.qml
+msgctxt "more than nine notes"
+msgid "9+"
+msgstr "9+"
+
+#: qml/StuckWindow.qml
+msgid "Copied"
+msgstr "Copiato"
+
+#: qml/StuckWindow.qml
+msgid "Resize"
+msgstr "Ridimensiona"
+
+#: qml/StuckWindow.qml
+msgid "Select all"
+msgstr "Seleziona tutto"
+
+#: qml/StuckWindow.qml
+msgid "Show the note"
+msgid_plural "Show the %1 notes"
+msgstr[0] "Mostra la nota"
+msgstr[1] "Mostra le %1 note"
+
+#: qml/TimePicker.qml
+msgid "A day earlier"
+msgstr "Un giorno prima"
+
+#: qml/TimePicker.qml
+msgid "A day later"
+msgstr "Un giorno dopo"
+
+#: qml/TimePicker.qml
+msgid "Back to the quick times"
+msgstr "Torna agli orari rapidi"
+
+#: qml/TimePicker.qml
+msgid "Down"
+msgstr "Giù"
+
+#: qml/TimePicker.qml
+msgid "Hour"
+msgstr "Ora"
+
+#: qml/TimePicker.qml
+msgid "Minutes"
+msgstr "Minuti"
+
+#: qml/TimePicker.qml
+msgid "Morning or afternoon"
+msgstr "Mattina o pomeriggio"
+
+#: qml/TimePicker.qml
+msgid "Noon"
+msgstr "Mezzogiorno"
+
+#: qml/TimePicker.qml
+msgid "Pick a later time"
+msgstr "Scegli un'ora successiva"
+
+#: qml/TimePicker.qml
+msgid "Pick a time"
+msgstr "Scegli un'ora"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the day, then the time"
+msgid "Remind %1 at %2"
+msgstr "Ricorda %1 alle %2"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the time"
+msgid "Remind today at %1"
+msgstr "Ricorda oggi alle %1"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the time"
+msgid "Remind tomorrow at %1"
+msgstr "Ricorda domani alle %1"
+
+#: qml/TimePicker.qml
+msgid "Tomorrow"
+msgstr "Domani"
+
+#: qml/TimePicker.qml
+msgid "Up"
+msgstr "Su"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMM"
+msgstr "ddd d MMM"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMMM"
+msgstr "ddd d MMMM"
+
+#: src/app/main.cpp
+msgid "Notes, stickies and a planner"
+msgstr "Note, foglietti e un'agenda"
+
+#: src/core/Board.cpp
+msgctxt "@title a place on the board"
+msgid "Today"
+msgstr "Oggi"
+
+#: src/core/Board.cpp
+msgctxt "@title notes put out of sight"
+msgid "Tucked away"
+msgstr "Riposte"
+
+#: src/core/Board.cpp
+msgctxt "@action a place on the board"
+msgid "New folder"
+msgstr "Nuova cartella"
+
+#: src/core/Note.cpp
+msgctxt "@title the folder that holds loose notes"
+msgid "Inbox"
+msgstr "In arrivo"
+
+#: src/core/NoteStore.cpp
+msgid "The notes folder %1 could not be made."
+msgstr "Impossibile creare la cartella delle note %1."
+
+#: src/core/NoteStore.cpp
+msgid "The notes folder %1 could not be written to."
+msgstr "Impossibile scrivere nella cartella delle note %1."
+
+#: src/core/NoteStore.cpp
+msgid "The notes folder's format file could not be read."
+msgstr "Impossibile leggere il file di formato della cartella delle note."
+
+#: src/core/NoteStore.cpp
+msgid "This folder was laid out by a newer %1, so nothing in it is changed here."
+msgstr "Questa cartella è stata organizzata da una versione più recente di %1, quindi qui non viene modificato nulla."
+
+#: src/core/NoteStore.cpp
+msgid "A folder needs a name."
+msgstr "Una cartella ha bisogno di un nome."
+
+#: src/core/NoteStore.cpp
+msgid "A folder's name cannot have a slash in it."
+msgstr "Il nome di una cartella non può contenere una barra."
+
+#: src/core/NoteStore.cpp
+msgid "A folder's name cannot start with a dot."
+msgstr "Il nome di una cartella non può iniziare con un punto."
+
+#: src/core/NoteStore.cpp
+msgctxt "%1 is the folder that holds loose notes"
+msgid "%1 is already there."
+msgstr "%1 c'è già."
+
+#: src/core/NoteStore.cpp
+msgid "That name is too long for a folder."
+msgstr "Quel nome è troppo lungo per una cartella."
+
+#: src/core/NoteStore.cpp
+msgid "There is already a folder called %1."
+msgstr "C'è già una cartella chiamata %1."
+
+#: src/core/NoteStore.cpp
+msgid "The folder %1 could not be made."
+msgstr "Impossibile creare la cartella %1."
+
+#: src/core/NoteStore.cpp
+msgid "That folder is no longer there."
+msgstr "Quella cartella non c'è più."
+
+#: src/core/NoteStore.cpp
+msgid "The folder %1 could not be renamed."
+msgstr "Impossibile rinominare la cartella %1."
+
+#: src/core/NoteStore.cpp
+msgctxt "%2 is the folder that holds loose notes"
+msgid "The folder %1 could not be removed; its notes are in %2."
+msgstr "Impossibile rimuovere la cartella %1; le sue note sono in %2."
+
+#: src/core/NoteStore.cpp
+msgid "That note is no longer in the folder."
+msgstr "Quella nota non è più nella cartella."
+
+#: src/core/NoteStore.cpp
+msgid "The folder %1 is no longer there."
+msgstr "La cartella %1 non c'è più."
+
+#: src/core/NoteStore.cpp
+msgid "This note was kept by a newer %1, so it is not changed here."
+msgstr "Questa nota è stata creata con una versione più recente di %1, quindi qui non viene modificata."
+
+#: src/core/NoteStore.cpp
+msgid "The note could not be moved to %1."
+msgstr "Impossibile spostare la nota in %1."
+
+#: src/core/NoteStore.cpp
+msgid "The workspace's folder could not be kept."
+msgstr "Impossibile salvare la cartella dello spazio di lavoro."
+
+#: src/core/NoteStore.cpp
+msgid "This folder was kept by a newer %1, so nothing in it is changed here."
+msgstr "Questa cartella è stata creata con una versione più recente di %1, quindi qui non viene modificato nulla."
+
+#: src/core/NoteStore.cpp
+msgid "The note could not be moved to the trash."
+msgstr "Impossibile spostare la nota nel Cestino."
+
+#: src/core/NoteStore.cpp
+msgid "The note could not be brought back from the trash."
+msgstr "Impossibile riportare la nota dal Cestino."
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note's first line, its title"
+msgid "Welcome to %1"
+msgstr "Ti diamo il benvenuto in %1"
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note"
+msgid "Write anything here. It's kept as you type, with nothing to save."
+msgstr "Scrivi qui quello che vuoi. Si salva mentre scrivi, senza dover fare nulla."
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note"
+msgid "To stick a note to a window, like a sticky on a page, tap the pin below. The dot on that window's title bar brings it back."
+msgstr "Per attaccare una nota a una finestra, come un foglietto su una pagina, tocca la puntina qui sotto. Il punto sulla barra del titolo di quella finestra la riporta."
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note; keep the # and the word after it as one word, which becomes a folder's name, and use the word for the next day that the note listens for"
+msgid "Name a day, like tomorrow, and the note offers to remind you. Put # before a word to keep a note in that folder: #ideas. Lines that start with a dash become a checklist."
+msgstr "Scrivi un giorno in inglese, come tomorrow, e la nota ti propone di ricordartelo. Metti # davanti a una parola per tenere la nota in quella cartella: #idee. Le righe che iniziano con un trattino diventano un elenco da spuntare."
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note"
+msgid "Tap the grid below to see all your notes. When you're done with this one, tap More, then Remove."
+msgstr "Tocca la griglia qui sotto per vedere tutte le tue note. Quando hai finito con questa, tocca Altro, poi Rimuovi."
+
+#: src/desktop/Notifier.cpp
+msgid "A note"
+msgstr "Una nota"
+
+#: src/desktop/Notifier.cpp
+msgctxt "when · where"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#: src/desktop/Notifier.cpp
+msgid "Open"
+msgstr "Apri"
+
+#: src/desktop/Notifier.cpp
+msgid "In 10 minutes"
+msgstr "Tra 10 minuti"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "A note needs some words."
+msgstr "Una nota ha bisogno di qualche parola."
+
+#: src/desktop/QuickNoteService.cpp
+msgid "These notes were kept by a newer Gooseberry, so nothing is added to them."
+msgstr "Queste note sono state create con un Gooseberry più recente, quindi non viene aggiunto nulla."
+
+#: src/desktop/QuickNoteService.cpp
+msgid "There is no folder called %1."
+msgstr "Non c'è nessuna cartella chiamata %1."
+
+#: src/desktop/QuickNoteService.cpp
+msgid "This window · %1"
+msgstr "Questa finestra · %1"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "Inbox"
+msgstr "In arrivo"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Next time this opens"
+msgstr "La prossima volta che si apre"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's day and time"
+msgid "Today %1"
+msgstr "Oggi alle %1"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's day and time"
+msgid "Tomorrow %1"
+msgstr "Domani alle %1"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's day and time"
+msgid "Yesterday %1"
+msgstr "Ieri alle %1"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's weekday and time"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's date and time"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Later today · %1"
+msgstr "Oggi più tardi · %1"
+
+#: src/desktop/ReminderWords.cpp
+msgid "This evening · %1"
+msgstr "Stasera · %1"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Tomorrow · %1"
+msgstr "Domani · %1"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Pick a time…"
+msgstr "Scegli un'ora…"

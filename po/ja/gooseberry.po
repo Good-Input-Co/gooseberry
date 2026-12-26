@@ -1,0 +1,752 @@
+# Japanese translation of gooseberry.
+# No native speaker has read this yet. Made by machine; corrections are welcome.
+msgid ""
+msgstr ""
+"Project-Id-Version: gooseberry\n"
+"Report-Msgid-Bugs-To: https://github.com/Good-Input-Co/gooseberry/issues\n"
+"POT-Creation-Date: 2026-12-26 12:00+0000\n"
+"PO-Revision-Date: 2026-12-26 12:00+0000\n"
+"Last-Translator: none yet\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: qml/BoardView.qml
+msgid "%1 note"
+msgid_plural "%1 notes"
+msgstr[0] "%1件のメモ"
+
+#: qml/BoardView.qml
+msgid "%1 removed; its notes are in Inbox"
+msgstr "%1を削除しました。中のメモはインボックスにあります"
+
+#: qml/BoardView.qml
+msgid "+ New folder"
+msgstr "+ 新しいフォルダ"
+
+#: qml/BoardView.qml
+msgid "A note lands here when no folder is chosen."
+msgstr "フォルダを選ばなかったメモはここに入ります。"
+
+#: qml/BoardView.qml
+msgid "A tucked-away note waits here, out of sight. Tap or click it to bring it back."
+msgstr "しまったメモは、見えないところでここに置かれています。タップまたはクリックすると元に戻ります。"
+
+#: qml/BoardView.qml
+msgid "Back in %1"
+msgstr "%1に戻しました"
+
+#: qml/BoardView.qml
+msgid "Bring back"
+msgstr "元に戻す"
+
+#: qml/BoardView.qml
+msgctxt "the Enter key"
+msgid "Enter"
+msgstr "Enter"
+
+#: qml/BoardView.qml
+msgid "Find or start a note"
+msgstr "メモを検索、または新しく書く"
+
+#: qml/BoardView.qml
+msgid "Folder"
+msgstr "フォルダ"
+
+#: qml/BoardView.qml
+msgid "Folder name"
+msgstr "フォルダ名"
+
+#: qml/BoardView.qml
+msgid "Folders"
+msgstr "フォルダ"
+
+#: qml/BoardView.qml
+msgid "Hold a note on the board and drag it here, or tap or click New note."
+msgstr "ボードのメモを長押ししてここにドラッグするか、「新しいメモ」をタップまたはクリックしてください。"
+
+#: qml/BoardView.qml
+msgid "Ideas · no date needed"
+msgstr "アイデア · 日付は不要"
+
+#: qml/BoardView.qml
+msgid "Inbox is empty"
+msgstr "インボックスは空です"
+
+#: qml/BoardView.qml
+msgid "Keep the name"
+msgstr "この名前にする"
+
+#: qml/BoardView.qml
+msgid "Moved to %1"
+msgstr "%1に移動しました"
+
+#: qml/BoardView.qml
+msgid "Moved to the trash"
+msgstr "ゴミ箱に移動しました"
+
+#: qml/BoardView.qml qml/QuickNote.qml
+msgid "New folder"
+msgstr "新しいフォルダ"
+
+#: qml/BoardView.qml
+msgctxt "a new folder's name, numbered"
+msgid "New folder %1"
+msgstr "新しいフォルダ %1"
+
+#: qml/BoardView.qml
+msgid "New note"
+msgstr "新しいメモ"
+
+#: qml/BoardView.qml
+msgid "New notes on %1 go here"
+msgstr "%1の新しいメモはここに入ります"
+
+#: qml/BoardView.qml
+msgid "No note has those words yet"
+msgstr "その言葉を含むメモはまだありません"
+
+#: qml/BoardView.qml
+msgid "No notes here"
+msgstr "ここにメモはありません"
+
+#: qml/BoardView.qml
+msgid "Notes stuck to %1"
+msgstr "%1に貼ったメモ"
+
+#: qml/BoardView.qml
+msgid "Nothing tucked away"
+msgstr "しまったメモはありません"
+
+#: qml/BoardView.qml
+msgid "Nothing written today yet"
+msgstr "今日はまだ何も書いていません"
+
+#: qml/BoardView.qml
+msgid "Planned for %1"
+msgstr "%1に予定しました"
+
+#: qml/BoardView.qml
+msgid "Remove folder"
+msgstr "フォルダを削除"
+
+#: qml/BoardView.qml
+msgid "Rename"
+msgstr "名前を変更"
+
+#: qml/BoardView.qml
+msgid "Search"
+msgstr "検索"
+
+#: qml/BoardView.qml
+msgid "Start a note: %1"
+msgstr "メモを書き始める：%1"
+
+#: qml/BoardView.qml
+msgid "Stuck to"
+msgstr "貼り付け先"
+
+#: qml/BoardView.qml
+msgid "Stuck to windows"
+msgstr "ウィンドウに貼ったメモ"
+
+#: qml/BoardView.qml
+msgid "Tap or click New note to write one."
+msgstr "「新しいメモ」をタップまたはクリックして書き始めます。"
+
+#: qml/BoardView.qml
+msgid "Trash"
+msgstr "ゴミ箱"
+
+#: qml/BoardView.qml
+msgid "Tucked away"
+msgstr "しまったメモ"
+
+#: qml/BoardView.qml
+msgid "Undo"
+msgstr "元に戻す"
+
+#: qml/BoardView.qml qml/PlannerColumn.qml src/desktop/ReminderWords.cpp
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMMM"
+msgstr "M月d日"
+
+#: qml/BoardWindow.qml
+msgid "%1, window menu"
+msgstr "%1、ウィンドウのメニュー"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml qml/QuickNote.qml
+msgid "Close"
+msgstr "閉じる"
+
+#: qml/BoardWindow.qml
+msgid "Maximize"
+msgstr "最大化"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml
+msgid "Minimize"
+msgstr "最小化"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml
+msgid "Restore size"
+msgstr "元のサイズに戻す"
+
+#: qml/ChecklistPad.qml
+msgid "Add a title"
+msgstr "タイトルを追加"
+
+#: qml/ChecklistPad.qml qml/StuckWindow.qml
+msgid "Title"
+msgstr "タイトル"
+
+#: qml/DayStrip.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "dddd d MMMM"
+msgstr "M月d日dddd"
+
+#: qml/NoteCard.qml qml/QuickNote.qml
+msgid "Stuck to %1"
+msgstr "%1に貼付済み"
+
+#: qml/NoteCard.qml qml/QuickNote.qml
+msgid "Tuck away"
+msgstr "しまう"
+
+#: qml/NoteCard.qml
+msgid "Yesterday"
+msgstr "昨日"
+
+#: qml/NoteCard.qml qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMM"
+msgstr "M月d日"
+
+#: qml/NoteWindow.qml
+msgctxt "a note's window: its first line, then the application"
+msgid "%1 — %2"
+msgstr "%1 · %2"
+
+#: qml/NoteWindow.qml
+msgid "Back to quick note"
+msgstr "クイックメモに戻る"
+
+#: qml/NoteWindow.qml
+msgid "Close. The note is already kept."
+msgstr "閉じる。メモは既に保存されています。"
+
+#: qml/NoteWindow.qml qml/QuickNote.qml
+msgid "Colour"
+msgstr "色"
+
+#: qml/NoteWindow.qml
+msgid "Full screen"
+msgstr "フルスクリーン"
+
+#: qml/PlannerColumn.qml qml/QuickNote.qml src/desktop/Notifier.cpp
+msgid "Done"
+msgstr "完了"
+
+#: qml/PlannerColumn.qml
+msgid "Nothing planned for this day. Drag a note onto a day above to plan it."
+msgstr "この日の予定はありません。上の日付にメモをドラッグすると予定に入ります。"
+
+#: qml/PlannerColumn.qml
+msgid "Nothing planned for today. Drag a note onto a day above to plan it."
+msgstr "今日の予定はありません。上の日付にメモをドラッグすると予定に入ります。"
+
+#: qml/PlannerColumn.qml
+msgid "Planner · %1"
+msgstr "プランナー · %1"
+
+#: qml/PlannerColumn.qml qml/TimePicker.qml
+msgid "Today"
+msgstr "今日"
+
+#: qml/QuickNote.qml src/desktop/QuickNoteService.cpp
+msgctxt "application · document"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#: qml/QuickNote.qml
+msgid "%1 · in front"
+msgstr "%1 · 最前面"
+
+#: qml/QuickNote.qml
+msgid "%1 · this workspace"
+msgstr "%1 · このワークスペース"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Add to dictionary"
+msgstr "辞書に追加"
+
+#: qml/QuickNote.qml
+msgid "All notes"
+msgstr "すべてのメモ"
+
+#: qml/QuickNote.qml
+msgid "Checklist"
+msgstr "チェックリスト"
+
+#: qml/QuickNote.qml
+msgid "Choose a window to stick this note to"
+msgstr "このメモを貼るウィンドウを選択"
+
+#: qml/QuickNote.qml
+msgid "Choose the folder this note is kept in"
+msgstr "このメモを入れるフォルダを選択"
+
+#: qml/QuickNote.qml
+msgid "Close (Esc). The note is already kept."
+msgstr "閉じる（Esc）。メモは既に保存されています。"
+
+#: qml/QuickNote.qml
+msgid "Colour as hex"
+msgstr "色の16進コード"
+
+#: qml/QuickNote.qml
+msgid "Colours"
+msgstr "色"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Copy"
+msgstr "コピー"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Copy all"
+msgstr "すべてコピー"
+
+#: qml/QuickNote.qml
+msgid "Drag to reorder, × to remove"
+msgstr "ドラッグで並べ替え、×で外す"
+
+#: qml/QuickNote.qml
+msgid "Edit"
+msgstr "編集"
+
+#: qml/QuickNote.qml
+msgid "Folder: %1"
+msgstr "フォルダ：%1"
+
+#: qml/QuickNote.qml
+msgid "Hex, such as #8FC3F0"
+msgstr "16進コード（例：#8FC3F0）"
+
+#: qml/QuickNote.qml
+msgid "Keep in %1"
+msgstr "%1に入れる"
+
+#: qml/QuickNote.qml
+msgid "Keep it"
+msgstr "このままにする"
+
+#: qml/QuickNote.qml
+msgid "Kept by a newer %1: read only"
+msgstr "新しい%1のメモのため、読み取り専用です"
+
+#: qml/QuickNote.qml
+msgid "Make a colour"
+msgstr "色を作る"
+
+#: qml/QuickNote.qml
+msgid "Make the lines a checklist"
+msgstr "行をチェックリストにする"
+
+#: qml/QuickNote.qml
+msgid "More"
+msgstr "その他"
+
+#: qml/QuickNote.qml
+msgid "No reminder"
+msgstr "リマインダーなし"
+
+#: qml/QuickNote.qml
+msgid "Not kept yet: %1"
+msgstr "まだ保存されていません：%1"
+
+#: qml/QuickNote.qml
+msgid "Not stuck to a window"
+msgstr "ウィンドウに貼っていません"
+
+#: qml/QuickNote.qml
+msgid "Note"
+msgstr "メモ"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Open as Card"
+msgstr "カードとして開く"
+
+#: qml/QuickNote.qml
+msgid "Open as Card: the note in a window of its own, beside your apps"
+msgstr "カードとして開く：メモを独立したウィンドウにして、アプリの隣に置きます"
+
+#: qml/QuickNote.qml
+msgid "Pin to the Actions Panel"
+msgstr "アクションパネルにピン留め"
+
+#: qml/QuickNote.qml
+msgid "Pin to the panel"
+msgstr "パネルにピン留め"
+
+#: qml/QuickNote.qml
+msgid "Remind"
+msgstr "リマインド"
+
+#: qml/QuickNote.qml
+msgctxt "offer to remind at a time"
+msgid "Remind %1"
+msgstr "%1にリマインド"
+
+#: qml/QuickNote.qml
+msgid "Remove"
+msgstr "削除"
+
+#: qml/QuickNote.qml
+msgid "Remove this colour"
+msgstr "この色を外す"
+
+#: qml/QuickNote.qml
+msgid "Saved as you go"
+msgstr "入力と同時に保存されます"
+
+#: qml/QuickNote.qml
+msgid "Stick to a window"
+msgstr "ウィンドウに貼る"
+
+#: qml/QuickNote.qml
+msgid "Stuck to %1. Choose another window, or none"
+msgstr "%1に貼付済み。別のウィンドウを選ぶか、貼るのをやめられます"
+
+#: qml/QuickNote.qml
+msgid "Surprise me"
+msgstr "おまかせ"
+
+#: qml/QuickNote.qml
+msgid "Unpin from the Actions Panel"
+msgstr "アクションパネルから外す"
+
+#: qml/QuickNote.qml
+msgid "Unpin from the panel"
+msgstr "パネルから外す"
+
+#: qml/QuickNote.qml
+msgid "Write it down…"
+msgstr "書き留める…"
+
+#: qml/StuckWindow.qml
+msgctxt "more than nine notes"
+msgid "9+"
+msgstr "9+"
+
+#: qml/StuckWindow.qml
+msgid "Copied"
+msgstr "コピーしました"
+
+#: qml/StuckWindow.qml
+msgid "Resize"
+msgstr "サイズを変更"
+
+#: qml/StuckWindow.qml
+msgid "Select all"
+msgstr "すべて選択"
+
+#: qml/StuckWindow.qml
+msgid "Show the note"
+msgid_plural "Show the %1 notes"
+msgstr[0] "メモを表示（%1件）"
+
+#: qml/TimePicker.qml
+msgid "A day earlier"
+msgstr "1日前へ"
+
+#: qml/TimePicker.qml
+msgid "A day later"
+msgstr "1日後へ"
+
+#: qml/TimePicker.qml
+msgid "Back to the quick times"
+msgstr "時刻の候補に戻る"
+
+#: qml/TimePicker.qml
+msgid "Down"
+msgstr "下へ"
+
+#: qml/TimePicker.qml
+msgid "Hour"
+msgstr "時"
+
+#: qml/TimePicker.qml
+msgid "Minutes"
+msgstr "分"
+
+#: qml/TimePicker.qml
+msgid "Morning or afternoon"
+msgstr "午前または午後"
+
+#: qml/TimePicker.qml
+msgid "Noon"
+msgstr "正午"
+
+#: qml/TimePicker.qml
+msgid "Pick a later time"
+msgstr "もっと後の時刻を選択"
+
+#: qml/TimePicker.qml
+msgid "Pick a time"
+msgstr "時刻を選択"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the day, then the time"
+msgid "Remind %1 at %2"
+msgstr "%1 %2にリマインド"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the time"
+msgid "Remind today at %1"
+msgstr "今日%1にリマインド"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the time"
+msgid "Remind tomorrow at %1"
+msgstr "明日%1にリマインド"
+
+#: qml/TimePicker.qml
+msgid "Tomorrow"
+msgstr "明日"
+
+#: qml/TimePicker.qml
+msgid "Up"
+msgstr "上へ"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMM"
+msgstr "M月d日(ddd)"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMMM"
+msgstr "M月d日(ddd)"
+
+#: src/app/main.cpp
+msgid "Notes, stickies and a planner"
+msgstr "メモ、付箋、プランナー"
+
+#: src/core/Board.cpp
+msgctxt "@title a place on the board"
+msgid "Today"
+msgstr "今日"
+
+#: src/core/Board.cpp
+msgctxt "@title notes put out of sight"
+msgid "Tucked away"
+msgstr "しまったメモ"
+
+#: src/core/Board.cpp
+msgctxt "@action a place on the board"
+msgid "New folder"
+msgstr "新しいフォルダ"
+
+#: src/core/Note.cpp
+msgctxt "@title the folder that holds loose notes"
+msgid "Inbox"
+msgstr "インボックス"
+
+#: src/core/NoteStore.cpp
+msgid "The notes folder %1 could not be made."
+msgstr "メモのフォルダ%1を作成できませんでした。"
+
+#: src/core/NoteStore.cpp
+msgid "The notes folder %1 could not be written to."
+msgstr "メモのフォルダ%1に書き込めませんでした。"
+
+#: src/core/NoteStore.cpp
+msgid "The notes folder's format file could not be read."
+msgstr "メモのフォルダの形式ファイルを読み取れませんでした。"
+
+#: src/core/NoteStore.cpp
+msgid "This folder was laid out by a newer %1, so nothing in it is changed here."
+msgstr "このフォルダは新しい%1が整理したため、ここでは中身を変更しません。"
+
+#: src/core/NoteStore.cpp
+msgid "A folder needs a name."
+msgstr "フォルダには名前が必要です。"
+
+#: src/core/NoteStore.cpp
+msgid "A folder's name cannot have a slash in it."
+msgstr "フォルダ名にスラッシュは使えません。"
+
+#: src/core/NoteStore.cpp
+msgid "A folder's name cannot start with a dot."
+msgstr "フォルダ名をドットで始めることはできません。"
+
+#: src/core/NoteStore.cpp
+msgctxt "%1 is the folder that holds loose notes"
+msgid "%1 is already there."
+msgstr "%1は既にあります。"
+
+#: src/core/NoteStore.cpp
+msgid "That name is too long for a folder."
+msgstr "フォルダ名として長すぎます。"
+
+#: src/core/NoteStore.cpp
+msgid "There is already a folder called %1."
+msgstr "%1というフォルダが既にあります。"
+
+#: src/core/NoteStore.cpp
+msgid "The folder %1 could not be made."
+msgstr "フォルダ%1を作成できませんでした。"
+
+#: src/core/NoteStore.cpp
+msgid "That folder is no longer there."
+msgstr "そのフォルダはもうありません。"
+
+#: src/core/NoteStore.cpp
+msgid "The folder %1 could not be renamed."
+msgstr "フォルダ%1の名前を変更できませんでした。"
+
+#: src/core/NoteStore.cpp
+msgctxt "%2 is the folder that holds loose notes"
+msgid "The folder %1 could not be removed; its notes are in %2."
+msgstr "フォルダ%1を削除できませんでした。中のメモは%2にあります。"
+
+#: src/core/NoteStore.cpp
+msgid "That note is no longer in the folder."
+msgstr "そのメモはもうフォルダにありません。"
+
+#: src/core/NoteStore.cpp
+msgid "The folder %1 is no longer there."
+msgstr "フォルダ%1はもうありません。"
+
+#: src/core/NoteStore.cpp
+msgid "This note was kept by a newer %1, so it is not changed here."
+msgstr "このメモは新しい%1が保存したため、ここでは変更しません。"
+
+#: src/core/NoteStore.cpp
+msgid "The note could not be moved to %1."
+msgstr "メモを%1に移動できませんでした。"
+
+#: src/core/NoteStore.cpp
+msgid "The workspace's folder could not be kept."
+msgstr "ワークスペースのフォルダを保存できませんでした。"
+
+#: src/core/NoteStore.cpp
+msgid "This folder was kept by a newer %1, so nothing in it is changed here."
+msgstr "このフォルダは新しい%1が保存したため、ここでは中身を変更しません。"
+
+#: src/core/NoteStore.cpp
+msgid "The note could not be moved to the trash."
+msgstr "メモをゴミ箱に移動できませんでした。"
+
+#: src/core/NoteStore.cpp
+msgid "The note could not be brought back from the trash."
+msgstr "メモをゴミ箱から戻せませんでした。"
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note's first line, its title"
+msgid "Welcome to %1"
+msgstr "%1へようこそ"
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note"
+msgid "Write anything here. It's kept as you type, with nothing to save."
+msgstr "ここに何でも書いてください。入力と同時に保存されるので、保存の操作はいりません。"
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note"
+msgid "To stick a note to a window, like a sticky on a page, tap the pin below. The dot on that window's title bar brings it back."
+msgstr "ページに付箋を貼るようにメモをウィンドウに付けるには、下のピンをタップします。そのウィンドウのタイトルバーにある点をタップすると、メモが戻ってきます。"
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note; keep the # and the word after it as one word, which becomes a folder's name, and use the word for the next day that the note listens for"
+msgid "Name a day, like tomorrow, and the note offers to remind you. Put # before a word to keep a note in that folder: #ideas. Lines that start with a dash become a checklist."
+msgstr "tomorrow のように日を表す英語の言葉を書くと、メモがリマインダーを提案します。言葉の前に # を付けると、メモをそのフォルダに入れられます。例： #アイデア 。ハイフンで始まる行はチェックリストになります。"
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note"
+msgid "Tap the grid below to see all your notes. When you're done with this one, tap More, then Remove."
+msgstr "下の格子をタップすると、すべてのメモが見られます。このメモが不要になったら、「その他」をタップし、「削除」をタップしてください。"
+
+#: src/desktop/Notifier.cpp
+msgid "A note"
+msgstr "メモ"
+
+#: src/desktop/Notifier.cpp
+msgctxt "when · where"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#: src/desktop/Notifier.cpp
+msgid "Open"
+msgstr "開く"
+
+#: src/desktop/Notifier.cpp
+msgid "In 10 minutes"
+msgstr "10分後"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "A note needs some words."
+msgstr "メモには言葉が必要です。"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "These notes were kept by a newer Gooseberry, so nothing is added to them."
+msgstr "これらのメモは新しいGooseberryが保存したため、何も追加しません。"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "There is no folder called %1."
+msgstr "%1というフォルダはありません。"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "This window · %1"
+msgstr "このウィンドウ · %1"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "Inbox"
+msgstr "インボックス"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Next time this opens"
+msgstr "次にこれを開いたとき"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's day and time"
+msgid "Today %1"
+msgstr "今日 %1"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's day and time"
+msgid "Tomorrow %1"
+msgstr "明日 %1"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's day and time"
+msgid "Yesterday %1"
+msgstr "昨日 %1"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's weekday and time"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's date and time"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Later today · %1"
+msgstr "今日このあと · %1"
+
+#: src/desktop/ReminderWords.cpp
+msgid "This evening · %1"
+msgstr "今日の夕方 · %1"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Tomorrow · %1"
+msgstr "明日 · %1"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Pick a time…"
+msgstr "時刻を選択…"

@@ -53,7 +53,7 @@ ColumnLayout {
         return Qt.locale().toString(day, "dddd");
     }
     function dayDate(day) {
-        return Qt.locale().toString(day, daysFromToday(day) < 2 ? "ddd d MMM" : "d MMM");
+        return Qt.locale().toString(day, daysFromToday(day) < 2 ? i18nc("@label the format of a day, as Qt spells it", "ddd d MMM") : i18nc("@label the format of a day, as Qt spells it", "d MMM"));
     }
 
     // What Set will do, in words.
@@ -63,7 +63,7 @@ ColumnLayout {
         const days = daysFromToday(chosen);
         if (days === 0) return i18nc("a reminder's button: the time", "Remind today at %1", time);
         if (days === 1) return i18nc("a reminder's button: the time", "Remind tomorrow at %1", time);
-        const day = days < 7 ? Qt.locale().toString(chosen, "dddd") : Qt.locale().toString(chosen, "ddd d MMMM");
+        const day = days < 7 ? Qt.locale().toString(chosen, "dddd") : Qt.locale().toString(chosen, i18nc("@label the format of a day, as Qt spells it", "ddd d MMMM"));
         return i18nc("a reminder's button: the day, then the time", "Remind %1 at %2", day, time);
     }
 

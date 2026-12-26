@@ -1,13 +1,12 @@
 # German translation of gooseberry.
-# Machine-made first translation; corrections from native speakers are welcome.
-#, fuzzy
+# No native speaker has read this yet. Made by machine; corrections are welcome.
 msgid ""
 msgstr ""
 "Project-Id-Version: gooseberry\n"
 "Report-Msgid-Bugs-To: https://github.com/Good-Input-Co/gooseberry/issues\n"
-"POT-Creation-Date: 2026-10-30 14:21+0000\n"
-"PO-Revision-Date: 2026-10-30 00:00+0000\n"
-"Last-Translator: Claude\n"
+"POT-Creation-Date: 2026-12-26 12:00+0000\n"
+"PO-Revision-Date: 2026-12-26 12:00+0000\n"
+"Last-Translator: none yet\n"
 "Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -34,12 +33,21 @@ msgid "A note lands here when no folder is chosen."
 msgstr "Eine Notiz landet hier, wenn kein Ordner gewählt ist."
 
 #: qml/BoardView.qml
+msgid "A tucked-away note waits here, out of sight. Tap or click it to bring it back."
+msgstr "Eine weggelegte Notiz wartet hier, außer Sicht. Tippen oder klicken Sie darauf, um sie zurückzuholen."
+
+#: qml/BoardView.qml
 msgid "Back in %1"
 msgstr "Zurück in %1"
 
 #: qml/BoardView.qml
 msgid "Bring back"
 msgstr "Zurückholen"
+
+#: qml/BoardView.qml
+msgctxt "the Enter key"
+msgid "Enter"
+msgstr "Eingabe"
 
 #: qml/BoardView.qml
 msgid "Find or start a note"
@@ -107,6 +115,10 @@ msgid "No notes here"
 msgstr "Hier sind keine Notizen"
 
 #: qml/BoardView.qml
+msgid "Notes stuck to %1"
+msgstr "An %1 geheftete Notizen"
+
+#: qml/BoardView.qml
 msgid "Nothing tucked away"
 msgstr "Nichts weggelegt"
 
@@ -131,6 +143,10 @@ msgid "Search"
 msgstr "Suchen"
 
 #: qml/BoardView.qml
+msgid "Start a note: %1"
+msgstr "Notiz beginnen: %1"
+
+#: qml/BoardView.qml
 msgid "Stuck to"
 msgstr "Angeheftet an"
 
@@ -147,16 +163,50 @@ msgid "Trash"
 msgstr "Papierkorb"
 
 #: qml/BoardView.qml
-msgid "A tucked-away note waits here, out of sight. Tap or click it to bring it back."
-msgstr "Eine weggelegte Notiz wartet hier, außer Sicht. Tippen oder klicken Sie darauf, um sie zurückzuholen."
-
-#: qml/BoardView.qml
 msgid "Tucked away"
 msgstr "Weggelegt"
 
 #: qml/BoardView.qml
 msgid "Undo"
 msgstr "Rückgängig"
+
+#: qml/BoardView.qml qml/PlannerColumn.qml src/desktop/ReminderWords.cpp
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMMM"
+msgstr "d. MMMM"
+
+#: qml/BoardWindow.qml
+msgid "%1, window menu"
+msgstr "%1, Fenstermenü"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml qml/QuickNote.qml
+msgid "Close"
+msgstr "Schließen"
+
+#: qml/BoardWindow.qml
+msgid "Maximize"
+msgstr "Maximieren"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml
+msgid "Minimize"
+msgstr "Minimieren"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml
+msgid "Restore size"
+msgstr "Größe wiederherstellen"
+
+#: qml/ChecklistPad.qml
+msgid "Add a title"
+msgstr "Einen Titel hinzufügen"
+
+#: qml/ChecklistPad.qml qml/StuckWindow.qml
+msgid "Title"
+msgstr "Titel"
+
+#: qml/DayStrip.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "dddd d MMMM"
+msgstr "dddd, d. MMMM"
 
 #: qml/NoteCard.qml qml/QuickNote.qml
 msgid "Stuck to %1"
@@ -170,9 +220,43 @@ msgstr "Weglegen"
 msgid "Yesterday"
 msgstr "Gestern"
 
-#: qml/PlannerColumn.qml src/desktop/Notifier.cpp
+#: qml/NoteCard.qml qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMM"
+msgstr "d. MMM"
+
+#: qml/NoteWindow.qml
+msgctxt "a note's window: its first line, then the application"
+msgid "%1 — %2"
+msgstr "%1 · %2"
+
+#: qml/NoteWindow.qml
+msgid "Back to quick note"
+msgstr "Zurück zur schnellen Notiz"
+
+#: qml/NoteWindow.qml
+msgid "Close. The note is already kept."
+msgstr "Schließen. Die Notiz ist schon gespeichert."
+
+#: qml/NoteWindow.qml qml/QuickNote.qml
+msgid "Colour"
+msgstr "Farbe"
+
+#: qml/NoteWindow.qml
+msgid "Full screen"
+msgstr "Vollbild"
+
+#: qml/PlannerColumn.qml qml/QuickNote.qml src/desktop/Notifier.cpp
 msgid "Done"
 msgstr "Fertig"
+
+#: qml/PlannerColumn.qml
+msgid "Nothing planned for this day. Drag a note onto a day above to plan it."
+msgstr "Für diesen Tag ist nichts geplant. Ziehen Sie eine Notiz auf einen Tag oben, um sie zu planen."
+
+#: qml/PlannerColumn.qml
+msgid "Nothing planned for today. Drag a note onto a day above to plan it."
+msgstr "Für heute ist nichts geplant. Ziehen Sie eine Notiz auf einen Tag oben, um sie zu planen."
 
 #: qml/PlannerColumn.qml
 msgid "Planner · %1"
@@ -208,8 +292,24 @@ msgid "Checklist"
 msgstr "Checkliste"
 
 #: qml/QuickNote.qml
-msgid "Colour"
-msgstr "Farbe"
+msgid "Choose a window to stick this note to"
+msgstr "Ein Fenster wählen, an das diese Notiz geheftet wird"
+
+#: qml/QuickNote.qml
+msgid "Choose the folder this note is kept in"
+msgstr "Den Ordner wählen, in dem diese Notiz liegt"
+
+#: qml/QuickNote.qml
+msgid "Close (Esc). The note is already kept."
+msgstr "Schließen (Esc). Die Notiz ist schon gespeichert."
+
+#: qml/QuickNote.qml
+msgid "Colour as hex"
+msgstr "Farbe als Hex-Wert"
+
+#: qml/QuickNote.qml
+msgid "Colours"
+msgstr "Farben"
 
 #: qml/QuickNote.qml qml/StuckWindow.qml
 msgid "Copy"
@@ -220,20 +320,36 @@ msgid "Copy all"
 msgstr "Alles kopieren"
 
 #: qml/QuickNote.qml
-msgid "Don't stick to a window"
-msgstr "Nicht an ein Fenster heften"
+msgid "Drag to reorder, × to remove"
+msgstr "Zum Umordnen ziehen, × zum Entfernen"
+
+#: qml/QuickNote.qml
+msgid "Edit"
+msgstr "Bearbeiten"
 
 #: qml/QuickNote.qml
 msgid "Folder: %1"
 msgstr "Ordner: %1"
 
 #: qml/QuickNote.qml
+msgid "Hex, such as #8FC3F0"
+msgstr "Hex, etwa #8FC3F0"
+
+#: qml/QuickNote.qml
 msgid "Keep in %1"
 msgstr "In %1 aufbewahren"
 
 #: qml/QuickNote.qml
+msgid "Keep it"
+msgstr "Behalten"
+
+#: qml/QuickNote.qml
 msgid "Kept by a newer %1: read only"
 msgstr "Von einer neueren Version von %1 gespeichert: schreibgeschützt"
+
+#: qml/QuickNote.qml
+msgid "Make a colour"
+msgstr "Eine Farbe mischen"
 
 #: qml/QuickNote.qml
 msgid "Make the lines a checklist"
@@ -252,16 +368,20 @@ msgid "Not kept yet: %1"
 msgstr "Noch nicht gespeichert: %1"
 
 #: qml/QuickNote.qml
-msgid "Stick to a window"
-msgstr "An ein Fenster heften"
-
-#: qml/QuickNote.qml
 msgid "Not stuck to a window"
 msgstr "Nicht an ein Fenster geheftet"
 
 #: qml/QuickNote.qml
 msgid "Note"
 msgstr "Notiz"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Open as Card"
+msgstr "Als Karte öffnen"
+
+#: qml/QuickNote.qml
+msgid "Open as Card: the note in a window of its own, beside your apps"
+msgstr "Als Karte öffnen: die Notiz in einem eigenen Fenster neben Ihren Apps"
 
 #: qml/QuickNote.qml
 msgid "Pin to the Actions Panel"
@@ -285,8 +405,24 @@ msgid "Remove"
 msgstr "Entfernen"
 
 #: qml/QuickNote.qml
+msgid "Remove this colour"
+msgstr "Diese Farbe entfernen"
+
+#: qml/QuickNote.qml
 msgid "Saved as you go"
 msgstr "Wird beim Schreiben gespeichert"
+
+#: qml/QuickNote.qml
+msgid "Stick to a window"
+msgstr "An ein Fenster heften"
+
+#: qml/QuickNote.qml
+msgid "Stuck to %1. Choose another window, or none"
+msgstr "Angeheftet an %1. Ein anderes Fenster wählen oder keines"
+
+#: qml/QuickNote.qml
+msgid "Surprise me"
+msgstr "Überrasch mich"
 
 #: qml/QuickNote.qml
 msgid "Unpin from the Actions Panel"
@@ -295,10 +431,6 @@ msgstr "Von der Aktionsleiste lösen"
 #: qml/QuickNote.qml
 msgid "Unpin from the panel"
 msgstr "Von der Leiste lösen"
-
-#: qml/QuickNote.qml
-msgid "Write a day or a #folder to get a shortcut"
-msgstr "Schreiben Sie einen Tag oder einen #Ordner für eine Abkürzung"
 
 #: qml/QuickNote.qml
 msgid "Write it down…"
@@ -336,28 +468,69 @@ msgid "A day later"
 msgstr "Einen Tag später"
 
 #: qml/TimePicker.qml
-msgid "A quarter hour earlier"
-msgstr "Eine Viertelstunde früher"
+msgid "Back to the quick times"
+msgstr "Zurück zu den schnellen Zeiten"
 
 #: qml/TimePicker.qml
-msgid "A quarter hour later"
-msgstr "Eine Viertelstunde später"
+msgid "Down"
+msgstr "Weniger"
 
 #: qml/TimePicker.qml
-msgid "An hour earlier"
-msgstr "Eine Stunde früher"
+msgid "Hour"
+msgstr "Stunde"
 
 #: qml/TimePicker.qml
-msgid "An hour later"
-msgstr "Eine Stunde später"
+msgid "Minutes"
+msgstr "Minuten"
 
 #: qml/TimePicker.qml
-msgid "Set"
-msgstr "Festlegen"
+msgid "Morning or afternoon"
+msgstr "Vormittag oder Nachmittag"
+
+#: qml/TimePicker.qml
+msgid "Noon"
+msgstr "Mittag"
+
+#: qml/TimePicker.qml
+msgid "Pick a later time"
+msgstr "Eine spätere Zeit wählen"
+
+#: qml/TimePicker.qml
+msgid "Pick a time"
+msgstr "Eine Zeit wählen"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the day, then the time"
+msgid "Remind %1 at %2"
+msgstr "%1 um %2 erinnern"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the time"
+msgid "Remind today at %1"
+msgstr "Heute um %1 erinnern"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the time"
+msgid "Remind tomorrow at %1"
+msgstr "Morgen um %1 erinnern"
 
 #: qml/TimePicker.qml
 msgid "Tomorrow"
 msgstr "Morgen"
+
+#: qml/TimePicker.qml
+msgid "Up"
+msgstr "Mehr"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMM"
+msgstr "ddd, d. MMM"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMMM"
+msgstr "ddd, d. MMMM"
 
 #: src/app/main.cpp
 msgid "Notes, stickies and a planner"
@@ -369,14 +542,14 @@ msgid "Today"
 msgstr "Heute"
 
 #: src/core/Board.cpp
-msgctxt "@action a place on the board"
-msgid "New folder"
-msgstr "Neuer Ordner"
-
-#: src/core/Board.cpp
 msgctxt "@title notes put out of sight"
 msgid "Tucked away"
 msgstr "Weggelegt"
+
+#: src/core/Board.cpp
+msgctxt "@action a place on the board"
+msgid "New folder"
+msgstr "Neuer Ordner"
 
 #: src/core/Note.cpp
 msgctxt "@title the folder that holds loose notes"
@@ -486,12 +659,12 @@ msgstr "Schreiben Sie hier, was Sie möchten. Es wird beim Tippen gespeichert, S
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note"
 msgid "To stick a note to a window, like a sticky on a page, tap the pin below. The dot on that window's title bar brings it back."
-msgstr "Um eine Notiz an ein Fenster zu heften, wie einen Haftzettel auf eine Seite, tippen Sie unten auf die Nadel. Der Punkt in der Titelleiste dieses Fensters holt sie zurück."
+msgstr "Um eine Notiz an ein Fenster zu heften, wie einen Klebezettel auf eine Seite, tippen Sie unten auf die Nadel. Der Punkt in der Titelleiste dieses Fensters holt sie zurück."
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note; keep the # and the word after it as one word, which becomes a folder's name, and use the word for the next day that the note listens for"
 msgid "Name a day, like tomorrow, and the note offers to remind you. Put # before a word to keep a note in that folder: #ideas. Lines that start with a dash become a checklist."
-msgstr "Nennen Sie einen Tag, etwa morgen, und die Notiz bietet an, Sie zu erinnern. Setzen Sie # vor ein Wort, um eine Notiz in diesem Ordner aufzubewahren: #ideen. Zeilen, die mit einem Strich beginnen, werden zur Checkliste."
+msgstr "Nennen Sie einen Tag auf Englisch, zum Beispiel tomorrow, und die Notiz bietet an, Sie zu erinnern. Setzen Sie # vor ein Wort, um eine Notiz in diesem Ordner aufzubewahren: #ideen. Zeilen, die mit einem Strich beginnen, werden zur Checkliste."
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note"
@@ -514,6 +687,18 @@ msgstr "Öffnen"
 #: src/desktop/Notifier.cpp
 msgid "In 10 minutes"
 msgstr "In 10 Minuten"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "A note needs some words."
+msgstr "Eine Notiz braucht ein paar Wörter."
+
+#: src/desktop/QuickNoteService.cpp
+msgid "These notes were kept by a newer Gooseberry, so nothing is added to them."
+msgstr "Diese Notizen stammen von einer neueren Version von Gooseberry, daher wird ihnen nichts hinzugefügt."
+
+#: src/desktop/QuickNoteService.cpp
+msgid "There is no folder called %1."
+msgstr "Es gibt keinen Ordner namens %1."
 
 #: src/desktop/QuickNoteService.cpp
 msgid "This window · %1"
@@ -567,60 +752,3 @@ msgstr "Morgen · %1"
 #: src/desktop/ReminderWords.cpp
 msgid "Pick a time…"
 msgstr "Uhrzeit wählen…"
-
-#: qml/QuickNote.qml
-msgid "Choose the folder this note is kept in"
-msgstr "Den Ordner wählen, in dem diese Notiz liegt"
-
-#: qml/QuickNote.qml
-msgid "Stuck to %1. Choose another window, or none"
-msgstr "Angeheftet an %1. Ein anderes Fenster wählen oder keines"
-
-#: qml/QuickNote.qml
-msgid "Choose a window to stick this note to"
-msgstr "Ein Fenster wählen, an das diese Notiz geheftet wird"
-
-#: qml/BoardView.qml
-msgid "Start a note: %1"
-msgstr "Notiz beginnen: %1"
-
-#: qml/BoardView.qml
-msgctxt "the Enter key"
-msgid "Enter"
-msgstr "Eingabe"
-
-#: qml/BoardView.qml
-msgid "Notes stuck to %1"
-msgstr "An %1 geheftete Notizen"
-
-#: qml/QuickNote.qml
-msgid "Close"
-msgstr "Schließen"
-
-#: qml/QuickNote.qml
-msgid "Close (Esc). The note is already kept."
-msgstr "Schließen (Esc). Die Notiz ist schon gespeichert."
-
-#: qml/PlannerColumn.qml
-msgid "Nothing planned for today. Drag a note onto a day above to plan it."
-msgstr "Für heute ist nichts geplant. Ziehen Sie eine Notiz auf einen Tag oben, um sie zu planen."
-
-#: qml/PlannerColumn.qml
-msgid "Nothing planned for this day. Drag a note onto a day above to plan it."
-msgstr "Für diesen Tag ist nichts geplant. Ziehen Sie eine Notiz auf einen Tag oben, um sie zu planen."
-
-#: qml/BoardWindow.qml
-msgid "%1, window menu"
-msgstr "%1, Fenstermenü"
-
-#: qml/BoardWindow.qml
-msgid "Minimize"
-msgstr "Minimieren"
-
-#: qml/BoardWindow.qml
-msgid "Maximize"
-msgstr "Maximieren"
-
-#: qml/BoardWindow.qml
-msgid "Restore size"
-msgstr "Größe wiederherstellen"

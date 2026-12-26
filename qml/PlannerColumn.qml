@@ -28,7 +28,7 @@ QQC2.ScrollView {
     function heading(day, first) {
         const words = day.today ? i18n("Today")
             : Math.abs(planner.today - day.date) < 7 * 86400000 ? Qt.locale().toString(day.date, "dddd")
-            : Qt.locale().toString(day.date, "d MMMM");
+            : Qt.locale().toString(day.date, i18nc("@label the format of a day, as Qt spells it", "d MMMM"));
         return (first ? i18n("Planner · %1", words) : words).toUpperCase();
     }
 
