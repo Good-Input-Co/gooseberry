@@ -2,7 +2,7 @@
 Type=Application
 Name=Gooseberry
 Comment=Ready for a note from the first tap
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/gooseberry --background
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/gooseberry --background --at-sign-in
 Icon=@GOOSEBERRY_APP_ID@
 NoDisplay=true
 X-KDE-autostart-phase=2
