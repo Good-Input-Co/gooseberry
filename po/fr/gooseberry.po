@@ -585,8 +585,8 @@ msgstr "Écrivez ce que vous voulez ici. C'est enregistré au fil de la frappe, 
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note"
-msgid "A new note sticks to the window you were using, like a sticky on a page. Tap the dot on that window's title bar to bring it back."
-msgstr "Une nouvelle note se colle à la fenêtre que vous utilisiez, comme un pense-bête sur une page. Touchez le point dans la barre de titre de cette fenêtre pour la ramener."
+msgid "To stick a note to a window, like a sticky on a page, tap the pin below. The dot on that window's title bar brings it back."
+msgstr "Pour coller une note à une fenêtre, comme un pense-bête sur une page, touchez l'épingle en bas. Le point dans la barre de titre de cette fenêtre la ramène."
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note; keep the # and the word after it as one word, which becomes a folder's name, and use the word for the next day that the note listens for"

@@ -585,8 +585,8 @@ msgstr "Escreva o que quiser aqui. Tudo é salvo enquanto você digita, sem prec
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note"
-msgid "A new note sticks to the window you were using, like a sticky on a page. Tap the dot on that window's title bar to bring it back."
-msgstr "Uma nova nota se prende à janela que você estava usando, como um adesivo em uma página. Toque no ponto da barra de título dessa janela para trazê-la de volta."
+msgid "To stick a note to a window, like a sticky on a page, tap the pin below. The dot on that window's title bar brings it back."
+msgstr "Para prender uma nota a uma janela, como um adesivo em uma página, toque no alfinete abaixo. O ponto na barra de título dessa janela a traz de volta."
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note; keep the # and the word after it as one word, which becomes a folder's name, and use the word for the next day that the note listens for"
