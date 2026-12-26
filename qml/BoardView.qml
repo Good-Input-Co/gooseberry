@@ -335,7 +335,10 @@ Item {
                         objectName: "place-" + key
                         implicitHeight: 44
                         implicitWidth: Math.max(44, placeRow.implicitWidth + 28)
-                        focusPolicy: Qt.NoFocus
+                        focusPolicy: Qt.TabFocus
+                        Keys.onReturnPressed: click()
+                        Keys.onEnterPressed: click()
+                        KeyLine {}
                         Accessible.name: stuckWindow ? i18n("Notes stuck to %1", label) : label
                         onClicked: {
                             if (newFolder) {
@@ -582,7 +585,10 @@ Item {
                         Layout.rightMargin: 24
                         implicitHeight: 64
                         visible: board.searching && board.notes.count === 0 && !board.shell.store.readOnly
-                        focusPolicy: Qt.NoFocus
+                        focusPolicy: Qt.TabFocus
+                        Keys.onReturnPressed: click()
+                        Keys.onEnterPressed: click()
+                        KeyLine { radius: 12 }
                         text: i18n("Start a note: %1", search.text.trim())
                         Accessible.name: text
                         onClicked: board.startFromSearch()
@@ -659,6 +665,13 @@ Item {
                                         opacity: board.carrying && board.carrying.id === noteId ? 0.35 : 1
                                         onTapped: tucked ? board.bringBack(noteId, placeLabel) : board.shell.openNote(noteId)
                                         onTuckRequested: board.tuckAway(noteId)
+                                        onReached: {
+                                            const view = scroller.contentItem;
+                                            const top = noteCard.y;
+                                            const end = top + noteCard.height + grid.bottomPadding;
+                                            if (top < view.contentY) view.contentY = top;
+                                            else if (end > view.contentY + view.height) view.contentY = Math.max(0, end - view.height);
+                                        }
                                         onLifted: at => board.lift(noteCard, at)
                                         onCarried: at => board.follow(at)
                                         onLetGo: at => board.letGo(at)
@@ -748,7 +761,10 @@ Item {
         implicitHeight: 44
         visible: board.carrying === null
         enabled: !board.shell.store.readOnly
-        focusPolicy: Qt.NoFocus
+        focusPolicy: Qt.TabFocus
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
+        KeyLine {}
         hoverEnabled: true
         text: i18n("New note")
         Accessible.name: text

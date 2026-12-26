@@ -7,24 +7,29 @@ below is built.
 | --- | --- | --- |
 | Capture a note | Hold Gooseberry, then tap New note | None yet |
 | Put the note away | Tap its close button | `Esc` |
-| Keep a note in a folder | Tap the folder's name | None yet |
-| Stick a note to a window | Tap the pin, or the window's name | None yet |
-| Start a folder | Tap New folder on the board | None yet |
+| Keep a note in a folder | Tap the folder's name | Tab to it, then Enter |
+| Stick a note to a window | Tap the pin, or the window's name | Tab to it, then Enter |
+| Start a folder | Tap New folder on the board | Tab to it, then Enter |
 | Move a note | Hold a note on the board | None yet |
-| Set a reminder | Tap Remind | None yet |
-| Make a checklist | Tap Checklist | None yet |
-| Plan the day | Tap a day in the strip | None yet |
+| Set a reminder | Tap Remind | Tab to it, then Enter |
+| Make a checklist | Tap Checklist | Tab to it, then Enter |
+| Plan the day | Tap a day in the strip | Tab to it, then Enter |
 | Open the board | Tap Gooseberry, or hold it and tap All notes | None yet |
-| Open a note | Tap the note on the board | None yet |
-| Open a note as a Card | Tap Open as Card on the card | None yet |
-| Tuck a note away | Tap Tuck away on the note | None yet |
-| Bring a note back | Tap Tucked away on the board, then the note | None yet |
-| Remove a note | Tap the note on the board, then More, then Remove | None yet |
-| Find a note | Type in Find or start a note on the board | None yet |
+| Open a note | Tap the note on the board | Tab to it, then Enter |
+| Open a note as a Card | Tap Open as Card on the card | Tab to it, then Enter |
+| Tuck a note away | Tap Tuck away on the note | Tab to it, then Enter |
+| Bring a note back | Tap Tucked away on the board, then the note | Tab to each, then Enter |
+| Remove a note | Tap the note on the board, then More, then Remove | Tab to each, then Enter |
+| Find a note | Type in Find or start a note on the board | The same |
 | Bring up a window's notes | Tap the window's notes dot | None yet |
 | Move a note over a window | Drag it | None yet |
 | Copy words from a note | Hold a word | `Ctrl+C` |
 | Resize a note over a window | Drag its bottom-right corner | None yet |
+
+`Tab` moves the keys through a window's controls and `Shift+Tab` back, with a
+line round the one they are on; Enter presses it, and on the board a note they
+reach scrolls into view. A screen reader reads each note's title, then its
+words and when it is due.
 
 ## Capture a note
 
