@@ -386,7 +386,10 @@ Item {
         property bool quietRow: false
         Layout.fillWidth: true
         implicitHeight: 44
-        focusPolicy: Qt.NoFocus
+        focusPolicy: Qt.TabFocus
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
+        KeyLine {}
         Accessible.name: text
         background: Rectangle {
             radius: 10
@@ -485,7 +488,10 @@ Item {
         property bool chosen: false
         implicitWidth: 44
         implicitHeight: 44
-        focusPolicy: Qt.NoFocus
+        focusPolicy: Qt.TabFocus
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
+        KeyLine {}
         Accessible.role: Accessible.RadioButton
         Accessible.checked: chosen
         contentItem: Item {
@@ -700,7 +706,10 @@ Item {
                     anchors.topMargin: 4
                     implicitWidth: 44
                     implicitHeight: 44
-                    focusPolicy: Qt.NoFocus
+                    focusPolicy: Qt.TabFocus
+                    Keys.onReturnPressed: click()
+                    Keys.onEnterPressed: click()
+                    KeyLine {}
                     enabled: !quick.capture.readOnly
                     Accessible.name: i18n("Colour")
                     onClicked: quick.chooseColour()
@@ -1213,7 +1222,10 @@ Item {
                     objectName: "editColours"
                     implicitWidth: editWords.implicitWidth + 20
                     implicitHeight: 32
-                    focusPolicy: Qt.NoFocus
+                    focusPolicy: Qt.TabFocus
+                    Keys.onReturnPressed: click()
+                    Keys.onEnterPressed: click()
+                    KeyLine {}
                     text: quick.editingColours ? i18n("Done") : i18n("Edit")
                     Accessible.name: text
                     onClicked: {
@@ -1283,7 +1295,10 @@ Item {
                             y: -4
                             width: 28
                             height: 28
-                            focusPolicy: Qt.NoFocus
+                            focusPolicy: Qt.TabFocus
+                            Keys.onReturnPressed: click()
+                            Keys.onEnterPressed: click()
+                            KeyLine {}
                             Accessible.name: i18n("Remove this colour")
                             onClicked: {
                                 quick.capture.forgetOwnColour(entry.modelData);
@@ -1315,7 +1330,10 @@ Item {
                     objectName: "makeColour"
                     implicitWidth: 44
                     implicitHeight: 44
-                    focusPolicy: Qt.NoFocus
+                    focusPolicy: Qt.TabFocus
+                    Keys.onReturnPressed: click()
+                    Keys.onEnterPressed: click()
+                    KeyLine {}
                     Accessible.name: i18n("Make a colour")
                     QQC2.ToolTip.text: i18n("Make a colour")
                     QQC2.ToolTip.visible: hovered

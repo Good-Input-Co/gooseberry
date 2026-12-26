@@ -171,7 +171,10 @@ QQC2.ScrollView {
                                 Layout.topMargin: -12
                                 implicitWidth: 44
                                 implicitHeight: 44
-                                focusPolicy: Qt.NoFocus
+                                focusPolicy: Qt.TabFocus
+                                Keys.onReturnPressed: click()
+                                Keys.onEnterPressed: click()
+                                KeyLine {}
                                 enabled: !row.modelData.readOnly
                                 Accessible.role: Accessible.CheckBox
                                 Accessible.checked: row.modelData.done
