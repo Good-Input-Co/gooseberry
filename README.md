@@ -17,7 +17,7 @@ touch, and it works with a mouse and keyboard too.
 </p>
 
 Free and open source, for KDE Plasma 6.4 or newer and Qt 6.9 or newer. Tested on
-Plasma 6.8.3. Works on its own; part of Shuffle for Plasma.
+every Plasma release since 6.7. Works on its own; part of Shuffle for Plasma.
 
 ## What you get
 
