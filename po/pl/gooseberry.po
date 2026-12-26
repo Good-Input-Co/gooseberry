@@ -171,6 +171,11 @@ msgstr "Schowane"
 msgid "Undo"
 msgstr "Cofnij"
 
+#: qml/BoardView.qml qml/PlannerColumn.qml src/desktop/ReminderWords.cpp
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMMM"
+msgstr "d MMMM"
+
 #: qml/BoardWindow.qml
 msgid "%1, window menu"
 msgstr "%1, menu okna"
@@ -199,6 +204,11 @@ msgstr "Dodaj tytuł"
 msgid "Title"
 msgstr "Tytuł"
 
+#: qml/DayStrip.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "dddd d MMMM"
+msgstr "dddd, d MMMM"
+
 #: qml/NoteCard.qml qml/QuickNote.qml
 msgid "Stuck to %1"
 msgstr "Przyklejona do: %1"
@@ -210,6 +220,11 @@ msgstr "Schowaj"
 #: qml/NoteCard.qml
 msgid "Yesterday"
 msgstr "Wczoraj"
+
+#: qml/NoteCard.qml qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMM"
+msgstr "d MMM"
 
 #: qml/NoteWindow.qml
 msgctxt "a note's window: its first line, then the application"
@@ -307,7 +322,7 @@ msgstr "Skopiuj wszystko"
 
 #: qml/QuickNote.qml
 msgid "Drag to reorder, × to remove"
-msgstr "Przeciągnij, aby zmienić kolejność, × usuwa"
+msgstr "Przeciągnij i ułóż, × usuwa"
 
 #: qml/QuickNote.qml
 msgid "Edit"
@@ -508,6 +523,16 @@ msgstr "Jutro"
 #: qml/TimePicker.qml
 msgid "Up"
 msgstr "W górę"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMM"
+msgstr "ddd, d MMM"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMMM"
+msgstr "ddd, d MMMM"
 
 #: src/app/main.cpp
 msgid "Notes, stickies and a planner"

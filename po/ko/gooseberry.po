@@ -169,6 +169,11 @@ msgstr "넣어 둔 메모"
 msgid "Undo"
 msgstr "실행 취소"
 
+#: qml/BoardView.qml qml/PlannerColumn.qml src/desktop/ReminderWords.cpp
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMMM"
+msgstr "M월 d일"
+
 #: qml/BoardWindow.qml
 msgid "%1, window menu"
 msgstr "%1, 창 메뉴"
@@ -197,6 +202,11 @@ msgstr "제목 추가"
 msgid "Title"
 msgstr "제목"
 
+#: qml/DayStrip.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "dddd d MMMM"
+msgstr "M월 d일 dddd"
+
 #: qml/NoteCard.qml qml/QuickNote.qml
 msgid "Stuck to %1"
 msgstr "붙인 창: %1"
@@ -208,6 +218,11 @@ msgstr "넣어 두기"
 #: qml/NoteCard.qml
 msgid "Yesterday"
 msgstr "어제"
+
+#: qml/NoteCard.qml qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMM"
+msgstr "M월 d일"
 
 #: qml/NoteWindow.qml
 msgctxt "a note's window: its first line, then the application"
@@ -504,6 +519,16 @@ msgstr "내일"
 #: qml/TimePicker.qml
 msgid "Up"
 msgstr "위로"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMM"
+msgstr "M월 d일 (ddd)"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMMM"
+msgstr "M월 d일 (ddd)"
 
 #: src/app/main.cpp
 msgid "Notes, stickies and a planner"

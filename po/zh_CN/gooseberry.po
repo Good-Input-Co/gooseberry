@@ -169,6 +169,11 @@ msgstr "已收起"
 msgid "Undo"
 msgstr "撤销"
 
+#: qml/BoardView.qml qml/PlannerColumn.qml src/desktop/ReminderWords.cpp
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMMM"
+msgstr "M月d日"
+
 #: qml/BoardWindow.qml
 msgid "%1, window menu"
 msgstr "%1，窗口菜单"
@@ -197,6 +202,11 @@ msgstr "添加标题"
 msgid "Title"
 msgstr "标题"
 
+#: qml/DayStrip.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "dddd d MMMM"
+msgstr "M月d日dddd"
+
 #: qml/NoteCard.qml qml/QuickNote.qml
 msgid "Stuck to %1"
 msgstr "已贴到 %1"
@@ -208,6 +218,11 @@ msgstr "收起"
 #: qml/NoteCard.qml
 msgid "Yesterday"
 msgstr "昨天"
+
+#: qml/NoteCard.qml qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMM"
+msgstr "M月d日"
 
 #: qml/NoteWindow.qml
 msgctxt "a note's window: its first line, then the application"
@@ -504,6 +519,16 @@ msgstr "明天"
 #: qml/TimePicker.qml
 msgid "Up"
 msgstr "向上"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMM"
+msgstr "M月d日 ddd"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMMM"
+msgstr "M月d日 ddd"
 
 #: src/app/main.cpp
 msgid "Notes, stickies and a planner"
