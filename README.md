@@ -59,7 +59,7 @@ mouse, right-click where it says hold.
   <tr><td><b>Capture a note</b></td><td>Hold Gooseberry, then tap New note</td><td>None yet</td></tr>
   <tr><td><b>Put the note away</b></td><td>Tap its close button</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/key-esc-dark.png"><img src="assets/readme/key-esc-light.png" alt="Esc" width="33" height="22"></picture></td></tr>
   <tr><td><b>Open the board</b></td><td>Tap Gooseberry, or hold it and tap All notes</td><td>None yet</td></tr>
-  <tr><td><b>Set a reminder</b></td><td>Tap Remind</td><td>None yet</td></tr>
+  <tr><td><b>Set a reminder</b></td><td>Tap Remind</td><td>Tab to it, then Enter</td></tr>
   <tr><td><b>Bring up a window's notes</b></td><td>Tap the window's notes dot</td><td>None yet</td></tr>
   <tr><td><b>Copy words from a note</b></td><td>Hold a word</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/key-ctrl-c-dark.png"><img src="assets/readme/key-ctrl-c-light.png" alt="Ctrl+C" width="47" height="22"></picture></td></tr>
 </table>

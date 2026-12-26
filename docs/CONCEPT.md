@@ -72,7 +72,7 @@ There is one set of notes, and four ways to use it.
 | Keeping notes | A folder of plain Markdown files | Other apps, the file index and folder sync can read them |
 | Reminders | The desktop's standard notifications | Works with whatever shows notifications on that desktop |
 | Spelling | Sonnet, KDE's spell checker, with a Hunspell dictionary | The same language and added words as every KDE app. Without a dictionary, nothing is marked |
-| The window in front and the workspace's name | Plasma's window list | Works with or without Kadunce, the card workspace. From Kadunce, Gooseberry reads only whether its window overview, Spread, is showing |
+| The open windows and the workspace's name | Plasma's window list | Works with or without Kadunce, the card workspace. From Kadunce, Gooseberry reads only whether its window overview, Spread, is showing |
 | Showing up in search | Tettegouche, where installed | [DESKTOP.md](DESKTOP.md) § Tettegouche: notes in Search |
 | The assistant | Split Rock, where installed and set up | Optional. Gooseberry offers it a tool ([DESKTOP.md](DESKTOP.md) § Split Rock) |
 

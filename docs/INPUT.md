@@ -23,13 +23,14 @@ Every tap and key in Gooseberry, and what each one does.
 | Bring up a window's notes | Tap the window's notes dot | None yet |
 | Move a note over a window | Drag it | None yet |
 | Copy words from a note | Hold a word | `Ctrl+C` |
-| Resize a note over a window | Drag its bottom-right corner | None yet |
+| Resize a note over a window | Drag its bottom corner, on the side toward the window's middle | None yet |
 
-`Tab` moves the keys through a window's controls and `Shift+Tab` back, with a
-line round the one they are on; Enter presses it, and on the board a note they
-reach scrolls into view. A screen reader reads each note's title, then its
-words and when it is due. In a note's words `Tab` types a tab, so `Shift+Tab`
-is the way out to its buttons.
+`Tab` moves through a window's controls and `Shift+Tab` moves back. A line shows
+around the control you're on, and Enter presses it. On the board, a note you move to
+scrolls into view. While you write in a note, `Tab` types a tab, so use `Shift+Tab`
+to reach the note's buttons.
+
+A screen reader reads each note's title, its words and when it's due.
 
 ## Capture a note
 
@@ -357,12 +358,12 @@ in the quick note, Copy doesn't show.
 
 | Input | What happens |
 | --- | --- |
-| Drag its bottom-right corner | The note changes size, from 120 × 80 px up to the size of the window. It keeps that size the next time, on any window. A note in the right half of its window has this corner at the bottom left instead, where there is room to grow. |
+| Drag its bottom corner, on the side toward the window's middle | The note changes size, from 120 × 80 px up to the size of the window. It keeps that size the next time, on any window. That corner is at the bottom right, or at the bottom left for a note in the right half of its window, if there's room to grow. |
 
 ## Scroll with a mouse wheel
 
 | Input | What happens |
 | --- | --- |
-| Turn the wheel over the quick-note card's page | Each notch moves 80 pixels, at Plasma's usual three lines a notch; more lines a notch in Plasma's settings move further. |
+| Turn the wheel over the quick-note card's page | Each notch moves 80 pixels at Plasma's usual three lines a notch, and further if you set more lines in Plasma. |
 | Turn the wheel over a long note on the screen | Each notch moves 80 pixels. |
 | Turn the wheel over the row of places along the board's top | Each notch moves the row along 160 pixels. |

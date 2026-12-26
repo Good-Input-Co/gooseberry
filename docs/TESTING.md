@@ -14,9 +14,11 @@ This runs every check:
    table in `INPUT.md` matches its sections.
 2. `tests/verify-plain-text.py`: on-screen text can't be read as formatting, and
    headings have a name for screen readers.
-3. `tools/messages.py`: every on-screen word can be translated. It needs
+3. `tests/verify-mouse.py`: no wheel or drag is handled for a mouse alone, because
+   Wayland often reports a mouse as a touchpad.
+4. `tools/messages.py`: every on-screen word can be translated. It needs
    `gettext`.
-4. The build, then every test.
+5. The build, then every test.
 
 The packages the build needs are in the README, under Install. After one full
 run you can run a single test:
