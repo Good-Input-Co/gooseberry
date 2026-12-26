@@ -19,20 +19,39 @@ Row {
 
     spacing: 6
 
+    function focusDay(place) {
+        Qt.callLater(() => {
+            const day = days.itemAt(place);
+            if (day)
+                day.forceActiveFocus(Qt.TabFocusReason);
+        });
+    }
+
     Repeater {
+        id: days
         model: strip.planner.strip
         delegate: QQC2.AbstractButton {
             id: day
             required property var modelData
+            required property int index
             readonly property bool chosen: modelData.chosen
             objectName: "day-" + Qt.formatDate(modelData.date, "yyyy-MM-dd")
             width: 64
             height: 64
-            focusPolicy: Qt.NoFocus
+            focusPolicy: Qt.TabFocus
+            Keys.onReturnPressed: click()
+            Keys.onEnterPressed: click()
+            KeyLine { radius: 14 }
             Accessible.name: Qt.locale().toString(modelData.date, "dddd d MMMM")
             Accessible.role: Accessible.RadioButton
             Accessible.checked: chosen
-            onClicked: strip.planner.day = modelData.date
+            onClicked: {
+                // The week is drawn afresh; the keys stay on the day chosen.
+                const place = day.activeFocus ? day.index : -1;
+                strip.planner.day = modelData.date;
+                if (place >= 0)
+                    strip.focusDay(place);
+            }
             DropArea {
                 id: dropHere
                 anchors.fill: parent

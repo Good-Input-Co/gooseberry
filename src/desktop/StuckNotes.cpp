@@ -189,7 +189,10 @@ void StuckNotes::refresh()
         }
         drawOver(over);
     }
-    const bool drawn = !m_paused && !m_cardOpen && !m_drawnKey.isEmpty();
+    // Over a window minimized or on another workspace they would be notes on
+    // nothing, whatever the desktop says is in front.
+    const OpenWindow *under = drawnWindow();
+    const bool drawn = !m_paused && !m_cardOpen && under && under->inSight;
     const bool folded = !m_drawnKey.isEmpty() && m_foldedKeys.contains(m_drawnKey);
     // Typing on a note ends when it is no longer up over its window, or when
     // another window's notes are drawn. While the notes step aside for
@@ -593,8 +596,11 @@ void StuckNotes::follow()
         m_surface->setScreen(screen);
     }
     LayerShellQt::Window::get(m_surface)->setMargins(
-        QMargins(qMax(0, geometry.x() - area.x()), qMax(0, geometry.y() - area.y()), 0, 0));
+        QMargins(geometry.x() - area.x(), geometry.y() - area.y(), 0, 0));
     m_surface->resize(size);
+    // The desktop learns the new place with the next frame drawn, and a window
+    // that moves without changing size gives the notes nothing new to draw.
+    m_surface->requestUpdate();
     if (moving && visible) {
         m_movedDisplay.start();
         // Shown anew, it asks for the keys again once it has drawn.

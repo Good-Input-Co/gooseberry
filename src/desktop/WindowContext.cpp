@@ -55,7 +55,10 @@ WindowContext::WindowContext(const QString &ownAppId, QObject *parent)
                                              AbstractTasksModel::AppName,
                                              AbstractTasksModel::WinIdList,
                                              AbstractTasksModel::Geometry,
-                                             AbstractTasksModel::IsActive};
+                                             AbstractTasksModel::IsActive,
+                                             AbstractTasksModel::IsMinimized,
+                                             AbstractTasksModel::VirtualDesktops,
+                                             AbstractTasksModel::IsOnAllVirtualDesktops};
                 if (roles.isEmpty() || std::any_of(roles.cbegin(), roles.cend(), [](int role) {
                         return read.contains(role);
                     })) {
@@ -66,6 +69,7 @@ WindowContext::WindowContext(const QString &ownAppId, QObject *parent)
         connect(m_windows.get(), signal, this, &WindowContext::windowsChanged);
     }
     connect(m_windows.get(), &QAbstractItemModel::modelReset, this, &WindowContext::windowsChanged);
+    connect(m_desktops.get(), &TaskManager::VirtualDesktopInfo::currentDesktopChanged, this, &WindowContext::windowsChanged);
     connect(m_windows.get(), &QAbstractItemModel::rowsInserted, this, &WindowContext::activeChanged);
     connect(m_windows.get(), &QAbstractItemModel::modelReset, this, &WindowContext::activeChanged);
     connect(m_windows.get(), &QAbstractItemModel::rowsRemoved, this, &WindowContext::forgetClosed);
@@ -235,6 +239,9 @@ QList<OpenWindow> WindowContext::windows() const
         }
         window.geometry = index.data(AbstractTasksModel::Geometry).toRect();
         window.active = index.data(AbstractTasksModel::IsActive).toBool();
+        window.inSight = !index.data(AbstractTasksModel::IsMinimized).toBool()
+            && (index.data(AbstractTasksModel::IsOnAllVirtualDesktops).toBool()
+                || index.data(AbstractTasksModel::VirtualDesktops).toList().contains(m_desktops->currentDesktop()));
         list.append(window);
     }
     return list;

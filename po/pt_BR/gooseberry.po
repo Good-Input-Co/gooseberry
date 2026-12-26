@@ -485,8 +485,8 @@ msgstr "Escreva o que quiser aqui. Tudo é salvo enquanto você digita, sem prec
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note"
-msgid "A new note sticks to the window you were using, like a sticky on a page. Tap the dot on that window's title bar to bring it back."
-msgstr "Uma nova nota se prende à janela que você estava usando, como um adesivo em uma página. Toque no ponto da barra de título dessa janela para trazê-la de volta."
+msgid "To stick a note to a window, like a sticky on a page, tap the pin under it and choose the window. With Shuffle, a dot in the panel brings it back while you use that window."
+msgstr "Para prender uma nota a uma janela, como um adesivo em uma página, toque no alfinete embaixo dela e escolha a janela. Com o Shuffle, um ponto no painel a traz de volta enquanto você usa essa janela."
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note; keep the # and the word after it as one word, which becomes a folder's name, and use the word for the next day that the note listens for"
@@ -624,3 +624,17 @@ msgstr "Maximizar"
 #: qml/BoardWindow.qml
 msgid "Restore size"
 msgstr "Restaurar tamanho"
+
+#: qml/BoardView.qml
+msgid "That day is over, so nothing changed"
+msgstr "Esse dia já passou, nada mudou"
+
+#: qml/QuickNote.qml
+msgctxt "as written in a note, to be reminded this evening; lower case"
+msgid "tonight"
+msgstr "hoje à noite"
+
+#: qml/QuickNote.qml
+msgctxt "as written in a note, to be reminded the next day; lower case"
+msgid "tomorrow"
+msgstr "amanhã"

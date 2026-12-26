@@ -156,6 +156,8 @@ Item {
             const before = notes.remindOf(id);
             if (notes.planOn(id, day)) {
                 notice.show(i18n("Planned for %1", Qt.locale().toString(day, "dddd")), i18n("Undo"), () => notes.setRemind(id, before));
+            } else {
+                notice.show(i18n("That day is over, so nothing changed"));
             }
         }
     }
@@ -286,6 +288,7 @@ Item {
 
                 ListView {
                     id: placeList
+                    objectName: "board-places"
                     Layout.fillWidth: true
                     implicitHeight: 44
                     orientation: ListView.Horizontal
@@ -294,12 +297,14 @@ Item {
                     model: board.places
                     boundsBehavior: Flickable.StopAtBounds
                     // A wheel or a touchpad, either way, moves the row along,
-                    // at twice the distance a list moves down.
+                    // at twice the distance a list moves down. A mouse's notch
+                    // brings a small pixelDelta of its own, and Wayland names a
+                    // mouse a touchpad: only a gesture has a phase.
                     WheelHandler {
                         target: null
                         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                         onWheel: event => {
-                            const pixels = Math.abs(event.pixelDelta.x) + Math.abs(event.pixelDelta.y) > 0
+                            const pixels = event.phase !== Qt.NoScrollPhase && Math.abs(event.pixelDelta.x) + Math.abs(event.pixelDelta.y) > 0
                             const along = 2 * (pixels
                                 ? (Math.abs(event.pixelDelta.x) > Math.abs(event.pixelDelta.y) ? event.pixelDelta.x : event.pixelDelta.y)
                                 : (Math.abs(event.angleDelta.x) > Math.abs(event.angleDelta.y) ? event.angleDelta.x : event.angleDelta.y) / 120 * 80);
@@ -335,7 +340,10 @@ Item {
                         objectName: "place-" + key
                         implicitHeight: 44
                         implicitWidth: Math.max(44, placeRow.implicitWidth + 28)
-                        focusPolicy: Qt.NoFocus
+                        focusPolicy: Qt.TabFocus
+                        Keys.onReturnPressed: click()
+                        Keys.onEnterPressed: click()
+                        KeyLine {}
                         Accessible.name: stuckWindow ? i18n("Notes stuck to %1", label) : label
                         onClicked: {
                             if (newFolder) {
@@ -582,7 +590,10 @@ Item {
                         Layout.rightMargin: 24
                         implicitHeight: 64
                         visible: board.searching && board.notes.count === 0 && !board.shell.store.readOnly
-                        focusPolicy: Qt.NoFocus
+                        focusPolicy: Qt.TabFocus
+                        Keys.onReturnPressed: click()
+                        Keys.onEnterPressed: click()
+                        KeyLine { radius: 12 }
                         text: i18n("Start a note: %1", search.text.trim())
                         Accessible.name: text
                         onClicked: board.startFromSearch()
@@ -659,6 +670,13 @@ Item {
                                         opacity: board.carrying && board.carrying.id === noteId ? 0.35 : 1
                                         onTapped: tucked ? board.bringBack(noteId, placeLabel) : board.shell.openNote(noteId)
                                         onTuckRequested: board.tuckAway(noteId)
+                                        onReached: {
+                                            const view = scroller.contentItem;
+                                            const top = noteCard.y;
+                                            const end = top + noteCard.height + grid.bottomPadding;
+                                            if (top < view.contentY) view.contentY = top;
+                                            else if (end > view.contentY + view.height) view.contentY = Math.max(0, end - view.height);
+                                        }
                                         onLifted: at => board.lift(noteCard, at)
                                         onCarried: at => board.follow(at)
                                         onLetGo: at => board.letGo(at)
@@ -748,7 +766,10 @@ Item {
         implicitHeight: 44
         visible: board.carrying === null
         enabled: !board.shell.store.readOnly
-        focusPolicy: Qt.NoFocus
+        focusPolicy: Qt.TabFocus
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
+        KeyLine {}
         hoverEnabled: true
         text: i18n("New note")
         Accessible.name: text

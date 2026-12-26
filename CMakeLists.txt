@@ -57,6 +57,7 @@ qt_add_qml_module(gooseberry-screens
         qml/CaptureWindow.qml
         qml/ChecklistPad.qml
         qml/DayStrip.qml
+        qml/KeyLine.qml
         qml/IconButton.qml
         qml/InkIcon.qml
         qml/InkCursor.qml

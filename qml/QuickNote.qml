@@ -290,9 +290,9 @@ Item {
             }
             found.push({ kind: "learn", label: i18n("Add to dictionary"), quiet: true });
         }
-        const day = text.match(/\b(tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i);
+        const day = quick.dayNamed(text, quick.dayWords);
         if (day && !capture.hasReminder) {
-            const at = quick.dayFor(day[1].toLowerCase());
+            const at = quick.dayFor(day);
             const label = words && words.reminderLabel ? words.reminderLabel(at, false)
                                                        : Qt.locale().toString(at, Locale.ShortFormat);
             found.push({ kind: "remind", label: i18nc("offer to remind at a time", "Remind %1", label), at: at });
@@ -306,6 +306,38 @@ Item {
             const name = tag[1].charAt(0).toUpperCase() + tag[1].slice(1);
             if (capture.folder !== name) {
                 found.push({ kind: "folder", label: i18n("Keep in %1", name), name: name });
+            }
+        }
+        return found;
+    }
+
+    // The words that name a day: English, and those of the language the
+    // notes are shown in.
+    readonly property var dayWords: {
+        const names = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+        const words = { tonight: "tonight", tomorrow: "tomorrow" };
+        words[i18nc("as written in a note, to be reminded this evening; lower case", "tonight")] = "tonight";
+        words[i18nc("as written in a note, to be reminded the next day; lower case", "tomorrow")] = "tomorrow";
+        for (let day = 0; day < 7; ++day) {
+            words[names[day]] = names[day];
+            words[Qt.locale().dayName(day, Locale.LongFormat).toLowerCase()] = names[day];
+        }
+        return words;
+    }
+
+    // The first of these words standing by itself in the text, as dayFor()
+    // knows it; empty for none.
+    function dayNamed(text, words) {
+        const plain = " " + text.toLowerCase().replace(/[^a-z0-9\u00df-\u024f\-]+/g, " ").replace(/(^| )-+/g, "$1") + " ";
+        // "Monday-Friday" names Monday; "segunda-feira" is one word.
+        const parted = plain.replace(/-/g, " ");
+        let first = -1;
+        let found = "";
+        for (const word in words) {
+            const at = (word.includes("-") ? plain : parted).indexOf(" " + word + " ");
+            if (word.length > 0 && at >= 0 && (first < 0 || at < first)) {
+                first = at;
+                found = words[word];
             }
         }
         return found;
@@ -386,7 +418,10 @@ Item {
         property bool quietRow: false
         Layout.fillWidth: true
         implicitHeight: 44
-        focusPolicy: Qt.NoFocus
+        focusPolicy: Qt.TabFocus
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
+        KeyLine {}
         Accessible.name: text
         background: Rectangle {
             radius: 10
@@ -485,7 +520,10 @@ Item {
         property bool chosen: false
         implicitWidth: 44
         implicitHeight: 44
-        focusPolicy: Qt.NoFocus
+        focusPolicy: Qt.TabFocus
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
+        KeyLine {}
         Accessible.role: Accessible.RadioButton
         Accessible.checked: chosen
         contentItem: Item {
@@ -700,7 +738,10 @@ Item {
                     anchors.topMargin: 4
                     implicitWidth: 44
                     implicitHeight: 44
-                    focusPolicy: Qt.NoFocus
+                    focusPolicy: Qt.TabFocus
+                    Keys.onReturnPressed: click()
+                    Keys.onEnterPressed: click()
+                    KeyLine {}
                     enabled: !quick.capture.readOnly
                     Accessible.name: i18n("Colour")
                     onClicked: quick.chooseColour()
@@ -1212,17 +1253,26 @@ Item {
                     id: editColours
                     objectName: "editColours"
                     implicitWidth: editWords.implicitWidth + 20
-                    implicitHeight: 32
-                    focusPolicy: Qt.NoFocus
+                    implicitHeight: 44
+                    focusPolicy: Qt.TabFocus
+                    Keys.onReturnPressed: click()
+                    Keys.onEnterPressed: click()
+                    KeyLine {}
                     text: quick.editingColours ? i18n("Done") : i18n("Edit")
                     Accessible.name: text
                     onClicked: {
                         quick.editingColours = !quick.editingColours;
                         quick.makingColour = false;
                     }
-                    background: Rectangle {
-                        radius: 16
-                        color: Qt.alpha(Kirigami.Theme.textColor, editColours.down ? 0.16 : editColours.hovered ? 0.1 : 0)
+                    // Drawn 32 high in a 44 target.
+                    background: Item {
+                        Rectangle {
+                            anchors.centerIn: parent
+                            width: parent.width
+                            height: 32
+                            radius: 16
+                            color: Qt.alpha(Kirigami.Theme.textColor, editColours.down ? 0.16 : editColours.hovered ? 0.1 : 0)
+                        }
                     }
                     contentItem: QQC2.Label {
                         id: editWords
@@ -1283,7 +1333,10 @@ Item {
                             y: -4
                             width: 28
                             height: 28
-                            focusPolicy: Qt.NoFocus
+                            focusPolicy: Qt.TabFocus
+                            Keys.onReturnPressed: click()
+                            Keys.onEnterPressed: click()
+                            KeyLine {}
                             Accessible.name: i18n("Remove this colour")
                             onClicked: {
                                 quick.capture.forgetOwnColour(entry.modelData);
@@ -1315,7 +1368,10 @@ Item {
                     objectName: "makeColour"
                     implicitWidth: 44
                     implicitHeight: 44
-                    focusPolicy: Qt.NoFocus
+                    focusPolicy: Qt.TabFocus
+                    Keys.onReturnPressed: click()
+                    Keys.onEnterPressed: click()
+                    KeyLine {}
                     Accessible.name: i18n("Make a colour")
                     QQC2.ToolTip.text: i18n("Make a colour")
                     QQC2.ToolTip.visible: hovered

@@ -23,7 +23,10 @@ QQC2.AbstractButton {
     implicitHeight: tall ? 52 : 44
     implicitWidth: Math.max(implicitHeight, row.implicitWidth + 2 * horizontalPadding)
     horizontalPadding: tall ? 24 : compact ? 12 : 16
-    focusPolicy: Qt.NoFocus
+    focusPolicy: Qt.TabFocus
+    Keys.onReturnPressed: click()
+    Keys.onEnterPressed: click()
+    KeyLine {}
     Accessible.name: text
 
     // The accent lights under the pointer, with a soft ring of its colour

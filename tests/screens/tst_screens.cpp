@@ -42,6 +42,7 @@
 #include <QSizeF>
 #include <QSGRendererInterface>
 #include <QTest>
+#include <QWheelEvent>
 #include <QtQml/qqmlextensionplugin.h>
 
 #include <memory>
@@ -189,6 +190,14 @@ public:
 
     // The note as a checklist, as StuckNotes reads one: a heading, an item
     // and a ticked item.
+    // More words than the note holds.
+    void useLongWords()
+    {
+        QVariantMap note = m_notes.constFirst().toMap();
+        note[QStringLiteral("text")] = QStringList(60, QStringLiteral("One more line")).join(QLatin1Char('\n'));
+        m_notes = {note};
+    }
+
     void useChecklist()
     {
         QVariantMap note = m_notes.constFirst().toMap();
@@ -1536,6 +1545,23 @@ private Q_SLOTS:
     // taken with a tap, after which it is offered no more.
     void wordsOffer()
     {
+        // Another language's words name a day too, and only as whole words.
+        const auto named_ = [this](const QString &text) {
+            const QVariantMap words{{QStringLiteral("amanhã"), QStringLiteral("tomorrow")},
+                                    {QStringLiteral("heute abend"), QStringLiteral("tonight")},
+                                    {QStringLiteral("terça-feira"), QStringLiteral("tuesday")},
+                                    {QStringLiteral("morgen"), QStringLiteral("tomorrow")}};
+            QVariant found;
+            QMetaObject::invokeMethod(note(), "dayNamed", Q_RETURN_ARG(QVariant, found),
+                                      Q_ARG(QVariant, text), Q_ARG(QVariant, words));
+            return found.toString();
+        };
+        QCOMPARE(named_(QStringLiteral("Ligar amanhã.")), QStringLiteral("tomorrow"));
+        QCOMPARE(named_(QStringLiteral("Anruf\nHeute  Abend!")), QStringLiteral("tonight"));
+        QCOMPARE(named_(QStringLiteral("amanhã-cedo")), QStringLiteral("tomorrow"));
+        QCOMPARE(named_(QStringLiteral("- Terça-feira, amanhã")), QStringLiteral("tuesday"));
+        QCOMPARE(named_(QStringLiteral("Guten Morgen, übermorgen")), QStringLiteral("tomorrow"));
+        QVERIFY(named_(QStringLiteral("übermorgen, morgens")).isEmpty());
         m_capture->setText(QStringLiteral("Call Sam tomorrow\n- parking\n- deposit\nKeep it in #cabin."));
         QTRY_VERIFY(named(QStringLiteral("offers"))->isVisible());
         QQuickItem *remind = named(QStringLiteral("offer-remind"));
@@ -2409,6 +2435,62 @@ private Q_SLOTS:
     // planner with the next note marked and a done one struck through, the
     // days ahead, and the ideas with no date beside it. A tick marks a note
     // done; a row opens its note; another day shows its own notes.
+    // On Wayland a mouse arrives as a touchpad, and its notch brings a small
+    // pixelDelta: a notch still moves a note and the board's places a full step.
+    void aWheelTurnsByTheNotch()
+    {
+        QPointingDevice touchpad(QStringLiteral("touchpad"), 7, QInputDevice::DeviceType::TouchPad,
+                                 QPointingDevice::PointerType::Finger, QInputDevice::Capability::Position, 5, 0);
+        const auto turn = [&touchpad](QQuickWindow *window, QQuickItem *over, int pixels, int angle, Qt::ScrollPhase phase) {
+            const QPointF at = over->mapToScene(QPointF(over->width() / 2, over->height() / 2));
+            QWheelEvent event(at, window->mapToGlobal(at), QPoint(0, pixels), QPoint(0, angle), Qt::NoButton, Qt::NoModifier, phase,
+                              false, phase == Qt::NoScrollPhase ? Qt::MouseEventNotSynthesized : Qt::MouseEventSynthesizedBySystem,
+                              &touchpad);
+            QCoreApplication::sendEvent(window, &event);
+        };
+
+        FakeStuck stuck;
+        stuck.useLongWords();
+        FakeStuckShell shell(&stuck);
+        QQmlComponent component(m_view->engine(), QStringLiteral("io.github.carlsonjm.gooseberry"), QStringLiteral("StuckWindow"));
+        std::unique_ptr<QQuickWindow> surface(qobject_cast<QQuickWindow *>(
+            component.createWithInitialProperties({{QStringLiteral("shell"), QVariant::fromValue<QObject *>(&shell)}})));
+        QVERIFY2(surface, qPrintable(component.errorString()));
+        surface->resize(800, 600);
+        surface->setVisible(true);
+        QVERIFY(QTest::qWaitForWindowExposed(surface.get()));
+        QQuickItem *words = itemNamed(surface->contentItem(), QStringLiteral("stuckScroll-n1"));
+        QVERIFY(words);
+        QTRY_VERIFY(words->property("overflows").toBool());
+        turn(surface.get(), words, -15, -120, Qt::NoScrollPhase);
+        QCOMPARE(words->property("contentY").toDouble(), 80.0);
+        // Two fingers move it as far as they went.
+        turn(surface.get(), words, -6, -48, Qt::ScrollUpdate);
+        QCOMPARE(words->property("contentY").toDouble(), 86.0);
+
+        for (int i = 0; i < 16; ++i) {
+            QVERIFY(m_store->makeFolder(QStringLiteral("A folder number %1").arg(i)));
+        }
+        Places places(m_store.get());
+        PlaceNotes notes(m_store.get());
+        FakeShell boardShell(m_store.get(), m_capture.get(), &places, &notes);
+        QQmlEngine engine;
+        KLocalization::setupLocalizedContext(&engine);
+        QQmlComponent boardComponent(&engine, QStringLiteral("io.github.carlsonjm.gooseberry"), QStringLiteral("BoardWindow"));
+        std::unique_ptr<QQuickWindow> board(qobject_cast<QQuickWindow *>(
+            boardComponent.createWithInitialProperties({{QStringLiteral("shell"), QVariant::fromValue<QObject *>(&boardShell)}})));
+        QVERIFY2(board, qPrintable(boardComponent.errorString()));
+        QMetaObject::invokeMethod(board.get(), "present", Q_ARG(QVariant, QVariant()));
+        QVERIFY(QTest::qWaitForWindowExposed(board.get()));
+        QQuickItem *row = itemNamed(board->contentItem(), QStringLiteral("board-places"));
+        QVERIFY(row);
+        QTRY_VERIFY(row->property("contentWidth").toDouble() > row->width() + 200);
+        turn(board.get(), row, -15, -120, Qt::NoScrollPhase);
+        QCOMPARE(row->property("contentX").toDouble(), 160.0);
+        turn(board.get(), row, -6, -48, Qt::ScrollUpdate);
+        QCOMPARE(row->property("contentX").toDouble(), 172.0);
+    }
+
     void plannerOnTheBoard()
     {
         const QDateTime now = QDateTime::currentDateTime();
