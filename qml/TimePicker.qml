@@ -318,10 +318,9 @@ ColumnLayout {
                 y: modelData > 0 ? -12 : 34
                 width: segment.width
                 height: 30
-                focusPolicy: Qt.TabFocus
-                Keys.onReturnPressed: click()
-                Keys.onEnterPressed: click()
-                KeyLine {}
+                // The number takes Up and Down itself, and these go as it
+                // loses the keys.
+                focusPolicy: Qt.NoFocus
                 Accessible.name: modelData > 0 ? i18n("Up") : i18n("Down")
                 onClicked: {
                     segment.stepBy(modelData);

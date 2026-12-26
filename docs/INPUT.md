@@ -29,7 +29,8 @@ below is built.
 `Tab` moves the keys through a window's controls and `Shift+Tab` back, with a
 line round the one they are on; Enter presses it, and on the board a note they
 reach scrolls into view. A screen reader reads each note's title, then its
-words and when it is due.
+words and when it is due. In a note's words `Tab` types a tab, so `Shift+Tab`
+is the way out to its buttons.
 
 ## Capture a note
 
