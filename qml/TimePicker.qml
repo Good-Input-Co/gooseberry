@@ -187,19 +187,24 @@ ColumnLayout {
         }
     }
 
-    // A round step button, 40 high, for the day's arrows.
+    // A round step button, 40 high in a 44 target, for the day's arrows.
     component Step: QQC2.AbstractButton {
         id: step
         property string glyph
-        implicitWidth: 40
-        implicitHeight: 40
+        implicitWidth: 44
+        implicitHeight: 44
         focusPolicy: Qt.TabFocus
         Keys.onReturnPressed: click()
         Keys.onEnterPressed: click()
         KeyLine {}
-        background: Rectangle {
-            radius: 20
-            color: Qt.alpha(Kirigami.Theme.textColor, step.down ? 0.16 : step.hovered ? 0.1 : 0)
+        background: Item {
+            Rectangle {
+                anchors.centerIn: parent
+                width: 40
+                height: 40
+                radius: 20
+                color: Qt.alpha(Kirigami.Theme.textColor, step.down ? 0.16 : step.hovered ? 0.1 : 0)
+            }
         }
         contentItem: QQC2.Label {
             textFormat: Text.PlainText

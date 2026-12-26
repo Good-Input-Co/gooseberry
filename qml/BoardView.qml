@@ -156,6 +156,8 @@ Item {
             const before = notes.remindOf(id);
             if (notes.planOn(id, day)) {
                 notice.show(i18n("Planned for %1", Qt.locale().toString(day, "dddd")), i18n("Undo"), () => notes.setRemind(id, before));
+            } else {
+                notice.show(i18n("That day is over, so nothing changed"));
             }
         }
     }
