@@ -1,0 +1,729 @@
+# Dutch translation of gooseberry.
+# No native speaker has read this yet. Made by machine; corrections are welcome.
+msgid ""
+msgstr ""
+"Project-Id-Version: gooseberry\n"
+"Report-Msgid-Bugs-To: https://github.com/Good-Input-Co/gooseberry/issues\n"
+"POT-Creation-Date: 2026-12-26 12:00+0000\n"
+"PO-Revision-Date: 2026-12-26 12:00+0000\n"
+"Last-Translator: none yet\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: qml/BoardView.qml
+msgid "%1 note"
+msgid_plural "%1 notes"
+msgstr[0] "%1 notitie"
+msgstr[1] "%1 notities"
+
+#: qml/BoardView.qml
+msgid "%1 removed; its notes are in Inbox"
+msgstr "%1 verwijderd; de notities staan in Postvak"
+
+#: qml/BoardView.qml
+msgid "+ New folder"
+msgstr "+ Nieuwe map"
+
+#: qml/BoardView.qml
+msgid "A note lands here when no folder is chosen."
+msgstr "Een notitie komt hier als er geen map is gekozen."
+
+#: qml/BoardView.qml
+msgid "A tucked-away note waits here, out of sight. Tap or click it to bring it back."
+msgstr "Een weggelegde notitie wacht hier, uit het zicht. Tik of klik erop om die terug te halen."
+
+#: qml/BoardView.qml
+msgid "Back in %1"
+msgstr "Weer in %1"
+
+#: qml/BoardView.qml
+msgid "Bring back"
+msgstr "Terughalen"
+
+#: qml/BoardView.qml
+msgctxt "the Enter key"
+msgid "Enter"
+msgstr "Enter"
+
+#: qml/BoardView.qml
+msgid "Find or start a note"
+msgstr "Een notitie zoeken of beginnen"
+
+#: qml/BoardView.qml
+msgid "Folder"
+msgstr "Map"
+
+#: qml/BoardView.qml
+msgid "Folder name"
+msgstr "Mapnaam"
+
+#: qml/BoardView.qml
+msgid "Folders"
+msgstr "Mappen"
+
+#: qml/BoardView.qml
+msgid "Hold a note on the board and drag it here, or tap or click New note."
+msgstr "Houd een notitie op het bord vast en sleep die hierheen, of kies Nieuwe notitie."
+
+#: qml/BoardView.qml
+msgid "Ideas · no date needed"
+msgstr "Ideeën · geen datum nodig"
+
+#: qml/BoardView.qml
+msgid "Inbox is empty"
+msgstr "Postvak is leeg"
+
+#: qml/BoardView.qml
+msgid "Keep the name"
+msgstr "Naam houden"
+
+#: qml/BoardView.qml
+msgid "Moved to %1"
+msgstr "Verplaatst naar %1"
+
+#: qml/BoardView.qml
+msgid "Moved to the trash"
+msgstr "Naar de prullenbak verplaatst"
+
+#: qml/BoardView.qml qml/QuickNote.qml
+msgid "New folder"
+msgstr "Nieuwe map"
+
+#: qml/BoardView.qml
+msgctxt "a new folder's name, numbered"
+msgid "New folder %1"
+msgstr "Nieuwe map %1"
+
+#: qml/BoardView.qml
+msgid "New note"
+msgstr "Nieuwe notitie"
+
+#: qml/BoardView.qml
+msgid "New notes on %1 go here"
+msgstr "Nieuwe notities op %1 komen hier"
+
+#: qml/BoardView.qml
+msgid "No note has those words yet"
+msgstr "Nog geen notitie met die woorden"
+
+#: qml/BoardView.qml
+msgid "No notes here"
+msgstr "Hier zijn geen notities"
+
+#: qml/BoardView.qml
+msgid "Notes stuck to %1"
+msgstr "Notities geplakt aan %1"
+
+#: qml/BoardView.qml
+msgid "Nothing tucked away"
+msgstr "Niets weggelegd"
+
+#: qml/BoardView.qml
+msgid "Nothing written today yet"
+msgstr "Vandaag nog niets geschreven"
+
+#: qml/BoardView.qml
+msgid "Planned for %1"
+msgstr "Gepland voor %1"
+
+#: qml/BoardView.qml
+msgid "Remove folder"
+msgstr "Map verwijderen"
+
+#: qml/BoardView.qml
+msgid "Rename"
+msgstr "Hernoemen"
+
+#: qml/BoardView.qml
+msgid "Search"
+msgstr "Zoeken"
+
+#: qml/BoardView.qml
+msgid "Start a note: %1"
+msgstr "Een notitie beginnen: %1"
+
+#: qml/BoardView.qml
+msgid "Stuck to"
+msgstr "Geplakt aan"
+
+#: qml/BoardView.qml
+msgid "Stuck to windows"
+msgstr "Aan vensters geplakt"
+
+#: qml/BoardView.qml
+msgid "Tap or click New note to write one."
+msgstr "Kies Nieuwe notitie om er een te schrijven."
+
+#: qml/BoardView.qml
+msgid "Trash"
+msgstr "Prullenbak"
+
+#: qml/BoardView.qml
+msgid "Tucked away"
+msgstr "Weggelegd"
+
+#: qml/BoardView.qml
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+#: qml/BoardWindow.qml
+msgid "%1, window menu"
+msgstr "%1, venstermenu"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml qml/QuickNote.qml
+msgid "Close"
+msgstr "Sluiten"
+
+#: qml/BoardWindow.qml
+msgid "Maximize"
+msgstr "Maximaliseren"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml
+msgid "Minimize"
+msgstr "Minimaliseren"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml
+msgid "Restore size"
+msgstr "Grootte herstellen"
+
+#: qml/ChecklistPad.qml
+msgid "Add a title"
+msgstr "Titel toevoegen"
+
+#: qml/ChecklistPad.qml qml/StuckWindow.qml
+msgid "Title"
+msgstr "Titel"
+
+#: qml/NoteCard.qml qml/QuickNote.qml
+msgid "Stuck to %1"
+msgstr "Geplakt aan %1"
+
+#: qml/NoteCard.qml qml/QuickNote.qml
+msgid "Tuck away"
+msgstr "Wegleggen"
+
+#: qml/NoteCard.qml
+msgid "Yesterday"
+msgstr "Gisteren"
+
+#: qml/NoteWindow.qml
+msgctxt "a note's window: its first line, then the application"
+msgid "%1 — %2"
+msgstr "%1 · %2"
+
+#: qml/NoteWindow.qml
+msgid "Back to quick note"
+msgstr "Terug naar snelle notitie"
+
+#: qml/NoteWindow.qml
+msgid "Close. The note is already kept."
+msgstr "Sluiten. De notitie is al bewaard."
+
+#: qml/NoteWindow.qml qml/QuickNote.qml
+msgid "Colour"
+msgstr "Kleur"
+
+#: qml/NoteWindow.qml
+msgid "Full screen"
+msgstr "Volledig scherm"
+
+#: qml/PlannerColumn.qml qml/QuickNote.qml src/desktop/Notifier.cpp
+msgid "Done"
+msgstr "Klaar"
+
+#: qml/PlannerColumn.qml
+msgid "Nothing planned for this day. Drag a note onto a day above to plan it."
+msgstr "Niets gepland voor deze dag. Sleep een notitie naar een dag hierboven om die in te plannen."
+
+#: qml/PlannerColumn.qml
+msgid "Nothing planned for today. Drag a note onto a day above to plan it."
+msgstr "Niets gepland voor vandaag. Sleep een notitie naar een dag hierboven om die in te plannen."
+
+#: qml/PlannerColumn.qml
+msgid "Planner · %1"
+msgstr "Planner · %1"
+
+#: qml/PlannerColumn.qml qml/TimePicker.qml
+msgid "Today"
+msgstr "Vandaag"
+
+#: qml/QuickNote.qml src/desktop/QuickNoteService.cpp
+msgctxt "application · document"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#: qml/QuickNote.qml
+msgid "%1 · in front"
+msgstr "%1 · vooraan"
+
+#: qml/QuickNote.qml
+msgid "%1 · this workspace"
+msgstr "%1 · deze werkruimte"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Add to dictionary"
+msgstr "Aan woordenboek toevoegen"
+
+#: qml/QuickNote.qml
+msgid "All notes"
+msgstr "Alle notities"
+
+#: qml/QuickNote.qml
+msgid "Checklist"
+msgstr "Afvinklijst"
+
+#: qml/QuickNote.qml
+msgid "Choose a window to stick this note to"
+msgstr "Kies een venster om deze notitie aan te plakken"
+
+#: qml/QuickNote.qml
+msgid "Choose the folder this note is kept in"
+msgstr "Kies de map waarin deze notitie wordt bewaard"
+
+#: qml/QuickNote.qml
+msgid "Close (Esc). The note is already kept."
+msgstr "Sluiten (Esc). De notitie is al bewaard."
+
+#: qml/QuickNote.qml
+msgid "Colour as hex"
+msgstr "Kleur als hex"
+
+#: qml/QuickNote.qml
+msgid "Colours"
+msgstr "Kleuren"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Copy"
+msgstr "Kopiëren"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Copy all"
+msgstr "Alles kopiëren"
+
+#: qml/QuickNote.qml
+msgid "Drag to reorder, × to remove"
+msgstr "Sleep om te ordenen, × om weg te halen"
+
+#: qml/QuickNote.qml
+msgid "Edit"
+msgstr "Bewerken"
+
+#: qml/QuickNote.qml
+msgid "Folder: %1"
+msgstr "Map: %1"
+
+#: qml/QuickNote.qml
+msgid "Hex, such as #8FC3F0"
+msgstr "Hex, zoals #8FC3F0"
+
+#: qml/QuickNote.qml
+msgid "Keep in %1"
+msgstr "Bewaren in %1"
+
+#: qml/QuickNote.qml
+msgid "Keep it"
+msgstr "Behouden"
+
+#: qml/QuickNote.qml
+msgid "Kept by a newer %1: read only"
+msgstr "Bewaard door een nieuwere %1: alleen lezen"
+
+#: qml/QuickNote.qml
+msgid "Make a colour"
+msgstr "Een kleur maken"
+
+#: qml/QuickNote.qml
+msgid "Make the lines a checklist"
+msgstr "De regels een afvinklijst maken"
+
+#: qml/QuickNote.qml
+msgid "More"
+msgstr "Meer"
+
+#: qml/QuickNote.qml
+msgid "No reminder"
+msgstr "Geen herinnering"
+
+#: qml/QuickNote.qml
+msgid "Not kept yet: %1"
+msgstr "Nog niet bewaard: %1"
+
+#: qml/QuickNote.qml
+msgid "Not stuck to a window"
+msgstr "Niet aan een venster geplakt"
+
+#: qml/QuickNote.qml
+msgid "Note"
+msgstr "Notitie"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Open as Card"
+msgstr "Openen als kaart"
+
+#: qml/QuickNote.qml
+msgid "Open as Card: the note in a window of its own, beside your apps"
+msgstr "Openen als kaart: de notitie in een eigen venster, naast je apps"
+
+#: qml/QuickNote.qml
+msgid "Pin to the Actions Panel"
+msgstr "Vastzetten in het Actiepaneel"
+
+#: qml/QuickNote.qml
+msgid "Pin to the panel"
+msgstr "Vastzetten in het paneel"
+
+#: qml/QuickNote.qml
+msgid "Remind"
+msgstr "Herinneren"
+
+#: qml/QuickNote.qml
+msgctxt "offer to remind at a time"
+msgid "Remind %1"
+msgstr "Herinneren: %1"
+
+#: qml/QuickNote.qml
+msgid "Remove"
+msgstr "Verwijderen"
+
+#: qml/QuickNote.qml
+msgid "Remove this colour"
+msgstr "Deze kleur weghalen"
+
+#: qml/QuickNote.qml
+msgid "Saved as you go"
+msgstr "Wordt al typend opgeslagen"
+
+#: qml/QuickNote.qml
+msgid "Stick to a window"
+msgstr "Aan een venster plakken"
+
+#: qml/QuickNote.qml
+msgid "Stuck to %1. Choose another window, or none"
+msgstr "Geplakt aan %1. Kies een ander venster, of geen"
+
+#: qml/QuickNote.qml
+msgid "Surprise me"
+msgstr "Verras me"
+
+#: qml/QuickNote.qml
+msgid "Unpin from the Actions Panel"
+msgstr "Losmaken van het Actiepaneel"
+
+#: qml/QuickNote.qml
+msgid "Unpin from the panel"
+msgstr "Losmaken van het paneel"
+
+#: qml/QuickNote.qml
+msgid "Write it down…"
+msgstr "Schrijf het op…"
+
+#: qml/StuckWindow.qml
+msgctxt "more than nine notes"
+msgid "9+"
+msgstr "9+"
+
+#: qml/StuckWindow.qml
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#: qml/StuckWindow.qml
+msgid "Resize"
+msgstr "Grootte wijzigen"
+
+#: qml/StuckWindow.qml
+msgid "Select all"
+msgstr "Alles selecteren"
+
+#: qml/StuckWindow.qml
+msgid "Show the note"
+msgid_plural "Show the %1 notes"
+msgstr[0] "De notitie tonen"
+msgstr[1] "De %1 notities tonen"
+
+#: qml/TimePicker.qml
+msgid "A day earlier"
+msgstr "Een dag eerder"
+
+#: qml/TimePicker.qml
+msgid "A day later"
+msgstr "Een dag later"
+
+#: qml/TimePicker.qml
+msgid "Back to the quick times"
+msgstr "Terug naar de snelle tijden"
+
+#: qml/TimePicker.qml
+msgid "Down"
+msgstr "Omlaag"
+
+#: qml/TimePicker.qml
+msgid "Hour"
+msgstr "Uur"
+
+#: qml/TimePicker.qml
+msgid "Minutes"
+msgstr "Minuten"
+
+#: qml/TimePicker.qml
+msgid "Morning or afternoon"
+msgstr "Ochtend of middag"
+
+#: qml/TimePicker.qml
+msgid "Noon"
+msgstr "12 uur 's middags"
+
+#: qml/TimePicker.qml
+msgid "Pick a later time"
+msgstr "Kies een latere tijd"
+
+#: qml/TimePicker.qml
+msgid "Pick a time"
+msgstr "Een tijd kiezen"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the day, then the time"
+msgid "Remind %1 at %2"
+msgstr "Herinneren: %1 om %2"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the time"
+msgid "Remind today at %1"
+msgstr "Vandaag om %1 herinneren"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the time"
+msgid "Remind tomorrow at %1"
+msgstr "Morgen om %1 herinneren"
+
+#: qml/TimePicker.qml
+msgid "Tomorrow"
+msgstr "Morgen"
+
+#: qml/TimePicker.qml
+msgid "Up"
+msgstr "Omhoog"
+
+#: src/app/main.cpp
+msgid "Notes, stickies and a planner"
+msgstr "Notities, plakbriefjes en een planner"
+
+#: src/core/Board.cpp
+msgctxt "@title a place on the board"
+msgid "Today"
+msgstr "Vandaag"
+
+#: src/core/Board.cpp
+msgctxt "@title notes put out of sight"
+msgid "Tucked away"
+msgstr "Weggelegd"
+
+#: src/core/Board.cpp
+msgctxt "@action a place on the board"
+msgid "New folder"
+msgstr "Nieuwe map"
+
+#: src/core/Note.cpp
+msgctxt "@title the folder that holds loose notes"
+msgid "Inbox"
+msgstr "Postvak"
+
+#: src/core/NoteStore.cpp
+msgid "The notes folder %1 could not be made."
+msgstr "De notitiemap %1 kon niet worden gemaakt."
+
+#: src/core/NoteStore.cpp
+msgid "The notes folder %1 could not be written to."
+msgstr "In de notitiemap %1 kon niet worden geschreven."
+
+#: src/core/NoteStore.cpp
+msgid "The notes folder's format file could not be read."
+msgstr "Het indelingsbestand van de notitiemap kon niet worden gelezen."
+
+#: src/core/NoteStore.cpp
+msgid "This folder was laid out by a newer %1, so nothing in it is changed here."
+msgstr "Deze map is ingedeeld door een nieuwere %1, dus hier wordt er niets in gewijzigd."
+
+#: src/core/NoteStore.cpp
+msgid "A folder needs a name."
+msgstr "Een map heeft een naam nodig."
+
+#: src/core/NoteStore.cpp
+msgid "A folder's name cannot have a slash in it."
+msgstr "In een mapnaam mag geen schuine streep staan."
+
+#: src/core/NoteStore.cpp
+msgid "A folder's name cannot start with a dot."
+msgstr "Een mapnaam mag niet met een punt beginnen."
+
+#: src/core/NoteStore.cpp
+msgctxt "%1 is the folder that holds loose notes"
+msgid "%1 is already there."
+msgstr "%1 is er al."
+
+#: src/core/NoteStore.cpp
+msgid "That name is too long for a folder."
+msgstr "Die naam is te lang voor een map."
+
+#: src/core/NoteStore.cpp
+msgid "There is already a folder called %1."
+msgstr "Er is al een map met de naam %1."
+
+#: src/core/NoteStore.cpp
+msgid "The folder %1 could not be made."
+msgstr "De map %1 kon niet worden gemaakt."
+
+#: src/core/NoteStore.cpp
+msgid "That folder is no longer there."
+msgstr "Die map is er niet meer."
+
+#: src/core/NoteStore.cpp
+msgid "The folder %1 could not be renamed."
+msgstr "De map %1 kon niet worden hernoemd."
+
+#: src/core/NoteStore.cpp
+msgctxt "%2 is the folder that holds loose notes"
+msgid "The folder %1 could not be removed; its notes are in %2."
+msgstr "De map %1 kon niet worden verwijderd; de notities staan in %2."
+
+#: src/core/NoteStore.cpp
+msgid "That note is no longer in the folder."
+msgstr "Die notitie staat niet meer in de map."
+
+#: src/core/NoteStore.cpp
+msgid "The folder %1 is no longer there."
+msgstr "De map %1 is er niet meer."
+
+#: src/core/NoteStore.cpp
+msgid "This note was kept by a newer %1, so it is not changed here."
+msgstr "Deze notitie is bewaard door een nieuwere %1 en wordt hier dus niet gewijzigd."
+
+#: src/core/NoteStore.cpp
+msgid "The note could not be moved to %1."
+msgstr "De notitie kon niet naar %1 worden verplaatst."
+
+#: src/core/NoteStore.cpp
+msgid "The workspace's folder could not be kept."
+msgstr "De map van de werkruimte kon niet worden bewaard."
+
+#: src/core/NoteStore.cpp
+msgid "This folder was kept by a newer %1, so nothing in it is changed here."
+msgstr "Deze map is bewaard door een nieuwere %1, dus hier wordt er niets in gewijzigd."
+
+#: src/core/NoteStore.cpp
+msgid "The note could not be moved to the trash."
+msgstr "De notitie kon niet naar de prullenbak worden verplaatst."
+
+#: src/core/NoteStore.cpp
+msgid "The note could not be brought back from the trash."
+msgstr "De notitie kon niet uit de prullenbak worden teruggehaald."
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note's first line, its title"
+msgid "Welcome to %1"
+msgstr "Welkom bij %1"
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note"
+msgid "Write anything here. It's kept as you type, with nothing to save."
+msgstr "Schrijf hier wat je wilt. Het wordt bewaard terwijl je typt, je hoeft niets op te slaan."
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note"
+msgid "To stick a note to a window, like a sticky on a page, tap the pin below. The dot on that window's title bar brings it back."
+msgstr "Om een notitie aan een venster te plakken, zoals een briefje op een bladzijde, tik je hieronder op de punaise. De stip op de titelbalk van dat venster haalt hem terug."
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note; keep the # and the word after it as one word, which becomes a folder's name, and use the word for the next day that the note listens for"
+msgid "Name a day, like tomorrow, and the note offers to remind you. Put # before a word to keep a note in that folder: #ideas. Lines that start with a dash become a checklist."
+msgstr "Noem een dag in het Engels, zoals tomorrow, en de notitie biedt aan je te herinneren. Zet # voor een woord om een notitie in die map te bewaren: #ideeën. Regels die met een streepje beginnen worden een afvinklijst."
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note"
+msgid "Tap the grid below to see all your notes. When you're done with this one, tap More, then Remove."
+msgstr "Tik op het raster hieronder om al je notities te zien. Ben je klaar met deze, tik dan op Meer en op Verwijderen."
+
+#: src/desktop/Notifier.cpp
+msgid "A note"
+msgstr "Een notitie"
+
+#: src/desktop/Notifier.cpp
+msgctxt "when · where"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#: src/desktop/Notifier.cpp
+msgid "Open"
+msgstr "Openen"
+
+#: src/desktop/Notifier.cpp
+msgid "In 10 minutes"
+msgstr "Over 10 minuten"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "A note needs some words."
+msgstr "Een notitie heeft een paar woorden nodig."
+
+#: src/desktop/QuickNoteService.cpp
+msgid "These notes were kept by a newer Gooseberry, so nothing is added to them."
+msgstr "Deze notities zijn bewaard door een nieuwere Gooseberry, dus er wordt niets aan toegevoegd."
+
+#: src/desktop/QuickNoteService.cpp
+msgid "There is no folder called %1."
+msgstr "Er is geen map met de naam %1."
+
+#: src/desktop/QuickNoteService.cpp
+msgid "This window · %1"
+msgstr "Dit venster · %1"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "Inbox"
+msgstr "Postvak"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Next time this opens"
+msgstr "De volgende keer dat dit opent"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's day and time"
+msgid "Today %1"
+msgstr "Vandaag %1"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's day and time"
+msgid "Tomorrow %1"
+msgstr "Morgen %1"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's day and time"
+msgid "Yesterday %1"
+msgstr "Gisteren %1"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's weekday and time"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's date and time"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Later today · %1"
+msgstr "Later vandaag · %1"
+
+#: src/desktop/ReminderWords.cpp
+msgid "This evening · %1"
+msgstr "Vanavond · %1"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Tomorrow · %1"
+msgstr "Morgen · %1"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Pick a time…"
+msgstr "Een tijd kiezen…"

@@ -1,0 +1,727 @@
+# Simplified Chinese translation of gooseberry.
+# No native speaker has read this yet. Made by machine; corrections are welcome.
+msgid ""
+msgstr ""
+"Project-Id-Version: gooseberry\n"
+"Report-Msgid-Bugs-To: https://github.com/Good-Input-Co/gooseberry/issues\n"
+"POT-Creation-Date: 2026-12-26 12:00+0000\n"
+"PO-Revision-Date: 2026-12-26 12:00+0000\n"
+"Last-Translator: none yet\n"
+"Language-Team: Simplified Chinese\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: qml/BoardView.qml
+msgid "%1 note"
+msgid_plural "%1 notes"
+msgstr[0] "%1 张便笺"
+
+#: qml/BoardView.qml
+msgid "%1 removed; its notes are in Inbox"
+msgstr "已移除 %1；其中的便笺在收件箱中"
+
+#: qml/BoardView.qml
+msgid "+ New folder"
+msgstr "+ 新建文件夹"
+
+#: qml/BoardView.qml
+msgid "A note lands here when no folder is chosen."
+msgstr "没有选择文件夹时，便笺会放在这里。"
+
+#: qml/BoardView.qml
+msgid "A tucked-away note waits here, out of sight. Tap or click it to bring it back."
+msgstr "收起的便笺放在这里，平时看不到。点按或点击即可取回。"
+
+#: qml/BoardView.qml
+msgid "Back in %1"
+msgstr "已回到 %1"
+
+#: qml/BoardView.qml
+msgid "Bring back"
+msgstr "取回"
+
+#: qml/BoardView.qml
+msgctxt "the Enter key"
+msgid "Enter"
+msgstr "Enter"
+
+#: qml/BoardView.qml
+msgid "Find or start a note"
+msgstr "查找或新建便笺"
+
+#: qml/BoardView.qml
+msgid "Folder"
+msgstr "文件夹"
+
+#: qml/BoardView.qml
+msgid "Folder name"
+msgstr "文件夹名称"
+
+#: qml/BoardView.qml
+msgid "Folders"
+msgstr "文件夹"
+
+#: qml/BoardView.qml
+msgid "Hold a note on the board and drag it here, or tap or click New note."
+msgstr "按住看板上的便笺拖到这里，或点按、点击“新建便笺”。"
+
+#: qml/BoardView.qml
+msgid "Ideas · no date needed"
+msgstr "想法 · 不需要日期"
+
+#: qml/BoardView.qml
+msgid "Inbox is empty"
+msgstr "收件箱是空的"
+
+#: qml/BoardView.qml
+msgid "Keep the name"
+msgstr "保留名称"
+
+#: qml/BoardView.qml
+msgid "Moved to %1"
+msgstr "已移动到 %1"
+
+#: qml/BoardView.qml
+msgid "Moved to the trash"
+msgstr "已移动到回收站"
+
+#: qml/BoardView.qml qml/QuickNote.qml
+msgid "New folder"
+msgstr "新建文件夹"
+
+#: qml/BoardView.qml
+msgctxt "a new folder's name, numbered"
+msgid "New folder %1"
+msgstr "新文件夹 %1"
+
+#: qml/BoardView.qml
+msgid "New note"
+msgstr "新建便笺"
+
+#: qml/BoardView.qml
+msgid "New notes on %1 go here"
+msgstr "%1 上的新便笺会放到这里"
+
+#: qml/BoardView.qml
+msgid "No note has those words yet"
+msgstr "还没有便笺包含这些字"
+
+#: qml/BoardView.qml
+msgid "No notes here"
+msgstr "这里没有便笺"
+
+#: qml/BoardView.qml
+msgid "Notes stuck to %1"
+msgstr "贴在 %1 上的便笺"
+
+#: qml/BoardView.qml
+msgid "Nothing tucked away"
+msgstr "没有收起的便笺"
+
+#: qml/BoardView.qml
+msgid "Nothing written today yet"
+msgstr "今天还没有写便笺"
+
+#: qml/BoardView.qml
+msgid "Planned for %1"
+msgstr "已计划在 %1"
+
+#: qml/BoardView.qml
+msgid "Remove folder"
+msgstr "移除文件夹"
+
+#: qml/BoardView.qml
+msgid "Rename"
+msgstr "重命名"
+
+#: qml/BoardView.qml
+msgid "Search"
+msgstr "搜索"
+
+#: qml/BoardView.qml
+msgid "Start a note: %1"
+msgstr "新建便笺：%1"
+
+#: qml/BoardView.qml
+msgid "Stuck to"
+msgstr "贴在"
+
+#: qml/BoardView.qml
+msgid "Stuck to windows"
+msgstr "贴在窗口上"
+
+#: qml/BoardView.qml
+msgid "Tap or click New note to write one."
+msgstr "点按或点击“新建便笺”来写一张。"
+
+#: qml/BoardView.qml
+msgid "Trash"
+msgstr "回收站"
+
+#: qml/BoardView.qml
+msgid "Tucked away"
+msgstr "已收起"
+
+#: qml/BoardView.qml
+msgid "Undo"
+msgstr "撤销"
+
+#: qml/BoardWindow.qml
+msgid "%1, window menu"
+msgstr "%1，窗口菜单"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml qml/QuickNote.qml
+msgid "Close"
+msgstr "关闭"
+
+#: qml/BoardWindow.qml
+msgid "Maximize"
+msgstr "最大化"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml
+msgid "Minimize"
+msgstr "最小化"
+
+#: qml/BoardWindow.qml qml/NoteWindow.qml
+msgid "Restore size"
+msgstr "还原大小"
+
+#: qml/ChecklistPad.qml
+msgid "Add a title"
+msgstr "添加标题"
+
+#: qml/ChecklistPad.qml qml/StuckWindow.qml
+msgid "Title"
+msgstr "标题"
+
+#: qml/NoteCard.qml qml/QuickNote.qml
+msgid "Stuck to %1"
+msgstr "已贴到 %1"
+
+#: qml/NoteCard.qml qml/QuickNote.qml
+msgid "Tuck away"
+msgstr "收起"
+
+#: qml/NoteCard.qml
+msgid "Yesterday"
+msgstr "昨天"
+
+#: qml/NoteWindow.qml
+msgctxt "a note's window: its first line, then the application"
+msgid "%1 — %2"
+msgstr "%1 · %2"
+
+#: qml/NoteWindow.qml
+msgid "Back to quick note"
+msgstr "返回速记"
+
+#: qml/NoteWindow.qml
+msgid "Close. The note is already kept."
+msgstr "关闭。便笺已经保存。"
+
+#: qml/NoteWindow.qml qml/QuickNote.qml
+msgid "Colour"
+msgstr "颜色"
+
+#: qml/NoteWindow.qml
+msgid "Full screen"
+msgstr "全屏"
+
+#: qml/PlannerColumn.qml qml/QuickNote.qml src/desktop/Notifier.cpp
+msgid "Done"
+msgstr "完成"
+
+#: qml/PlannerColumn.qml
+msgid "Nothing planned for this day. Drag a note onto a day above to plan it."
+msgstr "这一天没有计划。把便笺拖到上方的日期即可安排。"
+
+#: qml/PlannerColumn.qml
+msgid "Nothing planned for today. Drag a note onto a day above to plan it."
+msgstr "今天没有计划。把便笺拖到上方的日期即可安排。"
+
+#: qml/PlannerColumn.qml
+msgid "Planner · %1"
+msgstr "计划 · %1"
+
+#: qml/PlannerColumn.qml qml/TimePicker.qml
+msgid "Today"
+msgstr "今天"
+
+#: qml/QuickNote.qml src/desktop/QuickNoteService.cpp
+msgctxt "application · document"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#: qml/QuickNote.qml
+msgid "%1 · in front"
+msgstr "%1 · 最前面"
+
+#: qml/QuickNote.qml
+msgid "%1 · this workspace"
+msgstr "%1 · 此工作区"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Add to dictionary"
+msgstr "添加到词典"
+
+#: qml/QuickNote.qml
+msgid "All notes"
+msgstr "所有便笺"
+
+#: qml/QuickNote.qml
+msgid "Checklist"
+msgstr "清单"
+
+#: qml/QuickNote.qml
+msgid "Choose a window to stick this note to"
+msgstr "选择要贴上此便笺的窗口"
+
+#: qml/QuickNote.qml
+msgid "Choose the folder this note is kept in"
+msgstr "选择存放此便笺的文件夹"
+
+#: qml/QuickNote.qml
+msgid "Close (Esc). The note is already kept."
+msgstr "关闭（Esc）。便笺已经保存。"
+
+#: qml/QuickNote.qml
+msgid "Colour as hex"
+msgstr "十六进制颜色"
+
+#: qml/QuickNote.qml
+msgid "Colours"
+msgstr "颜色"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Copy"
+msgstr "复制"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Copy all"
+msgstr "全部复制"
+
+#: qml/QuickNote.qml
+msgid "Drag to reorder, × to remove"
+msgstr "拖动排序，按 × 移除"
+
+#: qml/QuickNote.qml
+msgid "Edit"
+msgstr "编辑"
+
+#: qml/QuickNote.qml
+msgid "Folder: %1"
+msgstr "文件夹：%1"
+
+#: qml/QuickNote.qml
+msgid "Hex, such as #8FC3F0"
+msgstr "十六进制，例如 #8FC3F0"
+
+#: qml/QuickNote.qml
+msgid "Keep in %1"
+msgstr "存放到 %1"
+
+#: qml/QuickNote.qml
+msgid "Keep it"
+msgstr "保留"
+
+#: qml/QuickNote.qml
+msgid "Kept by a newer %1: read only"
+msgstr "由更新版本的 %1 保存：只读"
+
+#: qml/QuickNote.qml
+msgid "Make a colour"
+msgstr "自制颜色"
+
+#: qml/QuickNote.qml
+msgid "Make the lines a checklist"
+msgstr "将这些行变成清单"
+
+#: qml/QuickNote.qml
+msgid "More"
+msgstr "更多"
+
+#: qml/QuickNote.qml
+msgid "No reminder"
+msgstr "不提醒"
+
+#: qml/QuickNote.qml
+msgid "Not kept yet: %1"
+msgstr "尚未保存：%1"
+
+#: qml/QuickNote.qml
+msgid "Not stuck to a window"
+msgstr "未贴到任何窗口"
+
+#: qml/QuickNote.qml
+msgid "Note"
+msgstr "便笺"
+
+#: qml/QuickNote.qml qml/StuckWindow.qml
+msgid "Open as Card"
+msgstr "作为卡片打开"
+
+#: qml/QuickNote.qml
+msgid "Open as Card: the note in a window of its own, beside your apps"
+msgstr "作为卡片打开：便笺会有自己的窗口，排在你的应用旁边"
+
+#: qml/QuickNote.qml
+msgid "Pin to the Actions Panel"
+msgstr "固定到操作面板"
+
+#: qml/QuickNote.qml
+msgid "Pin to the panel"
+msgstr "固定到面板"
+
+#: qml/QuickNote.qml
+msgid "Remind"
+msgstr "提醒"
+
+#: qml/QuickNote.qml
+msgctxt "offer to remind at a time"
+msgid "Remind %1"
+msgstr "提醒：%1"
+
+#: qml/QuickNote.qml
+msgid "Remove"
+msgstr "移除"
+
+#: qml/QuickNote.qml
+msgid "Remove this colour"
+msgstr "移除此颜色"
+
+#: qml/QuickNote.qml
+msgid "Saved as you go"
+msgstr "边写边保存"
+
+#: qml/QuickNote.qml
+msgid "Stick to a window"
+msgstr "贴到窗口"
+
+#: qml/QuickNote.qml
+msgid "Stuck to %1. Choose another window, or none"
+msgstr "已贴到 %1。可改贴其他窗口，或不贴"
+
+#: qml/QuickNote.qml
+msgid "Surprise me"
+msgstr "随机搭配"
+
+#: qml/QuickNote.qml
+msgid "Unpin from the Actions Panel"
+msgstr "从操作面板取消固定"
+
+#: qml/QuickNote.qml
+msgid "Unpin from the panel"
+msgstr "从面板取消固定"
+
+#: qml/QuickNote.qml
+msgid "Write it down…"
+msgstr "写下来…"
+
+#: qml/StuckWindow.qml
+msgctxt "more than nine notes"
+msgid "9+"
+msgstr "9+"
+
+#: qml/StuckWindow.qml
+msgid "Copied"
+msgstr "已复制"
+
+#: qml/StuckWindow.qml
+msgid "Resize"
+msgstr "调整大小"
+
+#: qml/StuckWindow.qml
+msgid "Select all"
+msgstr "全选"
+
+#: qml/StuckWindow.qml
+msgid "Show the note"
+msgid_plural "Show the %1 notes"
+msgstr[0] "显示 %1 张便笺"
+
+#: qml/TimePicker.qml
+msgid "A day earlier"
+msgstr "提前一天"
+
+#: qml/TimePicker.qml
+msgid "A day later"
+msgstr "推后一天"
+
+#: qml/TimePicker.qml
+msgid "Back to the quick times"
+msgstr "返回快捷时间"
+
+#: qml/TimePicker.qml
+msgid "Down"
+msgstr "向下"
+
+#: qml/TimePicker.qml
+msgid "Hour"
+msgstr "小时"
+
+#: qml/TimePicker.qml
+msgid "Minutes"
+msgstr "分钟"
+
+#: qml/TimePicker.qml
+msgid "Morning or afternoon"
+msgstr "上午或下午"
+
+#: qml/TimePicker.qml
+msgid "Noon"
+msgstr "正午"
+
+#: qml/TimePicker.qml
+msgid "Pick a later time"
+msgstr "请选择更晚的时间"
+
+#: qml/TimePicker.qml
+msgid "Pick a time"
+msgstr "选择时间"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the day, then the time"
+msgid "Remind %1 at %2"
+msgstr "%1 %2 提醒"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the time"
+msgid "Remind today at %1"
+msgstr "今天 %1 提醒"
+
+#: qml/TimePicker.qml
+msgctxt "a reminder's button: the time"
+msgid "Remind tomorrow at %1"
+msgstr "明天 %1 提醒"
+
+#: qml/TimePicker.qml
+msgid "Tomorrow"
+msgstr "明天"
+
+#: qml/TimePicker.qml
+msgid "Up"
+msgstr "向上"
+
+#: src/app/main.cpp
+msgid "Notes, stickies and a planner"
+msgstr "便笺、贴纸和计划"
+
+#: src/core/Board.cpp
+msgctxt "@title a place on the board"
+msgid "Today"
+msgstr "今天"
+
+#: src/core/Board.cpp
+msgctxt "@title notes put out of sight"
+msgid "Tucked away"
+msgstr "已收起"
+
+#: src/core/Board.cpp
+msgctxt "@action a place on the board"
+msgid "New folder"
+msgstr "新建文件夹"
+
+#: src/core/Note.cpp
+msgctxt "@title the folder that holds loose notes"
+msgid "Inbox"
+msgstr "收件箱"
+
+#: src/core/NoteStore.cpp
+msgid "The notes folder %1 could not be made."
+msgstr "无法创建便笺文件夹 %1。"
+
+#: src/core/NoteStore.cpp
+msgid "The notes folder %1 could not be written to."
+msgstr "无法写入便笺文件夹 %1。"
+
+#: src/core/NoteStore.cpp
+msgid "The notes folder's format file could not be read."
+msgstr "无法读取便笺文件夹的格式文件。"
+
+#: src/core/NoteStore.cpp
+msgid "This folder was laid out by a newer %1, so nothing in it is changed here."
+msgstr "此文件夹由更新版本的 %1 整理，因此不会在这里更改其中的内容。"
+
+#: src/core/NoteStore.cpp
+msgid "A folder needs a name."
+msgstr "文件夹需要名称。"
+
+#: src/core/NoteStore.cpp
+msgid "A folder's name cannot have a slash in it."
+msgstr "文件夹名称不能包含斜杠。"
+
+#: src/core/NoteStore.cpp
+msgid "A folder's name cannot start with a dot."
+msgstr "文件夹名称不能以点开头。"
+
+#: src/core/NoteStore.cpp
+msgctxt "%1 is the folder that holds loose notes"
+msgid "%1 is already there."
+msgstr "%1 已经存在。"
+
+#: src/core/NoteStore.cpp
+msgid "That name is too long for a folder."
+msgstr "名称太长，不能用作文件夹名。"
+
+#: src/core/NoteStore.cpp
+msgid "There is already a folder called %1."
+msgstr "已有名为 %1 的文件夹。"
+
+#: src/core/NoteStore.cpp
+msgid "The folder %1 could not be made."
+msgstr "无法创建文件夹 %1。"
+
+#: src/core/NoteStore.cpp
+msgid "That folder is no longer there."
+msgstr "该文件夹已经不在了。"
+
+#: src/core/NoteStore.cpp
+msgid "The folder %1 could not be renamed."
+msgstr "无法重命名文件夹 %1。"
+
+#: src/core/NoteStore.cpp
+msgctxt "%2 is the folder that holds loose notes"
+msgid "The folder %1 could not be removed; its notes are in %2."
+msgstr "无法移除文件夹 %1；其中的便笺在 %2 中。"
+
+#: src/core/NoteStore.cpp
+msgid "That note is no longer in the folder."
+msgstr "该便笺已不在文件夹中。"
+
+#: src/core/NoteStore.cpp
+msgid "The folder %1 is no longer there."
+msgstr "文件夹 %1 已经不在了。"
+
+#: src/core/NoteStore.cpp
+msgid "This note was kept by a newer %1, so it is not changed here."
+msgstr "此便笺由更新版本的 %1 保存，因此不会在这里更改。"
+
+#: src/core/NoteStore.cpp
+msgid "The note could not be moved to %1."
+msgstr "无法将便笺移动到 %1。"
+
+#: src/core/NoteStore.cpp
+msgid "The workspace's folder could not be kept."
+msgstr "无法保存工作区的文件夹。"
+
+#: src/core/NoteStore.cpp
+msgid "This folder was kept by a newer %1, so nothing in it is changed here."
+msgstr "此文件夹由更新版本的 %1 保存，因此不会在这里更改其中的内容。"
+
+#: src/core/NoteStore.cpp
+msgid "The note could not be moved to the trash."
+msgstr "无法将便笺移动到回收站。"
+
+#: src/core/NoteStore.cpp
+msgid "The note could not be brought back from the trash."
+msgstr "无法从回收站取回便笺。"
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note's first line, its title"
+msgid "Welcome to %1"
+msgstr "欢迎使用 %1"
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note"
+msgid "Write anything here. It's kept as you type, with nothing to save."
+msgstr "在这里随便写。边写边保存，不需要手动保存。"
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note"
+msgid "To stick a note to a window, like a sticky on a page, tap the pin below. The dot on that window's title bar brings it back."
+msgstr "要把便笺贴到窗口上，就像在书页上贴便利贴，请点下方的图钉。那个窗口标题栏上的圆点会把它带回来。"
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note; keep the # and the word after it as one word, which becomes a folder's name, and use the word for the next day that the note listens for"
+msgid "Name a day, like tomorrow, and the note offers to remind you. Put # before a word to keep a note in that folder: #ideas. Lines that start with a dash become a checklist."
+msgstr "写下英文的日期词，例如 tomorrow ，便笺就会提议提醒你。在词前加上 # ，便笺就会存放到那个文件夹，例如 #想法 。以连字符开头的行会变成清单。"
+
+#: src/core/Welcome.cpp
+msgctxt "@info welcome note"
+msgid "Tap the grid below to see all your notes. When you're done with this one, tap More, then Remove."
+msgstr "点按下方的网格，查看所有便笺。看完这张后，点按“更多”，再点“移除”。"
+
+#: src/desktop/Notifier.cpp
+msgid "A note"
+msgstr "一张便笺"
+
+#: src/desktop/Notifier.cpp
+msgctxt "when · where"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#: src/desktop/Notifier.cpp
+msgid "Open"
+msgstr "打开"
+
+#: src/desktop/Notifier.cpp
+msgid "In 10 minutes"
+msgstr "10 分钟后"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "A note needs some words."
+msgstr "便笺需要写点内容。"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "These notes were kept by a newer Gooseberry, so nothing is added to them."
+msgstr "这些便笺由更新版本的 Gooseberry 保存，因此不会添加任何内容。"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "There is no folder called %1."
+msgstr "没有名为 %1 的文件夹。"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "This window · %1"
+msgstr "此窗口 · %1"
+
+#: src/desktop/QuickNoteService.cpp
+msgid "Inbox"
+msgstr "收件箱"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Next time this opens"
+msgstr "下次打开它时"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's day and time"
+msgid "Today %1"
+msgstr "今天 %1"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's day and time"
+msgid "Tomorrow %1"
+msgstr "明天 %1"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's day and time"
+msgid "Yesterday %1"
+msgstr "昨天 %1"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's weekday and time"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#: src/desktop/ReminderWords.cpp
+msgctxt "a reminder's date and time"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Later today · %1"
+msgstr "今天晚些时候 · %1"
+
+#: src/desktop/ReminderWords.cpp
+msgid "This evening · %1"
+msgstr "今晚 · %1"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Tomorrow · %1"
+msgstr "明天 · %1"
+
+#: src/desktop/ReminderWords.cpp
+msgid "Pick a time…"
+msgstr "选择时间…"
