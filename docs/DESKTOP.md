@@ -15,8 +15,8 @@ installed. It needs none of them, and looks for each while it runs.
 - [Needs](#needs)
 
 Kadunce shows windows as cards, and Spread is its view of all of them.
-Tettegouche is the search. Split Rock is the assistant. Shuffle for Plasma is
-the desktop that bundles them.
+Tettegouche is the search app. Split Rock looks after the computer and has an
+assistant. Shuffle for Plasma is the desktop that bundles them.
 
 D-Bus names and dictionary keys use British spelling, such as `colour`. Copy
 them exactly.

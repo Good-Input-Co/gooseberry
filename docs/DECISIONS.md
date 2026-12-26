@@ -5,8 +5,8 @@ here before you propose a different approach. Taps and keys are in
 [INPUT.md](INPUT.md).
 
 Kadunce shows windows as cards, and Spread is its view of all of them.
-Tettegouche is the search. Split Rock is the assistant. Shuffle for Plasma is
-the desktop that bundles them all.
+Tettegouche is the search app. Split Rock looks after the computer and has an
+assistant. Shuffle for Plasma is the desktop that bundles them all.
 
 ## Writing a note
 
@@ -273,9 +273,10 @@ out over the card in Spread. Both put something large in your way.
 ### A window's notes come back with its document
 
 When a window closes, its notes wait for the document that was open in it, like
-a sticky note on a monitor. Gooseberry remembers the app and the document's name
-from the window's title. If you rename the document, they stay in their folder,
-and on the board under the old name.
+a sticky note on a monitor. To find it again, Gooseberry takes the document's
+name from the window's title. It keeps that name, and the app's, in the note's
+own file. If you rename the document, its notes stay in their folder, and on the
+board under the old name.
 
 **We decided against** unsticking them, because they would never come back.
 

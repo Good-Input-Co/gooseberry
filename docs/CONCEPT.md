@@ -44,7 +44,8 @@ There is one set of notes, and four ways to use it.
 - **A color,** for Robin's own sorting. Gooseberry does nothing with it.
 - **One folder:** Inbox, unless Robin or the workspace says otherwise.
   Gooseberry fills it in, so there is nothing to answer first.
-- **One window or document** it's stuck to, or none.
+- **One window or document** it's stuck to, or none. The note's file keeps that
+  name.
 - **A reminder,** if Robin wants one: a time, or "next time this opens".
 - **No title.** The first words are the title.
 

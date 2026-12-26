@@ -29,8 +29,7 @@ To try things without touching your notes, set the environment variable
 - It's a visible folder, so the desktop's file index finds notes by name and by
   what they say. The index skips hidden folders.
 - A person, a file manager or a sync tool can find it without being told.
-- It's separate from the notebook about the computer that Split Rock, the
-  assistant, keeps.
+- It's separate from the notebook about the computer that Split Rock keeps.
 
 **We decided against** a hidden folder under `~/.local/share`, which the file
 index and search would skip. We also decided against asking where to keep notes,
@@ -154,6 +153,9 @@ read as butter and keeps it as written.
 
 - **Stuck** is separate from the folder. Moving the note to another folder
   leaves it stuck, and unsticking it leaves it in its folder.
+- **The name is in the file.** A note stuck to a window keeps that window's or
+  document's name in `window`, in the note's own file. Anyone who can read the
+  file can read the name.
 - `window` and `app` stay after it's unstuck, so "next time this opens" still
   has a window to wait for.
 - A note stuck to a window with no name isn't stuck.

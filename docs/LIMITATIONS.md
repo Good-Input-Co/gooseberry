@@ -13,7 +13,7 @@ What Gooseberry doesn't do yet, and what it won't do.
 - **You can't stick a note to a window by dragging it to the top edge of the
   screen.** Kadunce doesn't accept a dragged note yet ([DESKTOP.md](DESKTOP.md)
   § Needs).
-- **Split Rock, the assistant, hasn't been tried with real notes.** Gooseberry
+- **Split Rock's assistant hasn't been tried with real notes.** Gooseberry
   offers the tool and Split Rock can call it, but only a stand-in for Gooseberry
   has been tested ([DESKTOP.md](DESKTOP.md) § Split Rock).
 - **Reminder offers understand English only.** "Tomorrow", "tonight" and the

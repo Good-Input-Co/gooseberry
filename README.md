@@ -32,7 +32,7 @@ Plasma 6.8.3. Works on its own; part of Shuffle for Plasma.
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="assets/readme/features/beside-1226.jpg" alt="The booking page scrolled down to the sauna times while the note stays open beside it"><br><b>Beside the work</b><br>Keep a note open next to the page you are using. This one is open as a window, side by side with the browser.</td>
-    <td width="50%" valign="top"><b>Stuck to a window</b><br>Stick a note to a window and it stays with the document in it. On plain Plasma you find it on the board, under the window's name. With Shuffle, Tettegouche or Kadunce it also shows over the window.<br><br><b>Plain files</b><br>Each note is a Markdown file that any editor can open. A note you remove goes to the desktop's trash, and Undo brings it back.</td>
+    <td width="50%" valign="top"><b>Stuck to a window</b><br>Stick a note to a window and it stays with the document in it. The note's own file keeps the name of that window or document. On plain Plasma you find it on the board, under the window's name. With Shuffle, Tettegouche or Kadunce it also shows over the window.<br><br><b>Plain files</b><br>Each note is a Markdown file that any editor can open. A note you remove goes to the desktop's trash, and Undo brings it back.</td>
   </tr>
 </table>
 
