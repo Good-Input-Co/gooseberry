@@ -71,6 +71,16 @@ settings; notes always open on the window, which cover part of the work and
 need moving by hand; and notes only behind the card in its Stack, which hides
 that a window has notes at all.
 
+## Where nothing else shows the dot, Gooseberry shows its own
+
+On a desktop without Shuffle's title bar or Kadunce, the window in front shows
+Gooseberry's own dot over its top-right corner when it has notes, where the top
+note stands. A tap opens the notes, and a corner on each folds them back into
+the dot. Whatever asks Gooseberry which windows have notes and stays on the
+desktop shows them itself, so there the dot and the corner never appear.
+(The maintainer, 26 December.) The dot covers a little of the window, which is
+why it is only for desktops with nothing else to say a window has notes.
+
 ## In Spread, a note stands where it was placed
 
 In Spread, each note placed on its window stands on that window's card in the
