@@ -1,22 +1,31 @@
 # Known limits
 
-What Gooseberry does not do yet, and what it will not do.
+What Gooseberry doesn't do yet, and what it won't do.
 
 ## Not yet
 
-- A note carried to the top edge does not open Spread or stick to the card it
-  is dropped on. Kadunce does not accept a carried note (`DESKTOP.md`
+- **Notes on windows need Kadunce.** Shuffle includes it. On plain Plasma you can
+  choose a window for a note, but the note stays on the board, under the window's
+  name. The notes dot is in Tettegouche's panel ([DESKTOP.md](DESKTOP.md) §
+  Stuck notes on the bus).
+- **A renamed document loses its notes.** They stay in their folder, and on the
+  board under the old name.
+- **You can't stick a note to a window by dragging it to the top edge of the
+  screen.** Kadunce doesn't accept a dragged note yet ([DESKTOP.md](DESKTOP.md)
   § Needs).
-- Split Rock does not use Gooseberry's notes yet: the notes tool is offered,
-  and Split Rock has still to call it (`DESKTOP.md` § Split Rock).
-- Gooseberry's translations into German, French, Spanish and Brazilian Portuguese are
-  machine-made, and native speakers have not checked them yet.
+- **Split Rock's assistant hasn't been tried with real notes.** Gooseberry
+  offers the tool and Split Rock can call it, but only a stand-in for Gooseberry
+  has been tested ([DESKTOP.md](DESKTOP.md) § Split Rock).
+- **Reminder offers understand English only.** "Tomorrow", "tonight" and the
+  days of the week have to be in English, whatever language the app is in. The
+  Remind button works in every language.
+- **The translations are unchecked.** German, French, Spanish and Brazilian
+  Portuguese are machine-made, and no native speaker has checked them.
 
 ## Not planned
 
-- Sync across computers, and a phone companion.
-- The pen: handwritten notes, and handwriting read so ink is found.
-- An account, a cloud service or a sync service of Gooseberry's own.
-- Long documents and rich formatting. Gooseberry is for notes; a word processor
-  is for documents.
-- Shared or collaborative notes.
+- Sync between computers, and a phone app
+- Handwritten notes and handwriting recognition
+- An account, a cloud service or a sync service
+- Long documents and rich formatting
+- Shared notes
