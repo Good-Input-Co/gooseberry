@@ -41,17 +41,19 @@ command:
 
 ## What it reads from the desktop
 
-On any Plasma desktop, Gooseberry uses:
-
-| What | For |
-| --- | --- |
-| Plasma's window list | Listing the open windows under the pin, the one in front first. It also shows when a document opens, for "next time this opens" |
-| The current workspace's name | Choosing the folder for a new note. A workspace is a Plasma virtual desktop |
-| `org.freedesktop.Notifications` on the session bus | Showing reminders |
-
-- Plasma gives Gooseberry the window list because its desktop file asks for it.
-- Plasma's panels, dock and menus never count as a window.
-- A new note is stuck to nothing, in the workspace's folder or in Inbox.
+Gooseberry needs nothing from Kadunce, Tettegouche or Shuffle. On any Plasma
+desktop it reads two things from the desktop itself: the window in front, which
+a new note is stuck to by default, and the current workspace's name, whose
+folder a new note is kept in. It also notices a window opening
+on a document, for "next time this opens", and shows reminders through the
+desktop's standard notifications (`org.freedesktop.Notifications` on the
+session bus), so whatever shows notifications on that desktop shows them. Both
+come from Plasma's own window list, which Plasma opens to Gooseberry because
+its desktop file asks for it. Plasma's own shell, its panels, dock and their
+menus, never counts as the window in front: New note from a dock icon's menu
+sticks to the window that was in front before the menu opened. Where the
+desktop says nothing, a note starts stuck to nothing, in the workspace's folder
+or Inbox.
 
 ## Tettegouche: notes in Search
 
