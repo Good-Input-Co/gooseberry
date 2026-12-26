@@ -55,6 +55,9 @@ patterns = listed.group(1).split() if listed else []
 patterns += re.findall(r"^installed\+=\((\S+)\)", text, re.M)
 if "/usr/share/good-input/capabilities/notes.json" not in patterns:
     failures.append("uninstall.sh leaves notes.json behind")
+with open(os.path.join(source_dir, "data/io.github.carlsonjm.Gooseberry-autostart.desktop.in"), encoding="utf-8") as entry:
+    if "--at-sign-in" not in entry.read():
+        failures.append("the autostart entry does not say it is the start at sign-in")
 for name in entries["/autostart"]:
     if f"/etc/xdg/autostart/{name}" not in patterns:
         failures.append(f"uninstall.sh leaves {name} behind")

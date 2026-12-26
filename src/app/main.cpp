@@ -44,7 +44,8 @@ bool startSwitchedOff()
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
-    if (app.arguments().contains(QLatin1String("--background")) && startSwitchedOff()) {
+    // Not a start by the bus, which a quick note from a search asks for.
+    if (app.arguments().contains(QLatin1String("--at-sign-in")) && startSwitchedOff()) {
         return 0;
     }
     KLocalizedString::setApplicationDomain("gooseberry");

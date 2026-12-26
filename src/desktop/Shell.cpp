@@ -253,7 +253,7 @@ void Shell::handle(const QStringList &arguments)
     const QCommandLineOption capture(QStringLiteral("capture"));
     const QCommandLineOption board(QStringLiteral("board"));
     const QCommandLineOption background(QStringLiteral("background"));
-    parser.addOptions({capture, board, background});
+    parser.addOptions({capture, board, background, QCommandLineOption(QStringLiteral("at-sign-in"))});
     parser.parse(arguments);
 
     if (parser.isSet(background)) {
