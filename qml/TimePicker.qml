@@ -112,7 +112,10 @@ ColumnLayout {
             objectName: "pickBack"
             implicitWidth: 44
             implicitHeight: 44
-            focusPolicy: Qt.NoFocus
+            focusPolicy: Qt.TabFocus
+            Keys.onReturnPressed: click()
+            Keys.onEnterPressed: click()
+            KeyLine {}
             Accessible.name: i18n("Back to the quick times")
             onClicked: picker.backRequested()
             background: Rectangle {
@@ -190,7 +193,10 @@ ColumnLayout {
         property string glyph
         implicitWidth: 40
         implicitHeight: 40
-        focusPolicy: Qt.NoFocus
+        focusPolicy: Qt.TabFocus
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
+        KeyLine {}
         background: Rectangle {
             radius: 20
             color: Qt.alpha(Kirigami.Theme.textColor, step.down ? 0.16 : step.hovered ? 0.1 : 0)
@@ -312,6 +318,8 @@ ColumnLayout {
                 y: modelData > 0 ? -12 : 34
                 width: segment.width
                 height: 30
+                // The number takes Up and Down itself, and these go as it
+                // loses the keys.
                 focusPolicy: Qt.NoFocus
                 Accessible.name: modelData > 0 ? i18n("Up") : i18n("Down")
                 onClicked: {
@@ -387,7 +395,10 @@ ColumnLayout {
                 objectName: "quick-" + modelData
                 Layout.fillWidth: true
                 implicitHeight: 44
-                focusPolicy: Qt.NoFocus
+                focusPolicy: Qt.TabFocus
+                Keys.onReturnPressed: click()
+                Keys.onEnterPressed: click()
+                KeyLine {}
                 text: {
                     if (modelData === 12) return i18n("Noon");
                     const words = Qt.locale().toString(new Date(2000, 0, 1, modelData, 0), picker.timeFormat);
@@ -419,7 +430,10 @@ ColumnLayout {
         objectName: "setTime"
         Layout.fillWidth: true
         implicitHeight: 44
-        focusPolicy: Qt.NoFocus
+        focusPolicy: Qt.TabFocus
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
+        KeyLine {}
         enabled: picker.later
         text: picker.buttonWords()
         Accessible.name: text
