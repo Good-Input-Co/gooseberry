@@ -214,8 +214,9 @@ Gooseberry works on any Plasma desktop. More happens when these are installed:
 - **[Tettegouche](https://github.com/Good-Input-Co/tettegouche)**, search from the
   panel: your notes turn up in Search, and a dot in the panel shows when the window
   you're using has notes.
-- **[Shuffle for Plasma](https://shuffleplasma.com)**, a touch-first desktop with
-  all the parts set up to work together. It calls Gooseberry **Notes**.
+- **[Shuffle for Plasma](https://shuffleplasma.com)**, a desktop for any PC,
+  especially tablets, with all the parts set up to work together. It calls
+  Gooseberry **Notes**.
 
 What each one adds is in [docs/DESKTOP.md](docs/DESKTOP.md).
 
