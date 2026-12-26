@@ -10,6 +10,7 @@
 #include <QDBusMessage>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QProcess>
 #include <QTemporaryDir>
 #include <QTest>
@@ -178,6 +179,30 @@ private Q_SLOTS:
         if (m_gooseberry.state() != QProcess::NotRunning) {
             stop();
         }
+    }
+
+    // A start at sign-in switched off under the entry's earlier name stays
+    // off; one the bus asks for still starts.
+    void switchedOffStart()
+    {
+        const QString kept = m_home + QStringLiteral("/config/autostart/io.github.carlsonjm.Gooseberry.desktop");
+        QVERIFY(QDir().mkpath(QFileInfo(kept).path()));
+        QFile entry(kept);
+        QVERIFY(entry.open(QIODevice::WriteOnly));
+        entry.write("[Desktop Entry]\nHidden=true\n");
+        entry.close();
+        start();
+        if (QTest::currentTestFailed()) {
+            return;
+        }
+        QProcess atSignIn;
+        atSignIn.setProcessEnvironment(m_gooseberry.processEnvironment());
+        stop();
+        atSignIn.start(QStringLiteral(GOOSEBERRY_BINARY), {QStringLiteral("--background"), QStringLiteral("--at-sign-in")});
+        QVERIFY(atSignIn.waitForFinished(10000));
+        QCOMPARE(atSignIn.exitStatus(), QProcess::NormalExit);
+        QCOMPARE(atSignIn.exitCode(), 0);
+        QVERIFY(QFile::remove(kept));
     }
 
     // With nothing on the bus to show notifications, a due reminder waits,
