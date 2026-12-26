@@ -27,7 +27,10 @@ QQC2.AbstractButton {
     implicitHeight: 44
     implicitWidth: showText ? Math.max(44, row.implicitWidth + 2 * horizontalPadding) : 44
     horizontalPadding: showText ? 14 : 0
-    focusPolicy: Qt.NoFocus
+    focusPolicy: Qt.TabFocus
+    Keys.onReturnPressed: click()
+    Keys.onEnterPressed: click()
+    KeyLine {}
     Accessible.name: text
     QQC2.ToolTip.text: tip
     QQC2.ToolTip.visible: hovered && tip.length > 0

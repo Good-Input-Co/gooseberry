@@ -79,7 +79,10 @@ Kirigami.ApplicationWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 implicitWidth: 44
                 implicitHeight: 44
-                focusPolicy: Qt.NoFocus
+                focusPolicy: Qt.TabFocus
+                Keys.onReturnPressed: click()
+                Keys.onEnterPressed: click()
+                KeyLine {}
                 enabled: !root.capture.readOnly
                 Accessible.name: i18n("Colour")
                 QQC2.ToolTip.text: i18n("Colour")
