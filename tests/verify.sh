@@ -6,7 +6,9 @@ build_dir="${GOOSEBERRY_BUILD_DIR:-${project_root}/build}"
 
 python3 "${project_root}/tests/verify-public.py"
 python3 "${project_root}/tests/verify-plain-text.py"
+python3 "${project_root}/tests/verify-mouse.py"
 python3 "${project_root}/tools/messages.py"
+python3 "${project_root}/tools/word_places.py"
 
 cmake -S "${project_root}" -B "${build_dir}" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=ON >/dev/null
 cmake --build "${build_dir}" -j"$(nproc)"

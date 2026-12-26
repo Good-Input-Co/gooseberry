@@ -76,7 +76,18 @@ Rectangle {
     radius: 10
     implicitHeight: Math.max(wide ? 72 : 56, content.implicitHeight + 24)
     Accessible.role: Accessible.Button
-    Accessible.name: text
+    Accessible.name: title
+    Accessible.description: [words, detail, when].filter(part => part.length > 0).join(". ")
+    Accessible.focusable: true
+    Accessible.onPressAction: tapped()
+    activeFocusOnTab: true
+    Keys.onReturnPressed: tapped()
+    Keys.onEnterPressed: tapped()
+    Keys.onSpacePressed: tapped()
+    // Asks the list to bring the row into view as the keys reach it.
+    signal reached()
+    onActiveFocusChanged: if (activeFocus) reached()
+    KeyLine { radius: card.radius }
 
     HoverHandler {
         id: rowHover
@@ -232,7 +243,10 @@ Rectangle {
             enabled: !card.tucked
             implicitWidth: 44
             implicitHeight: 44
-            focusPolicy: Qt.NoFocus
+            focusPolicy: Qt.TabFocus
+            Keys.onReturnPressed: click()
+            Keys.onEnterPressed: click()
+            KeyLine {}
             Accessible.name: i18n("Tuck away")
             QQC2.ToolTip.text: Accessible.name
             QQC2.ToolTip.visible: hovered
