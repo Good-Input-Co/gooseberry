@@ -21,6 +21,7 @@ struct OpenWindow {
     QString window; // The document it shows, as a note's window names it.
     QRect geometry; // Where it is on the desktop, its frame included.
     bool active = false;
+    bool inSight = true; // Neither minimized nor on another workspace.
 
     // Tells this window apart from the others while it is open.
     QString key() const { return ids.isEmpty() ? app + QLatin1Char('\n') + caption : ids.constFirst(); }
