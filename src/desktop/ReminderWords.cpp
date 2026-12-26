@@ -44,7 +44,7 @@ QString label(const QDateTime &remind, bool onOpen, const QDateTime &now)
     if (days > 1 && days < 7) {
         return i18nc("a reminder's weekday and time", "%1 %2", QLocale().dayName(local.date().dayOfWeek()), time);
     }
-    return i18nc("a reminder's date and time", "%1 %2", QLocale().toString(local.date(), QStringLiteral("d MMMM")), time);
+    return i18nc("a reminder's date and time", "%1 %2", QLocale().toString(local.date(), i18nc("@label the format of a day, as Qt spells it", "d MMMM")), time);
 }
 
 QVariantList choices(bool hasWindow, const QDateTime &now)

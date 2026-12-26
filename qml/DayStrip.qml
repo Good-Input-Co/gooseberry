@@ -42,7 +42,7 @@ Row {
             Keys.onReturnPressed: click()
             Keys.onEnterPressed: click()
             KeyLine { radius: 14 }
-            Accessible.name: Qt.locale().toString(modelData.date, "dddd d MMMM")
+            Accessible.name: Qt.locale().toString(modelData.date, i18nc("@label the format of a day, as Qt spells it", "dddd d MMMM"))
             Accessible.role: Accessible.RadioButton
             Accessible.checked: chosen
             onClicked: {

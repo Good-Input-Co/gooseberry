@@ -170,6 +170,11 @@ msgstr "Guardadas"
 msgid "Undo"
 msgstr "Desfazer"
 
+#: qml/BoardView.qml qml/PlannerColumn.qml src/desktop/ReminderWords.cpp
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMMM"
+msgstr "d 'de' MMMM"
+
 #: qml/BoardWindow.qml
 msgid "%1, window menu"
 msgstr "%1, menu da janela"
@@ -198,6 +203,11 @@ msgstr "Adicionar um título"
 msgid "Title"
 msgstr "Título"
 
+#: qml/DayStrip.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "dddd d MMMM"
+msgstr "dddd, d 'de' MMMM"
+
 #: qml/NoteCard.qml qml/QuickNote.qml
 msgid "Stuck to %1"
 msgstr "Presa a %1"
@@ -209,6 +219,11 @@ msgstr "Guardar"
 #: qml/NoteCard.qml
 msgid "Yesterday"
 msgstr "Ontem"
+
+#: qml/NoteCard.qml qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMM"
+msgstr "d 'de' MMM"
 
 #: qml/NoteWindow.qml
 msgctxt "a note's window: its first line, then the application"
@@ -233,7 +248,7 @@ msgstr "Tela cheia"
 
 #: qml/PlannerColumn.qml qml/QuickNote.qml src/desktop/Notifier.cpp
 msgid "Done"
-msgstr "Concluído"
+msgstr "Feito"
 
 #: qml/PlannerColumn.qml
 msgid "Nothing planned for this day. Drag a note onto a day above to plan it."
@@ -306,7 +321,7 @@ msgstr "Copiar tudo"
 
 #: qml/QuickNote.qml
 msgid "Drag to reorder, × to remove"
-msgstr "Arraste para reordenar, × para remover"
+msgstr "Arraste para ordenar, × tira"
 
 #: qml/QuickNote.qml
 msgid "Edit"
@@ -506,6 +521,16 @@ msgstr "Amanhã"
 #: qml/TimePicker.qml
 msgid "Up"
 msgstr "Aumentar"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMM"
+msgstr "ddd, d 'de' MMM"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMMM"
+msgstr "ddd, d 'de' MMMM"
 
 #: src/app/main.cpp
 msgid "Notes, stickies and a planner"

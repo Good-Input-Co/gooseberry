@@ -170,6 +170,11 @@ msgstr "Guardadas"
 msgid "Undo"
 msgstr "Deshacer"
 
+#: qml/BoardView.qml qml/PlannerColumn.qml src/desktop/ReminderWords.cpp
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMMM"
+msgstr "d 'de' MMMM"
+
 #: qml/BoardWindow.qml
 msgid "%1, window menu"
 msgstr "%1, menú de la ventana"
@@ -198,6 +203,11 @@ msgstr "Añadir un título"
 msgid "Title"
 msgstr "Título"
 
+#: qml/DayStrip.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "dddd d MMMM"
+msgstr "dddd, d 'de' MMMM"
+
 #: qml/NoteCard.qml qml/QuickNote.qml
 msgid "Stuck to %1"
 msgstr "Pegada a %1"
@@ -209,6 +219,11 @@ msgstr "Guardar"
 #: qml/NoteCard.qml
 msgid "Yesterday"
 msgstr "Ayer"
+
+#: qml/NoteCard.qml qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "d MMM"
+msgstr "d MMM"
 
 #: qml/NoteWindow.qml
 msgctxt "a note's window: its first line, then the application"
@@ -506,6 +521,16 @@ msgstr "Mañana"
 #: qml/TimePicker.qml
 msgid "Up"
 msgstr "Subir"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMM"
+msgstr "ddd d MMM"
+
+#: qml/TimePicker.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "ddd d MMMM"
+msgstr "ddd, d 'de' MMMM"
 
 #: src/app/main.cpp
 msgid "Notes, stickies and a planner"

@@ -463,8 +463,8 @@ Item {
                         text: {
                             if (board.searching) return i18np("%1 note", "%1 notes", board.notes.count);
                             const place = board.notes.place;
-                            if (board.planning) return Qt.locale().toString(board.shell.planner.day, "d MMMM");
-                            if (place === "today") return Qt.locale().toString(board.now, "d MMMM");
+                            if (board.planning) return Qt.locale().toString(board.shell.planner.day, i18nc("@label the format of a day, as Qt spells it", "d MMMM"));
+                            if (place === "today") return Qt.locale().toString(board.now, i18nc("@label the format of a day, as Qt spells it", "d MMMM"));
                             return board.places.labelFor(place);
                         }
                     }
