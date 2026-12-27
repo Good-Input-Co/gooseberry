@@ -161,6 +161,7 @@ class FakeStuck : public QObject
     Q_PROPERTY(QString writingText MEMBER m_writingText NOTIFY writingTextChanged)
     Q_PROPERTY(QVariantList writingLines MEMBER m_writingLines NOTIFY writingTextChanged)
     Q_PROPERTY(bool folded MEMBER m_folded NOTIFY foldedChanged)
+    Q_PROPERTY(bool ownDot MEMBER ownDot CONSTANT)
 
 public:
     FakeStuck()
@@ -187,6 +188,10 @@ public:
     QList<QRectF> pressable;
     int left = 0;
     int unfolded = 0;
+    // Nothing else on the desktop shows the dot; how often the notes were
+    // folded back into it.
+    bool ownDot = false;
+    int foldedBack = 0;
 
     // The note as a checklist, as StuckNotes reads one: a heading, an item
     // and a ticked item.
@@ -298,6 +303,11 @@ public Q_SLOTS:
     {
         ++unfolded;
         setFolded(false);
+    }
+    void fold()
+    {
+        ++foldedBack;
+        setFolded(true);
     }
     void place(const QString &, qreal, qreal) { }
     void setTakesKeys(bool takes) { keys.append(takes); }
@@ -1115,6 +1125,35 @@ private Q_SLOTS:
         QVERIFY(!dot->isVisible());
         QTRY_COMPARE(stuck.pressable.size(), 2);
         QCOMPARE(stuck.pressable.constFirst().topLeft(), note.topLeft());
+    }
+
+    // Where nothing else on the desktop shows the dot, a note typed on has a
+    // corner that folds the notes back into it; elsewhere it has none.
+    void stuckNotesFoldWhereNothingElseShowsTheDot()
+    {
+        for (const bool own : {false, true}) {
+            FakeStuck stuck;
+            stuck.ownDot = own;
+            FakeStuckShell shell(&stuck);
+            QQmlComponent component(m_view->engine(), QStringLiteral("io.github.carlsonjm.gooseberry"), QStringLiteral("StuckWindow"));
+            std::unique_ptr<QQuickWindow> surface(qobject_cast<QQuickWindow *>(
+                component.createWithInitialProperties({{QStringLiteral("shell"), QVariant::fromValue<QObject *>(&shell)}})));
+            QVERIFY2(surface, qPrintable(component.errorString()));
+            surface->resize(800, 600);
+            surface->setVisible(true);
+            QVERIFY(QTest::qWaitForWindowExposed(surface.get()));
+            QQuickItem *fold = itemNamed(surface->contentItem(), QStringLiteral("stuckFold-n1"));
+            QVERIFY(fold);
+            QVERIFY(!fold->isVisible());
+            stuck.write(QStringLiteral("n1"));
+            QTest::qWait(50);
+            QCOMPARE(fold->isVisible(), own);
+            if (own) {
+                tap(surface.get(), fold);
+                QCOMPARE(stuck.foldedBack, 1);
+                QTRY_VERIFY(itemNamed(surface->contentItem(), QStringLiteral("stuckDot"))->isVisible());
+            }
+        }
     }
 
     void cursorIsReadyAndTypingKeeps()

@@ -52,6 +52,10 @@ StuckNotes::StuckNotes(NoteStore *store, WindowContext *context, std::function<Q
     connect(m_store, &NoteStore::noteRemoved, this, later);
     connect(m_store, &NoteStore::foldersChanged, this, later);
     connect(m_context, &WindowContext::windowsChanged, this, later);
+    m_settled.setSingleShot(true);
+    m_settled.setInterval(2000);
+    connect(&m_settled, &QTimer::timeout, this, &StuckNotes::settleOwnDot);
+    m_settled.start();
     refresh();
 }
 
@@ -73,8 +77,13 @@ uint StuckNotes::ProtocolVersion() const
     return Version;
 }
 
-QVariantList StuckNotes::Windows() const
+QVariantList StuckNotes::Windows()
 {
+    if (calledFromDBus() && !m_readers.contains(message().service())) {
+        m_readers.insert(message().service());
+        watchCaller(message().service());
+        settleOwnDot();
+    }
     return m_entries;
 }
 
@@ -178,8 +187,11 @@ void StuckNotes::refresh()
         m_activeWhenShown.clear();
     }
     const bool behind = !active.isEmpty() && active == m_activeWhenShown;
-    if ((!active.isEmpty() && !behind) || !m_shownKeys.contains(m_drawnKey)) {
-        QString over = m_shownKeys.contains(active) ? active : QString();
+    const auto drawable = [this](const QString &key) {
+        return m_shownKeys.contains(key) || dotOn(key);
+    };
+    if ((!active.isEmpty() && !behind) || !drawable(m_drawnKey)) {
+        QString over = drawable(active) ? active : QString();
         // A window brought to the front on another display does not cover
         // these notes: they stay over their own window, folded once the keys
         // have gone to it, as for a tap on any other window.
@@ -193,7 +205,7 @@ void StuckNotes::refresh()
     // nothing, whatever the desktop says is in front.
     const OpenWindow *under = drawnWindow();
     const bool drawn = !m_paused && !m_cardOpen && under && under->inSight;
-    const bool folded = !m_drawnKey.isEmpty() && m_foldedKeys.contains(m_drawnKey);
+    const bool folded = !m_drawnKey.isEmpty() && (m_foldedKeys.contains(m_drawnKey) || dotOn(m_drawnKey));
     // Typing on a note ends when it is no longer up over its window, or when
     // another window's notes are drawn. While the notes step aside for
     // Spread it waits, so a note asked for from Spread is ready on the window.
@@ -411,10 +423,19 @@ void StuckNotes::keysLeft()
 void StuckNotes::unfold()
 {
     const OpenWindow *window = drawnWindow();
-    if (!window || !m_foldedKeys.contains(window->key())) {
+    if (!window || !m_folded) {
         return;
     }
     const QString key = window->key();
+    // A copy: bringing its notes up reads the windows anew.
+    if (const OpenWindow under = *window; !m_shownKeys.contains(key)) {
+        const QList<Note> notes = StuckWindows::notesOn(under, m_store->notes());
+        setShown(under, true);
+        if (!notes.isEmpty()) {
+            beginWriting(notes.constFirst().id, key);
+        }
+        return;
+    }
     const QList<Note> notes = StuckWindows::notesOn(*window, m_store->notes());
     qCDebug(DESKTOP) << "stuck notes open again on" << window->caption;
     m_foldedKeys.remove(key);
@@ -423,6 +444,36 @@ void StuckNotes::unfold()
     if (!notes.isEmpty()) {
         beginWriting(notes.constFirst().id, key);
     }
+}
+
+void StuckNotes::fold()
+{
+    if (const OpenWindow *window = drawnWindow(); window && m_ownDot) {
+        setShown(OpenWindow(*window), false);
+    }
+}
+
+bool StuckNotes::dotOn(const QString &key) const
+{
+    if (!m_ownDot || key.isEmpty() || m_shownKeys.contains(key)) {
+        return false;
+    }
+    return std::any_of(m_windows.cbegin(), m_windows.cend(), [this, &key](const OpenWindow &window) {
+        return window.key() == key && !StuckWindows::notesOn(window, m_store->notes()).isEmpty();
+    });
+}
+
+void StuckNotes::settleOwnDot()
+{
+    const bool own = !m_settled.isActive() && m_readers.isEmpty() && m_dotHolders.isEmpty();
+    if (own == m_ownDot) {
+        return;
+    }
+    m_ownDot = own;
+    qCInfo(DESKTOP) << (own ? "nothing else shows which windows have notes: Gooseberry's own dot does"
+                            : "the desktop shows which windows have notes: Gooseberry's own dot goes");
+    Q_EMIT ownDotChanged();
+    m_refresh.start();
 }
 
 void StuckNotes::drawOver(const QString &key)
@@ -656,6 +707,21 @@ void StuckNotes::DrawFolded(bool drawn)
         return;
     }
     const QString caller = message().service();
+    const bool before = dotElsewhere();
+    if (drawn && !m_dotHolders.contains(caller)) {
+        m_dotHolders.insert(caller);
+        watchCaller(caller);
+    } else if (!drawn) {
+        m_dotHolders.remove(caller);
+    }
+    settleOwnDot();
+    if (dotElsewhere() != before) {
+        Q_EMIT dotElsewhereChanged();
+    }
+}
+
+void StuckNotes::watchCaller(const QString &caller)
+{
     if (!m_holderWatch) {
         m_holderWatch = new QDBusServiceWatcher(this);
         m_holderWatch->setConnection(connection());
@@ -665,17 +731,12 @@ void StuckNotes::DrawFolded(bool drawn)
             if (m_dotHolders.remove(name) && m_dotHolders.isEmpty()) {
                 Q_EMIT dotElsewhereChanged();
             }
+            m_readers.remove(name);
+            settleOwnDot();
         });
     }
-    const bool before = dotElsewhere();
-    if (drawn && !m_dotHolders.contains(caller)) {
-        m_dotHolders.insert(caller);
+    if (!m_holderWatch->watchedServices().contains(caller)) {
         m_holderWatch->addWatchedService(caller);
-    } else if (!drawn && m_dotHolders.remove(caller)) {
-        m_holderWatch->removeWatchedService(caller);
-    }
-    if (dotElsewhere() != before) {
-        Q_EMIT dotElsewhereChanged();
     }
 }
 
