@@ -127,14 +127,14 @@ ColumnLayout {
                     anchors.centerIn: parent
                     textFormat: Text.PlainText
                     text: "‹" // not translated: an arrow
-                    font.pixelSize: 24
+                    font.pixelSize: Letters.size(24)
                 }
             }
         }
         QQC2.Label {
             Layout.fillWidth: true
             text: i18n("Pick a time")
-            font.pixelSize: 15
+            font.pixelSize: Letters.size(15)
             font.weight: Font.DemiBold
         }
     }
@@ -166,13 +166,13 @@ ColumnLayout {
                     QQC2.Label {
                         textFormat: Text.PlainText
                         text: picker.dayName(picker.chosen)
-                        font.pixelSize: 15
+                        font.pixelSize: Letters.size(15)
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
                         textFormat: Text.PlainText
                         text: "· " + picker.dayDate(picker.chosen) // not translated: a separator
-                        font.pixelSize: 15
+                        font.pixelSize: Letters.size(15)
                         opacity: 0.6
                     }
                 }
@@ -206,7 +206,7 @@ ColumnLayout {
             text: step.glyph
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
-            font.pixelSize: 22
+            font.pixelSize: Letters.size(22)
             opacity: step.enabled ? 1 : 0.3
         }
     }
@@ -300,7 +300,7 @@ ColumnLayout {
             anchors.centerIn: parent
             textFormat: Text.PlainText
             text: segment.model.length > 0 ? segment.model[segment.currentIndex] : ""
-            font.pixelSize: 26
+            font.pixelSize: Letters.size(26)
             font.weight: Font.Bold
             font.features: ({ "tnum": 1 })
         }
@@ -362,7 +362,7 @@ ColumnLayout {
             textFormat: Text.PlainText
             text: ":" // not translated: the clock's separator
             verticalAlignment: Text.AlignVCenter
-            font.pixelSize: 26
+            font.pixelSize: Letters.size(26)
             font.weight: Font.Bold
         }
         Segment {
@@ -420,7 +420,7 @@ ColumnLayout {
                     text: quickTime.text
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
-                    font.pixelSize: 14
+                    font.pixelSize: Letters.size(14)
                 }
             }
         }
@@ -447,7 +447,7 @@ ColumnLayout {
             text: parent.text
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
-            font.pixelSize: 15
+            font.pixelSize: Letters.size(15)
             font.weight: Font.DemiBold
             color: parent.enabled ? "#171C28" : Qt.alpha(Kirigami.Theme.textColor, 0.6)
         }

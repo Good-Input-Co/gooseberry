@@ -11,6 +11,15 @@ import org.kde.kirigami as Kirigami
 // fills its own window, and the quick-note card when the card grows.
 Item {
     id: board
+
+    // A new text size reaches the letters from here, inside a window.
+    Binding {
+        target: Letters
+        property: "points"
+        value: board.Kirigami.Theme.defaultFont.pointSize
+        when: value > 0
+        restoreMode: Binding.RestoreNone
+    }
     // Small grey words: the text colour at the suite's secondary step (75%
     // on Light, 66% on Dark), which keeps 4.5 to 1 where the theme's
     // disabled colour fell to 2.9 to 1.
@@ -226,7 +235,7 @@ Item {
                 // style's faint placeholder.
                 placeholderTextColor: board.quietText
                 Accessible.name: i18n("Find or start a note")
-                font.pixelSize: board.bar ? 15 : 20
+                font.pixelSize: Letters.size(board.bar ? 15 : 20)
                 font.weight: Font.Medium
                 leftPadding: board.bar ? 42 : 52
                 rightPadding: 20
@@ -395,7 +404,7 @@ Item {
                                 QQC2.Label {
                                     textFormat: Text.PlainText
                                     text: placeButton.newFolder ? i18n("+ New folder") : placeButton.label
-                                    font.pixelSize: 13
+                                    font.pixelSize: Letters.size(13)
                                     font.weight: Font.DemiBold
                                     color: placeButton.current ? Kirigami.Theme.textColor
                                          : placeButton.quiet ? board.quietText
@@ -405,7 +414,7 @@ Item {
                                     textFormat: Text.PlainText
                                     text: placeButton.count
                                     visible: placeButton.count > 0 && placeButton.key !== "today"
-                                    font.pixelSize: 12
+                                    font.pixelSize: Letters.size(12)
                                     font.weight: Font.DemiBold
                                     color: board.quietText
                                 }
@@ -435,7 +444,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 0
                     QQC2.Label {
-                        font.pixelSize: 13
+                        font.pixelSize: Letters.size(13)
                         font.weight: Font.DemiBold
                         color: board.quietText
                         textFormat: Text.PlainText
@@ -456,7 +465,7 @@ Item {
                         Layout.fillWidth: true
                         Accessible.role: Accessible.Heading
                         Accessible.name: text
-                        font.pixelSize: 24
+                        font.pixelSize: Letters.size(24)
                         font.weight: Font.DemiBold
                         elide: Text.ElideRight
                         textFormat: Text.PlainText
@@ -474,7 +483,7 @@ Item {
                         visible: board.renaming
                         Layout.fillWidth: true
                         implicitHeight: 48
-                        font.pixelSize: 24
+                        font.pixelSize: Letters.size(24)
                         font.weight: Font.DemiBold
                         Accessible.name: i18n("Folder name")
                         onAccepted: {
@@ -572,7 +581,7 @@ Item {
                         visible: board.planning && board.notes.count > 0
                         textFormat: Text.PlainText
                         text: i18n("Ideas · no date needed").toUpperCase()
-                        font.pixelSize: 13
+                        font.pixelSize: Letters.size(13)
                         font.weight: Font.ExtraBold
                         font.letterSpacing: 0.8
                         color: board.quietText
@@ -586,7 +595,7 @@ Item {
                         objectName: "startNote"
                         Layout.fillWidth: true
                         Layout.rightMargin: 24
-                        implicitHeight: 64
+                        implicitHeight: Letters.room(64)
                         visible: board.searching && board.notes.count === 0 && !board.shell.store.readOnly
                         focusPolicy: Qt.TabFocus
                         Keys.onReturnPressed: click()
@@ -621,13 +630,13 @@ Item {
                                 text: startNote.text
                                 textFormat: Text.PlainText
                                 elide: Text.ElideRight
-                                font.pixelSize: 15
+                                font.pixelSize: Letters.size(15)
                                 font.weight: Font.Medium
                             }
                             QQC2.Label {
                                 Layout.rightMargin: 16
                                 text: i18nc("the Enter key", "Enter")
-                                font.pixelSize: 12
+                                font.pixelSize: Letters.size(12)
                                 font.weight: Font.DemiBold
                                 color: board.quietText
                             }
@@ -726,7 +735,7 @@ Item {
         readonly property string noteId: board.carrying ? board.carrying.id : ""
         visible: board.carrying !== null
         z: 3
-        width: 200
+        width: Letters.room(200)
         height: 120
         radius: 12
         rotation: -4
@@ -745,7 +754,7 @@ Item {
             elide: Text.ElideRight
             maximumLineCount: 4
             color: "#1A1A1A"
-            font.pixelSize: 15
+            font.pixelSize: Letters.size(15)
             font.weight: Font.Medium
         }
     }
@@ -817,8 +826,8 @@ Item {
         anchors.bottomMargin: 20
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.horizontalCenterOffset: 125
-        width: 220
-        height: 56
+        width: Letters.room(220)
+        height: Letters.room(56)
         radius: 28
         color: trashDrop.containsDrag ? Kirigami.Theme.negativeTextColor : Qt.alpha(Kirigami.Theme.textColor, 0.12)
         border.width: 1
@@ -835,7 +844,7 @@ Item {
             }
             QQC2.Label {
                 text: i18n("Trash")
-                font.pixelSize: 15
+                font.pixelSize: Letters.size(15)
                 font.weight: Font.DemiBold
                 color: trashDrop.containsDrag ? Kirigami.Theme.backgroundColor : Kirigami.Theme.negativeTextColor
             }

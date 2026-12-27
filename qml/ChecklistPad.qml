@@ -105,7 +105,7 @@ QQC2.ScrollView {
                 anchors.verticalCenter: parent.verticalCenter
                 text: i18n("Title")
                 color: Qt.alpha(pad.ink, 0.68)
-                font.pixelSize: 20
+                font.pixelSize: Letters.size(20)
                 font.weight: Font.Bold
             }
             TapHandler {
@@ -163,7 +163,7 @@ QQC2.ScrollView {
                                 anchors.centerIn: parent
                                 visible: row.line.checked
                                 text: "✓"
-                                font.pixelSize: 16
+                                font.pixelSize: Letters.size(16)
                                 font.weight: Font.Bold
                                 color: Kirigami.Theme.backgroundColor
                             }
@@ -186,7 +186,7 @@ QQC2.ScrollView {
                     selectionColor: Kirigami.Theme.highlightColor
                     selectedTextColor: Kirigami.Theme.highlightedTextColor
                     wrapMode: TextEdit.Wrap
-                    font.pixelSize: 20
+                    font.pixelSize: Letters.size(20)
                     font.weight: row.line.item ? Font.Medium : Font.Bold
                     font.strikeout: row.line.checked
                     Accessible.name: row.line.text
