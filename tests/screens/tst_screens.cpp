@@ -1545,6 +1545,23 @@ private Q_SLOTS:
     // taken with a tap, after which it is offered no more.
     void wordsOffer()
     {
+        // Another language's words name a day too, and only as whole words.
+        const auto named_ = [this](const QString &text) {
+            const QVariantMap words{{QStringLiteral("amanhã"), QStringLiteral("tomorrow")},
+                                    {QStringLiteral("heute abend"), QStringLiteral("tonight")},
+                                    {QStringLiteral("terça-feira"), QStringLiteral("tuesday")},
+                                    {QStringLiteral("morgen"), QStringLiteral("tomorrow")}};
+            QVariant found;
+            QMetaObject::invokeMethod(note(), "dayNamed", Q_RETURN_ARG(QVariant, found),
+                                      Q_ARG(QVariant, text), Q_ARG(QVariant, words));
+            return found.toString();
+        };
+        QCOMPARE(named_(QStringLiteral("Ligar amanhã.")), QStringLiteral("tomorrow"));
+        QCOMPARE(named_(QStringLiteral("Anruf\nHeute  Abend!")), QStringLiteral("tonight"));
+        QCOMPARE(named_(QStringLiteral("amanhã-cedo")), QStringLiteral("tomorrow"));
+        QCOMPARE(named_(QStringLiteral("- Terça-feira, amanhã")), QStringLiteral("tuesday"));
+        QCOMPARE(named_(QStringLiteral("Guten Morgen, übermorgen")), QStringLiteral("tomorrow"));
+        QVERIFY(named_(QStringLiteral("übermorgen, morgens")).isEmpty());
         m_capture->setText(QStringLiteral("Call Sam tomorrow\n- parking\n- deposit\nKeep it in #cabin."));
         QTRY_VERIFY(named(QStringLiteral("offers"))->isVisible());
         QQuickItem *remind = named(QStringLiteral("offer-remind"));
