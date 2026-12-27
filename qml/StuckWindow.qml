@@ -40,18 +40,6 @@ Window {
     flags: Qt.FramelessWindowHint
     visible: false
 
-    Item {
-        id: letterWatch
-        // A new text size reaches the letters from here, inside a window.
-        Binding {
-            target: Letters
-            property: "points"
-            value: letterWatch.Kirigami.Theme.defaultFont.pointSize
-            when: value > 0
-            restoreMode: Binding.RestoreNone
-        }
-    }
-
     // The surface takes presses only on the notes; it is told
     // where they are whenever one moves.
     function tellPressable() {

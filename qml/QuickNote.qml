@@ -16,15 +16,6 @@ import org.kde.kirigami as Kirigami
 Item {
     id: quick
 
-    // A new text size reaches the letters from here, inside a window.
-    Binding {
-        target: Letters
-        property: "points"
-        value: quick.Kirigami.Theme.defaultFont.pointSize
-        when: value > 0
-        restoreMode: Binding.RestoreNone
-    }
-
     // The note is written on paper in its own colour, as a note stuck over a
     // window is, with ink that reads on it: dark on a light colour, light on
     // a dark one. The lists that open over it keep the desktop's own colours.

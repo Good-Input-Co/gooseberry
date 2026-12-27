@@ -12,14 +12,6 @@ import org.kde.kirigami as Kirigami
 Item {
     id: board
 
-    // A new text size reaches the letters from here, inside a window.
-    Binding {
-        target: Letters
-        property: "points"
-        value: board.Kirigami.Theme.defaultFont.pointSize
-        when: value > 0
-        restoreMode: Binding.RestoreNone
-    }
     // Small grey words: the text colour at the suite's secondary step (75%
     // on Light, 66% on Dark), which keeps 4.5 to 1 where the theme's
     // disabled colour fell to 2.9 to 1.
