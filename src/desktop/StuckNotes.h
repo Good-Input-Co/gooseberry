@@ -59,6 +59,10 @@ class StuckNotes : public QObject, protected QDBusContext
     // Folded notes are drawn elsewhere, as an island in the desktop's panel,
     // so no dot is left over the window.
     Q_PROPERTY(bool dotElsewhere READ dotElsewhere NOTIFY dotElsewhereChanged)
+    // Nothing else on this desktop shows which windows have notes, as Shuffle
+    // and Cards do: the window in front shows Gooseberry's own dot, and the
+    // notes over it can be folded back into it.
+    Q_PROPERTY(bool ownDot READ ownDot NOTIFY ownDotChanged)
 
 public:
     static constexpr uint Version = 1;
@@ -78,6 +82,7 @@ public:
     QVariantList writingLines() const;
     bool folded() const { return m_folded; }
     bool dotElsewhere() const { return !m_dotHolders.isEmpty(); }
+    bool ownDot() const { return m_ownDot; }
 
     // Typing on a note shown over its window, where it stands: its words are
     // kept as the quick note keeps them, from the first letter, through
@@ -102,6 +107,8 @@ public:
     Q_INVOKABLE void keysLeft();
     // The dot was tapped: the notes open, the top one ready to type.
     Q_INVOKABLE void unfold();
+    // The notes over the window go back into Gooseberry's own dot.
+    Q_INVOKABLE void fold();
 
     // A note let go on the surface, at these fractions of the window.
     Q_INVOKABLE void place(const QString &noteId, qreal x, qreal y);
@@ -120,7 +127,9 @@ public:
 
 public Q_SLOTS:
     Q_SCRIPTABLE uint ProtocolVersion() const;
-    Q_SCRIPTABLE QVariantList Windows() const;
+    // Who asks and stays on the bus shows the windows' notes itself, so
+    // Gooseberry's own dot goes for as long as it does.
+    Q_SCRIPTABLE QVariantList Windows();
     Q_SCRIPTABLE bool Toggle(const QString &windowId, const QString &caption, const QString &app);
     Q_SCRIPTABLE bool Show(const QString &windowId, const QString &caption, const QString &app);
     // Puts away every window's notes.
@@ -146,12 +155,20 @@ Q_SIGNALS:
     void writingTextChanged();
     void foldedChanged();
     void dotElsewhereChanged();
+    void ownDotChanged();
     // The title bar's + was tapped: a new note stuck to this window.
     void newRequested(const QString &window, const QString &app);
 
 private:
     void refresh();
     void setShown(const OpenWindow &window, bool shown);
+    // Whether the window with that key shows Gooseberry's own dot: its notes
+    // are not up, and nothing else on this desktop says it has any.
+    bool dotOn(const QString &key) const;
+    // Whether the dot is Gooseberry's to draw, told when that changes.
+    void settleOwnDot();
+    // Tells the caller of this bus call apart, and when it leaves the bus.
+    void watchCaller(const QString &caller);
     // Whether the note is stuck to the window with that key.
     bool noteOnWindow(const QString &noteId, const QString &key) const;
     // Typing on a note begins over the window with that key, or ends; each
@@ -197,6 +214,11 @@ private:
     bool m_paused = false;
     // The callers that draw folded notes themselves, by their bus names.
     QSet<QString> m_dotHolders;
+    // The callers that asked which windows have notes, to show it themselves.
+    QSet<QString> m_readers;
+    bool m_ownDot = false;
+    // Whatever draws the dot asks as Gooseberry starts; it has this long.
+    QTimer m_settled;
     QDBusServiceWatcher *m_holderWatch = nullptr;
     bool m_cardOpen = false;
     QVariantList m_shownNotes;

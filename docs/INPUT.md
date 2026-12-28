@@ -86,7 +86,7 @@ Neither is needed.
 
 ### Offers
 
-The day words are understood in English only.
+The day words work in English and in the language the app is in.
 
 | You write | The offer |
 | --- | --- |
@@ -136,8 +136,8 @@ virtual desktop.)
 ## Stick a note to a window
 
 A new note is stuck to nothing until you choose a window. A note started from a
-window's notes is already stuck to that window. To see the note on its window, you
-need Kadunce. Without it, the note is on the board under the window's name.
+window's notes is already stuck to that window. The note is also on the board,
+under the window's name.
 
 | Input | What happens |
 | --- | --- |
@@ -308,15 +308,19 @@ window.
 
 ## Bring up a window's notes
 
-This needs something on your desktop to draw the dot. Tettegouche's panel does,
-and in Shuffle that is the quick note island in the Actions Panel. The dot is
-there while you use a window that has notes. With Kadunce alone, open the notes
-from Spread (below).
+A dot is there while you use a window that has notes. Where it is depends on the
+desktop:
+
+- **With Tettegouche:** in its panel. In Shuffle that's the quick note island in
+  the Actions Panel.
+- **On a plain Plasma desktop:** over the window, where the top note goes.
+- **With Kadunce alone:** there's no dot. Open the notes from Spread (below).
 
 | Input | What happens |
 | --- | --- |
 | Tap the window's notes dot | The window's notes come up over it, each where you last left it. New ones start at the top right, the newest on top. |
 | Tap the window's notes dot again | The notes go away. |
+| Tap the minimize corner at a note's top right | Only where the dot is over the window. The corner shows on a note you're pointing at or typing on. The notes fold back into the dot. |
 | Tap a note | You type on it there. The on-screen keyboard comes up on a touchscreen. It saves as the quick note does. |
 | Tap a box on a checklist note | The line is ticked or unticked, and saved at once. Tap the words to edit them. |
 | Tap the dark corner at a note's top right | It shows on a note you're pointing at or typing on. The note opens as a Card. |

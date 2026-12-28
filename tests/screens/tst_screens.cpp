@@ -161,6 +161,7 @@ class FakeStuck : public QObject
     Q_PROPERTY(QString writingText MEMBER m_writingText NOTIFY writingTextChanged)
     Q_PROPERTY(QVariantList writingLines MEMBER m_writingLines NOTIFY writingTextChanged)
     Q_PROPERTY(bool folded MEMBER m_folded NOTIFY foldedChanged)
+    Q_PROPERTY(bool ownDot MEMBER ownDot CONSTANT)
 
 public:
     FakeStuck()
@@ -187,6 +188,10 @@ public:
     QList<QRectF> pressable;
     int left = 0;
     int unfolded = 0;
+    // Nothing else on the desktop shows the dot; how often the notes were
+    // folded back into it.
+    bool ownDot = false;
+    int foldedBack = 0;
 
     // The note as a checklist, as StuckNotes reads one: a heading, an item
     // and a ticked item.
@@ -298,6 +303,11 @@ public Q_SLOTS:
     {
         ++unfolded;
         setFolded(false);
+    }
+    void fold()
+    {
+        ++foldedBack;
+        setFolded(true);
     }
     void place(const QString &, qreal, qreal) { }
     void setTakesKeys(bool takes) { keys.append(takes); }
@@ -1117,6 +1127,35 @@ private Q_SLOTS:
         QCOMPARE(stuck.pressable.constFirst().topLeft(), note.topLeft());
     }
 
+    // Where nothing else on the desktop shows the dot, a note typed on has a
+    // corner that folds the notes back into it; elsewhere it has none.
+    void stuckNotesFoldWhereNothingElseShowsTheDot()
+    {
+        for (const bool own : {false, true}) {
+            FakeStuck stuck;
+            stuck.ownDot = own;
+            FakeStuckShell shell(&stuck);
+            QQmlComponent component(m_view->engine(), QStringLiteral("io.github.carlsonjm.gooseberry"), QStringLiteral("StuckWindow"));
+            std::unique_ptr<QQuickWindow> surface(qobject_cast<QQuickWindow *>(
+                component.createWithInitialProperties({{QStringLiteral("shell"), QVariant::fromValue<QObject *>(&shell)}})));
+            QVERIFY2(surface, qPrintable(component.errorString()));
+            surface->resize(800, 600);
+            surface->setVisible(true);
+            QVERIFY(QTest::qWaitForWindowExposed(surface.get()));
+            QQuickItem *fold = itemNamed(surface->contentItem(), QStringLiteral("stuckFold-n1"));
+            QVERIFY(fold);
+            QVERIFY(!fold->isVisible());
+            stuck.write(QStringLiteral("n1"));
+            QTest::qWait(50);
+            QCOMPARE(fold->isVisible(), own);
+            if (own) {
+                tap(surface.get(), fold);
+                QCOMPARE(stuck.foldedBack, 1);
+                QTRY_VERIFY(itemNamed(surface->contentItem(), QStringLiteral("stuckDot"))->isVisible());
+            }
+        }
+    }
+
     void cursorIsReadyAndTypingKeeps()
     {
         auto *editor = note()->property("editor").value<QQuickItem *>();
@@ -1545,6 +1584,23 @@ private Q_SLOTS:
     // taken with a tap, after which it is offered no more.
     void wordsOffer()
     {
+        // Another language's words name a day too, and only as whole words.
+        const auto named_ = [this](const QString &text) {
+            const QVariantMap words{{QStringLiteral("amanhã"), QStringLiteral("tomorrow")},
+                                    {QStringLiteral("heute abend"), QStringLiteral("tonight")},
+                                    {QStringLiteral("terça-feira"), QStringLiteral("tuesday")},
+                                    {QStringLiteral("morgen"), QStringLiteral("tomorrow")}};
+            QVariant found;
+            QMetaObject::invokeMethod(note(), "dayNamed", Q_RETURN_ARG(QVariant, found),
+                                      Q_ARG(QVariant, text), Q_ARG(QVariant, words));
+            return found.toString();
+        };
+        QCOMPARE(named_(QStringLiteral("Ligar amanhã.")), QStringLiteral("tomorrow"));
+        QCOMPARE(named_(QStringLiteral("Anruf\nHeute  Abend!")), QStringLiteral("tonight"));
+        QCOMPARE(named_(QStringLiteral("amanhã-cedo")), QStringLiteral("tomorrow"));
+        QCOMPARE(named_(QStringLiteral("- Terça-feira, amanhã")), QStringLiteral("tuesday"));
+        QCOMPARE(named_(QStringLiteral("Guten Morgen, übermorgen")), QStringLiteral("tomorrow"));
+        QVERIFY(named_(QStringLiteral("übermorgen, morgens")).isEmpty());
         m_capture->setText(QStringLiteral("Call Sam tomorrow\n- parking\n- deposit\nKeep it in #cabin."));
         QTRY_VERIFY(named(QStringLiteral("offers"))->isVisible());
         QQuickItem *remind = named(QStringLiteral("offer-remind"));

@@ -239,8 +239,12 @@ Something in the desktop has to draw the dot:
   draw none.
 - **A title bar** can draw it, except in apps with their own top bar, such as
   most web browsers.
-- **With no dot,** the notes are on the board under the window's name and, with
-  Kadunce, on its card in Spread.
+- **Gooseberry** draws its own dot when nothing else does, as on plain Plasma. It
+  stands over the window in front, where the top note goes. It leaves as soon as
+  another part of the desktop asks which windows have notes, as Kadunce does.
+
+Gooseberry's own dot covers a little of the window. That's why it's only for
+desktops where nothing else says that a window has notes.
 
 **Why:** you see that a window has notes, and they cover nothing until you ask.
 
@@ -255,8 +259,11 @@ Something in the desktop has to draw the dot:
 When you go back to your work, the typing ends and the notes stay. If their
 window goes behind another, they return with it.
 
+Where Gooseberry draws its own dot, each note also has a corner that folds the
+notes back into it.
+
 **Why:** you can read, select and copy beside them. We tried folding them into a
-dot when you went back to the window, and you couldn't.
+dot by themselves when you went back to the window, and you couldn't.
 
 **We decided against** a full-screen layer to catch every tap, which would take
 taps from the window.

@@ -246,9 +246,12 @@ draws them:
   A title bar can draw one too, but Shuffle's doesn't.
 - **The notes on each card** in Kadunce's Spread.
 
-Without one of these, nothing brings a window's notes up over it. They're still
-on the board under the window's name. Callers store no notes. They draw what
-this interface last reported.
+If nothing on the desktop does this, Gooseberry draws its own dot over the window
+in front. It decides two seconds after it starts, and again whenever a caller
+comes or goes. A program that calls `Windows` and stays on the bus counts as
+showing the notes itself, so Gooseberry's own dot goes for as long as it stays.
+
+Callers store no notes. They draw what this interface last reported.
 
 | | |
 | --- | --- |
@@ -280,7 +283,7 @@ tucked away. It's a dictionary of strings to variants:
 | Method | What it does |
 | --- | --- |
 | `ProtocolVersion() → u` | Returns the version, `1` |
-| `Windows() → av` | Returns every entry, in no set order |
+| `Windows() → av` | Returns every entry, in no set order. Calling it tells Gooseberry that you show the notes yourself, until you leave the bus |
 | `Toggle(s windowId, s caption, s app) → b` | Shows the window's notes over it, or puts them away if they're up. Returns whether they're up now. False if no window with notes matches |
 | `Show(s windowId, s caption, s app) → b` | Shows the window's notes, and changes nothing if they're up. False if no window with notes matches |
 | `Hide()` | Puts away every window's notes |
@@ -288,7 +291,7 @@ tucked away. It's a dictionary of strings to variants:
 | `NewOn(s windowId, s caption, s app) → b` | Opens the quick note on a new note stuck to that window. False if no open window matches or notes can't be written |
 | `StickTo(s noteId, s windowId, s caption, s app) → b` | Sticks the note to that window. Its folder doesn't change. False if the note or window isn't found, or the note can't be changed |
 | `Pause(b paused)` | While paused, notes that are up aren't drawn, and typing on them ends and is saved. They return when the pause ends. Kadunce pauses while Spread is open and while a window is carried |
-| `DrawFolded(b drawn)` | Says that the caller draws folded notes itself. It has no visible effect in this version, because notes don't fold. It ends with false, or when the caller leaves the bus |
+| `DrawFolded(b drawn)` | Says that the caller draws folded notes itself. Gooseberry's own dot isn't drawn meanwhile. It ends with false, or when the caller leaves the bus |
 
 | Signal | When |
 | --- | --- |
