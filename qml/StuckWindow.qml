@@ -60,6 +60,9 @@ Window {
                 rects.push(Qt.rect(item.x, item.y, item.width, item.height + 3));
                 // Its corner, which reaches past the paper.
                 rects.push(item.gripRect);
+                if (item.foldRect.width > 0) {
+                    rects.push(item.foldRect);
+                }
             }
         }
         root.stuck.setPressable(rects);
@@ -273,6 +276,43 @@ Window {
                     onClicked: root.shell.openStuckAsCard(note.modelData.id)
                 }
             }
+            // Beside it, where nothing else on the desktop puts the notes
+            // away: they fold back into the dot.
+            Rectangle {
+                id: foldCorner
+
+                objectName: "stuckFold-" + note.modelData.id
+                visible: root.stuck.ownDot === true && (note.pointed || note.writing) && !note.resizing
+                onVisibleChanged: pressableLater.restart()
+                z: 3
+                anchors.right: parent.right
+                // Its target ends where the pop-out corner's begins, and it
+                // stands across the paper's edge, clear of the words.
+                anchors.rightMargin: 50
+                y: Math.max(-14, -note.y)
+                width: 28
+                height: 28
+                radius: 14
+                color: foldPress.pressed ? "#3A3A3A" : "#1A1A1A"
+                Accessible.role: Accessible.Button
+                Accessible.name: i18np("Put the note away", "Put the %1 notes away", root.notes.length)
+                Accessible.onPressAction: root.stuck.fold()
+                Kirigami.Icon {
+                    anchors.centerIn: parent
+                    width: 16
+                    height: 16
+                    source: Qt.resolvedUrl("icons/suite/shuffle-minimize.svg")
+                    color: "#FFFFFF"
+                    isMask: true
+                }
+                MouseArea {
+                    id: foldPress
+                    anchors.centerIn: parent
+                    width: 44
+                    height: 44
+                    onClicked: root.stuck.fold()
+                }
+            }
             readonly property real wordsHeight: boxes ? boxList.implicitHeight : body.implicitHeight
             // Resized by its corner, a note keeps that size; otherwise it is
             // as wide as every note and as tall as its words.
@@ -294,6 +334,8 @@ Window {
             // A note on the right of its window is resized by its left
             // corner, toward the middle, where there is room to grow.
             readonly property bool gripLeft: x + width / 2 > root.width / 2
+            readonly property rect foldRect: foldCorner.visible ? Qt.rect(x + foldCorner.x, y + foldCorner.y, foldCorner.width, foldCorner.height)
+                                                                : Qt.rect(0, 0, 0, 0)
             readonly property rect gripRect: Qt.rect(x + grip.x, y + grip.y, grip.width, grip.height)
             // Once the place comes back kept, or the window changes size, the
             // note stands where its kept place says, in proportion again.

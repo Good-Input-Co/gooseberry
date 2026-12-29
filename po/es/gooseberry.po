@@ -159,6 +159,10 @@ msgid "Tap or click New note to write one."
 msgstr "Toca o haz clic en Nueva nota para escribir una."
 
 #: qml/BoardView.qml
+msgid "That day is over, so nothing changed"
+msgstr "Ese día ya pasó, así que no cambió nada"
+
+#: qml/BoardView.qml
 msgid "Trash"
 msgstr "Papelera"
 
@@ -436,6 +440,16 @@ msgstr "Quitar del panel"
 msgid "Write it down…"
 msgstr "Escríbelo…"
 
+#: qml/QuickNote.qml
+msgctxt "as written in a note, to be reminded the next day; lower case"
+msgid "tomorrow"
+msgstr "mañana"
+
+#: qml/QuickNote.qml
+msgctxt "as written in a note, to be reminded this evening; lower case"
+msgid "tonight"
+msgstr "esta noche"
+
 #: qml/StuckWindow.qml
 msgctxt "more than nine notes"
 msgid "9+"
@@ -444,6 +458,12 @@ msgstr "9+"
 #: qml/StuckWindow.qml
 msgid "Copied"
 msgstr "Copiado"
+
+#: qml/StuckWindow.qml
+msgid "Put the note away"
+msgid_plural "Put the %1 notes away"
+msgstr[0] "Guardar la nota"
+msgstr[1] "Guardar las %1 notas"
 
 #: qml/StuckWindow.qml
 msgid "Resize"
@@ -658,8 +678,8 @@ msgstr "Escribe aquí lo que quieras. Se guarda mientras escribes, sin nada que 
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note"
-msgid "To stick a note to a window, like a sticky on a page, tap the pin below. The dot on that window's title bar brings it back."
-msgstr "Para pegar una nota a una ventana, como un papelito en una página, toca la chincheta de abajo. El punto de la barra de título de esa ventana la trae de vuelta."
+msgid "To stick a note to a window, like a sticky on a page, tap the pin under it and choose the window. With Shuffle, a dot in the panel brings it back while you use that window."
+msgstr "Para pegar una nota a una ventana, como una nota adhesiva en una página, toca la chincheta que hay debajo y elige la ventana. Con Shuffle, un punto en el panel la recupera mientras usas esa ventana."
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note; keep the # and the word after it as one word, which becomes a folder's name, and use the word for the next day that the note listens for"

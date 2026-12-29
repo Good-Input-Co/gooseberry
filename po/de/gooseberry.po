@@ -159,6 +159,10 @@ msgid "Tap or click New note to write one."
 msgstr "Tippen oder klicken Sie auf „Neue Notiz“, um eine zu schreiben."
 
 #: qml/BoardView.qml
+msgid "That day is over, so nothing changed"
+msgstr "Dieser Tag ist vorbei, es wurde nichts geändert"
+
+#: qml/BoardView.qml
 msgid "Trash"
 msgstr "Papierkorb"
 
@@ -436,6 +440,16 @@ msgstr "Von der Leiste lösen"
 msgid "Write it down…"
 msgstr "Schreiben Sie es auf…"
 
+#: qml/QuickNote.qml
+msgctxt "as written in a note, to be reminded the next day; lower case"
+msgid "tomorrow"
+msgstr "morgen"
+
+#: qml/QuickNote.qml
+msgctxt "as written in a note, to be reminded this evening; lower case"
+msgid "tonight"
+msgstr "heute abend"
+
 #: qml/StuckWindow.qml
 msgctxt "more than nine notes"
 msgid "9+"
@@ -444,6 +458,12 @@ msgstr "9+"
 #: qml/StuckWindow.qml
 msgid "Copied"
 msgstr "Kopiert"
+
+#: qml/StuckWindow.qml
+msgid "Put the note away"
+msgid_plural "Put the %1 notes away"
+msgstr[0] "Die Notiz weglegen"
+msgstr[1] "Die %1 Notizen weglegen"
 
 #: qml/StuckWindow.qml
 msgid "Resize"
@@ -658,8 +678,8 @@ msgstr "Schreiben Sie hier, was Sie möchten. Es wird beim Tippen gespeichert, S
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note"
-msgid "To stick a note to a window, like a sticky on a page, tap the pin below. The dot on that window's title bar brings it back."
-msgstr "Um eine Notiz an ein Fenster zu heften, wie einen Klebezettel auf eine Seite, tippen Sie unten auf die Nadel. Der Punkt in der Titelleiste dieses Fensters holt sie zurück."
+msgid "To stick a note to a window, like a sticky on a page, tap the pin under it and choose the window. With Shuffle, a dot in the panel brings it back while you use that window."
+msgstr "Um eine Notiz an ein Fenster zu heften, wie einen Haftzettel auf eine Seite, tippen Sie auf die Nadel darunter und wählen Sie das Fenster. Mit Shuffle holt ein Punkt in der Leiste sie zurück, solange Sie dieses Fenster benutzen."
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note; keep the # and the word after it as one word, which becomes a folder's name, and use the word for the next day that the note listens for"

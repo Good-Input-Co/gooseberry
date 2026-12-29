@@ -159,6 +159,10 @@ msgid "Tap or click New note to write one."
 msgstr "Touchez ou cliquez sur Nouvelle note pour en écrire une."
 
 #: qml/BoardView.qml
+msgid "That day is over, so nothing changed"
+msgstr "Ce jour est passé, rien n'a changé"
+
+#: qml/BoardView.qml
 msgid "Trash"
 msgstr "Corbeille"
 
@@ -436,6 +440,16 @@ msgstr "Détacher du panneau"
 msgid "Write it down…"
 msgstr "Notez-le…"
 
+#: qml/QuickNote.qml
+msgctxt "as written in a note, to be reminded the next day; lower case"
+msgid "tomorrow"
+msgstr "demain"
+
+#: qml/QuickNote.qml
+msgctxt "as written in a note, to be reminded this evening; lower case"
+msgid "tonight"
+msgstr "ce soir"
+
 #: qml/StuckWindow.qml
 msgctxt "more than nine notes"
 msgid "9+"
@@ -444,6 +458,12 @@ msgstr "9+"
 #: qml/StuckWindow.qml
 msgid "Copied"
 msgstr "Copié"
+
+#: qml/StuckWindow.qml
+msgid "Put the note away"
+msgid_plural "Put the %1 notes away"
+msgstr[0] "Ranger la note"
+msgstr[1] "Ranger les %1 notes"
 
 #: qml/StuckWindow.qml
 msgid "Resize"
@@ -658,8 +678,8 @@ msgstr "Écrivez ce que vous voulez ici. C'est enregistré au fil de la frappe, 
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note"
-msgid "To stick a note to a window, like a sticky on a page, tap the pin below. The dot on that window's title bar brings it back."
-msgstr "Pour coller une note à une fenêtre, comme un papillon sur une page, touchez l'épingle ci-dessous. Le point dans la barre de titre de cette fenêtre la ramène."
+msgid "To stick a note to a window, like a sticky on a page, tap the pin under it and choose the window. With Shuffle, a dot in the panel brings it back while you use that window."
+msgstr "Pour coller une note à une fenêtre, comme un pense-bête sur une page, touchez l'épingle en dessous et choisissez la fenêtre. Avec Shuffle, un point dans le panneau la ramène pendant que vous utilisez cette fenêtre."
 
 #: src/core/Welcome.cpp
 msgctxt "@info welcome note; keep the # and the word after it as one word, which becomes a folder's name, and use the word for the next day that the note listens for"
