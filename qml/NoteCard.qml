@@ -153,7 +153,7 @@ Rectangle {
                 text: card.checklistHeading
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
-                font.pixelSize: 16
+                font.pixelSize: Letters.size(16)
                 font.weight: Font.Medium
                 color: card.tucked ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.textColor
             }
@@ -165,7 +165,7 @@ Rectangle {
                 text: card.title
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
-                font.pixelSize: 16
+                font.pixelSize: Letters.size(16)
                 font.weight: Font.Medium
                 color: card.tucked ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.textColor
             }
@@ -180,7 +180,7 @@ Rectangle {
                 }).join(" · ")
                 textFormat: Text.StyledText
                 elide: Text.ElideRight
-                font.pixelSize: 12
+                font.pixelSize: Letters.size(12)
                 color: card.quietText
             }
 
@@ -191,7 +191,7 @@ Rectangle {
                 text: card.words
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
-                font.pixelSize: 13
+                font.pixelSize: Letters.size(13)
                 color: Qt.alpha(Kirigami.Theme.textColor, 0.66)
             }
 
@@ -202,7 +202,7 @@ Rectangle {
                 text: card.detail
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
-                font.pixelSize: 12
+                font.pixelSize: Letters.size(12)
                 color: card.quietText
             }
         }
@@ -211,8 +211,8 @@ Rectangle {
         ColumnLayout {
             objectName: "rowEnd"
             visible: card.wide
-            Layout.preferredWidth: 220
-            Layout.maximumWidth: 220
+            Layout.preferredWidth: Letters.room(220)
+            Layout.maximumWidth: Letters.room(220)
             spacing: 2
             QQC2.Label {
                 Layout.fillWidth: true
@@ -221,7 +221,7 @@ Rectangle {
                 text: card.detail
                 textFormat: Text.PlainText
                 elide: Text.ElideLeft
-                font.pixelSize: 12
+                font.pixelSize: Letters.size(12)
                 color: card.quietText
             }
             QQC2.Label {
@@ -231,7 +231,7 @@ Rectangle {
                 visible: text.length > 0
                 text: card.when
                 textFormat: Text.PlainText
-                font.pixelSize: 12
+                font.pixelSize: Letters.size(12)
                 color: card.quietText
             }
         }

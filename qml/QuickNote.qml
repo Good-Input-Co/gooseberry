@@ -442,7 +442,7 @@ Item {
                 textFormat: Text.PlainText
                 text: menuRow.text
                 elide: Text.ElideRight
-                font.pixelSize: 14
+                font.pixelSize: Letters.size(14)
                 font.weight: Font.Medium
                 color: menuRow.quietRow ? Qt.alpha(Kirigami.Theme.textColor, 0.68) : Kirigami.Theme.textColor
             }
@@ -478,7 +478,7 @@ Item {
         property real reachesTo: 0
         default property alias rows: sheetRows.data
         z: 2
-        width: 280
+        width: Letters.room(280)
         height: sheetRows.implicitHeight + 12
         y: Math.max(12, reachesTo - height)
         radius: 12
@@ -646,7 +646,7 @@ Item {
                         color: quick.ink
                         wrapMode: TextEdit.Wrap
                         textFormat: TextEdit.PlainText
-                        font.pixelSize: 20
+                        font.pixelSize: Letters.size(20)
                         font.weight: Font.Medium
                         // Beside the colour's dot, its first line on the dot's
                         // middle.
@@ -882,7 +882,7 @@ Item {
                         visible: parent.trouble
                         Layout.fillWidth: true
                         elide: Text.ElideRight
-                        font.pixelSize: 13
+                        font.pixelSize: Letters.size(13)
                         font.weight: Font.DemiBold
                         color: Kirigami.Theme.negativeTextColor
                         textFormat: Text.PlainText
@@ -977,7 +977,7 @@ Item {
         z: 2
         // Where its lower edge stands, just above More.
         property real reachesTo: 0
-        width: 240
+        width: Letters.room(240)
         height: moreRows.implicitHeight + 12
         y: Math.max(12, reachesTo - height)
         radius: 12
@@ -1068,7 +1068,7 @@ Item {
         id: folderSheet
         objectName: "folderChoices"
         visible: quick.choosingFolder
-        width: 300
+        width: Letters.room(300)
         color: quick.surface
 
         SheetChoices {
@@ -1093,7 +1093,7 @@ Item {
             placeholderText: i18n("New folder")
             placeholderTextColor: Qt.alpha(Kirigami.Theme.textColor, 0.68)
             Accessible.name: i18n("New folder")
-            font.pixelSize: 14
+            font.pixelSize: Letters.size(14)
             font.weight: Font.Medium
             leftPadding: 40
             rightPadding: 12
@@ -1131,7 +1131,7 @@ Item {
             Layout.bottomMargin: 6
             wrapMode: Text.Wrap
             color: Kirigami.Theme.negativeTextColor
-            font.pixelSize: 13
+            font.pixelSize: Letters.size(13)
             font.weight: Font.DemiBold
         }
     }
@@ -1142,7 +1142,7 @@ Item {
         id: windowSheet
         objectName: "windowChoices"
         visible: quick.choosingWindow
-        width: 320
+        width: Letters.room(320)
         color: quick.surface
 
         SheetChoices {
@@ -1225,7 +1225,7 @@ Item {
         z: 2
         x: 8
         y: 62
-        width: 340
+        width: Letters.room(340)
         height: colourRows.implicitHeight + 16
         radius: 12
         color: quick.surface
@@ -1245,7 +1245,7 @@ Item {
                     Layout.fillWidth: true
                     textFormat: Text.PlainText
                     text: quick.editingColours ? i18n("Drag to reorder, × to remove") : i18n("Colours")
-                    font.pixelSize: 13
+                    font.pixelSize: Letters.size(13)
                     color: Qt.alpha(Kirigami.Theme.textColor, 0.6)
                     elide: Text.ElideRight
                 }
@@ -1280,7 +1280,7 @@ Item {
                         text: editColours.text
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
-                        font.pixelSize: 14
+                        font.pixelSize: Letters.size(14)
                         font.weight: Font.DemiBold
                     }
                 }
@@ -1354,7 +1354,7 @@ Item {
                                         anchors.centerIn: parent
                                         textFormat: Text.PlainText
                                         text: "×" // not translated: a cross
-                                        font.pixelSize: 12
+                                        font.pixelSize: Letters.size(12)
                                         font.weight: Font.Bold
                                         color: quick.surface
                                     }
@@ -1476,7 +1476,7 @@ Item {
                 Accessible.name: i18n("Colour as hex")
                 inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhPreferUppercase
                 maximumLength: 7
-                font.pixelSize: 14
+                font.pixelSize: Letters.size(14)
                 font.weight: Font.Medium
                 leftPadding: 40
                 rightPadding: 12

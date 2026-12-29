@@ -81,13 +81,13 @@ QQC2.AbstractButton {
                 id: label
                 textFormat: Text.PlainText
                 text: pill.text
-                font.pixelSize: pill.tall ? 15 : pill.compact ? 13 : 14
+                font.pixelSize: Letters.size(pill.tall ? 15 : pill.compact ? 13 : 14)
                 font.weight: pill.primary || pill.accent ? Font.Bold : Font.DemiBold
                 color: pill.accent ? Kirigami.Theme.highlightedTextColor
                      : pill.filled ? Kirigami.Theme.backgroundColor
                      : pill.quiet ? Qt.alpha(Kirigami.Theme.textColor, 0.68) : Kirigami.Theme.textColor
                 elide: Text.ElideMiddle
-                Layout.maximumWidth: 420
+                Layout.maximumWidth: Letters.room(420)
             }
         }
     }
