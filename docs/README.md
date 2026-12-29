@@ -2,21 +2,47 @@
 
 Paths are from the repository root.
 
+**Using it**
+
 | Path | What it is for |
 | --- | --- |
-| `README.md` | What Gooseberry is, in plain words |
-| `AGENTS.md` | Startup, the holds, and how to write here |
-| `CLAUDE.md` | How Claude Code reports to the maintainer |
-| `docs/TRADEMARKS.md` | What the licence does not cover: the names and marks |
+| `README.md` | What Gooseberry is, and how to install it |
+| `docs/INPUT.md` | Every tap and key, and what each one does |
+| `docs/LIMITATIONS.md` | What Gooseberry doesn't do yet, and what it won't do |
+
+**Understanding it**
+
+| Path | What it is for |
+| --- | --- |
 | `docs/CONCEPT.md` | Who Gooseberry is for, what it does, its rules, and what it relies on |
-| `docs/DESKTOP.md` | What Kadunce's cards and Tettegouche's Search add, what Gooseberry reads from them, and what it would need |
-| `docs/mockup/` | The approved mock-up: four screens as design source, and how far each still applies |
-| `docs/DECISIONS.md` | Each settled decision and what it turned down |
-| `docs/FORMAT.md` | The note format: where the folder is, what is in it, each note's header, and its version |
-| `docs/TESTING.md` | What the automated checks prove, and the checks to run by hand after installing |
-| `docs/LIMITATIONS.md` | What Gooseberry does not do yet, and what it will not do |
-| `docs/INPUT.md` | Every input, opening with its controls map |
-| `tests/verify-public.py` | Keeps public text fit to publish; the same script as the other components |
-| `tests/verify.sh` | Runs every check: public text, translatable on-screen words, the build and the tests |
-| `install.sh` | Builds, checks and installs Gooseberry for every account on the computer |
-| `uninstall.sh` | Removes what `install.sh` installed; notes stay |
+| `docs/DECISIONS.md` | Why it works the way it does, and what we tried or turned down |
+
+**Building on it**
+
+| Path | What it is for |
+| --- | --- |
+| `docs/FORMAT.md` | The notes folder and each note's file, for programs that read them |
+| `docs/DESKTOP.md` | The D-Bus calls, and how Gooseberry works with Kadunce, Tettegouche, Shuffle and Split Rock |
+
+**Working on it**
+
+| Path | What it is for |
+| --- | --- |
+| `AGENTS.md` | The rules for contributors |
+| `CLAUDE.md` | How Claude Code reports to the product owner |
+| `docs/TESTING.md` | What the tests cover, and what to check by hand after installing |
+| `topbar/README.md` | The window bar shared with other Good Input apps. Its files are sealed by checksum, so don't edit them here |
+| `install.sh` | Builds, tests and installs Gooseberry for every account on the computer |
+| `uninstall.sh` | Removes what `install.sh` installed. Notes and the color list stay |
+| `tests/verify.sh` | Runs every check: the four scripts below, the build and the tests |
+| `tests/verify-public.py` | Checks that public text is fit to publish and the controls table matches its sections. The other Good Input repositories use the same script |
+| `tests/verify-plain-text.py` | Checks that on-screen text can't be read as formatting, and that headings have a name for screen readers |
+| `tests/verify-mouse.py` | Checks that no mouse wheel or drag is handled for a mouse alone, because Wayland often reports one as a touchpad |
+| `tools/messages.py` | Checks that every on-screen word can be translated |
+
+**Legal**
+
+| Path | What it is for |
+| --- | --- |
+| `LICENSE` | GPL-2.0-or-later |
+| `docs/TRADEMARKS.md` | What the license doesn't cover: the names and marks |
