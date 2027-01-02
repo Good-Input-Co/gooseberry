@@ -56,7 +56,7 @@ appears under the note, and one tap takes it:
 | You write | It offers |
 | --- | --- |
 | A day, such as "tomorrow" | A reminder at 9 that morning |
-| "tonight" | A reminder at 6 that evening |
+| "tonight" | A reminder at 6 that evening. From 6 on, the next full hour that's at least an hour away, up to 11 PM. After 10 PM, nothing |
 | Lines that start with `- ` | A checklist |
 | A `#word` | To keep the note in that folder, made if it's new |
 
