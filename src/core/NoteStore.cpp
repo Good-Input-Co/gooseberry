@@ -5,6 +5,7 @@
 #include "Trash.h"
 #include <KLocalizedString>
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -78,6 +79,11 @@ NoteStore::NoteStore(const QString &folder, QObject *parent)
     m_settle.setTimerType(Qt::PreciseTimer);
     m_settle.setInterval(SettleMs);
     connect(&m_settle, &QTimer::timeout, this, &NoteStore::rescan);
+    m_retry.setInterval(RetryMs);
+    connect(&m_retry, &QTimer::timeout, this, &NoteStore::writeHeld);
+    if (auto *app = QCoreApplication::instance()) {
+        connect(app, &QCoreApplication::aboutToQuit, this, &NoteStore::writeHeld);
+    }
 }
 
 QString NoteStore::defaultFolder()
@@ -380,6 +386,12 @@ bool NoteStore::moveNote(const QString &id, const QString &folder)
         m_lastError = i18n("This note was kept by a newer %1, so it is not changed here.", productName());
         return false;
     }
+    if (m_unwritten.contains(id) && !QFileInfo::exists(pathFor(id))) {
+        // Not on disk yet: there is no file to move, and it is written there.
+        found->folder = folder;
+        Q_EMIT noteChanged(id);
+        return true;
+    }
     const QString before = found->folder;
     // One step on disk: the file is in one folder or the other, never both.
     m_watcher.removePath(pathFor(id));
@@ -552,6 +564,7 @@ bool NoteStore::write(const Note &note)
     }
     m_seen.insert(note.id, seen(path));
     m_held.remove(note.id);
+    m_unwritten.remove(note.id);
     if (!m_watcher.files().contains(path)) {
         m_watcher.addPath(path);
     }
@@ -633,7 +646,7 @@ QString NoteStore::keepCopy(Note other)
     return other.id;
 }
 
-QString NoteStore::create(Note note)
+Note NoteStore::made(Note note) const
 {
     const QDateTime now = nowToTheSecond();
     if (!note.created.isValid()) {
@@ -646,12 +659,54 @@ QString NoteStore::create(Note note)
         note.folder.clear();
     }
     note.id = newId(note.created);
+    return note;
+}
+
+QString NoteStore::create(Note note)
+{
+    note = made(note);
     if (!write(note)) {
         return {};
     }
     m_notes.insert(note.id, note);
     Q_EMIT noteAdded(note.id);
     return note.id;
+}
+
+QString NoteStore::hold(Note note)
+{
+    const bool added = note.id.isEmpty();
+    if (added) {
+        note = made(note);
+    } else {
+        note.changed = nowToTheSecond();
+        note.folder = folderOf(note.id);
+    }
+    m_unwritten.insert(note.id, m_lastError);
+    m_notes.insert(note.id, note);
+    if (!m_retry.isActive()) {
+        m_retry.start();
+    }
+    if (added) {
+        Q_EMIT noteAdded(note.id);
+    } else {
+        Q_EMIT noteChanged(note.id);
+    }
+    return note.id;
+}
+
+void NoteStore::writeHeld()
+{
+    const auto ids = m_unwritten.keys();
+    for (const QString &id : ids) {
+        // Saving one can have another written by whoever hears of it.
+        if (m_unwritten.contains(id)) {
+            save(m_notes.value(id), Touch::Kept);
+        }
+    }
+    if (m_unwritten.isEmpty()) {
+        m_retry.stop();
+    }
 }
 
 bool NoteStore::save(Note note, Touch touch)
@@ -729,6 +784,10 @@ std::optional<QString> NoteStore::trash(const QString &id)
     if (refuseWhenReadOnly()) {
         return std::nullopt;
     }
+    // The trash must hold the note's latest words, so they are written first.
+    if (m_unwritten.contains(id) && !note(id)->text.trimmed().isEmpty() && !write(*note(id))) {
+        return std::nullopt;
+    }
     const QString path = pathFor(id);
     const QString folder = folderOf(id);
     QString pathInTrash;
@@ -747,6 +806,7 @@ std::optional<QString> NoteStore::trash(const QString &id)
     m_watcher.removePath(path);
     m_seen.remove(id);
     m_held.remove(id);
+    m_unwritten.remove(id);
     m_trashedFrom.insert(id, folder);
     if (m_notes.remove(id) > 0) {
         Q_EMIT noteRemoved(id);
@@ -809,6 +869,12 @@ void NoteStore::rescan()
             }
             present.insert(id);
             watched.append(info.absoluteFilePath());
+            if (m_unwritten.contains(id)) {
+                // The file is older than the words held here. A change made
+                // to it is kept beside them when they are written.
+                m_notes[id].folder = folder;
+                continue;
+            }
             const Seen now = seen(info.absoluteFilePath());
             const auto known = m_seen.constFind(id);
             const auto existing = m_notes.constFind(id);
@@ -859,7 +925,7 @@ void NoteStore::rescan()
     }
 
     for (const QString &id : knownIds) {
-        if (!present.contains(id) && m_notes.contains(id)) {
+        if (!present.contains(id) && m_notes.contains(id) && !m_unwritten.contains(id)) {
             m_notes.remove(id);
             m_seen.remove(id);
             m_held.remove(id);

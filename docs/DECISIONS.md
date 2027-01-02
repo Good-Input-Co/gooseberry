@@ -202,6 +202,19 @@ crash loses only the last moment of typing.
 
 **We decided against** saving only at the end, when a crash could lose it all.
 
+### Words that can't be saved are held until they can be
+
+On a full disk, a note says "Not kept yet" and why. You can still close it. Its
+words are there when it opens again, on the board and in a search, and they're
+saved within seconds of there being room ([FORMAT.md](FORMAT.md) § How notes are
+kept).
+
+**Why:** closing a note is never a choice to lose it, and the disk may have room
+again a minute later.
+
+**We decided against** a note that won't close on a full disk. Notes also close
+when a window goes away or another note opens, where nothing can stay open.
+
 ### A second version of a note is kept beside it
 
 If a sync tool or another program changes a note's words while you type in it,

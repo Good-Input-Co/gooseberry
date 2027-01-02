@@ -103,7 +103,7 @@ Most methods return the open note as a dictionary of strings to variants
 | Key | Type | What it is |
 | --- | --- | --- |
 | `open` | `b` | A note is open |
-| `id` | `s` | The note's id. Empty until it has text and is saved |
+| `id` | `s` | The note's id. Empty until it has text |
 | `kept` | `b` | The note is saved in the folder |
 | `pinned` | `b` | The note is the pinned one |
 | `text` | `s` | The note's text |

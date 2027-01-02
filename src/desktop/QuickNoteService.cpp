@@ -575,7 +575,7 @@ QVariantMap QuickNoteService::state(bool open) const
     return {
         {QStringLiteral("open"), open},
         {QStringLiteral("id"), m_capture->noteId()},
-        {QStringLiteral("kept"), m_capture->kept()},
+        {QStringLiteral("kept"), m_capture->kept() && m_store->whyUnwritten(m_capture->noteId()).isEmpty()},
         {QStringLiteral("pinned"), m_capture->pinned()},
         {QStringLiteral("text"), m_capture->text()},
         {QStringLiteral("colour"), m_capture->colour()},

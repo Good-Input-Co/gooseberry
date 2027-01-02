@@ -20,6 +20,8 @@ What Gooseberry doesn't do yet, and what it won't do.
   any other language get no offer. The Remind button always works.
 - **The translations are unchecked.** German, French, Spanish and Brazilian
   Portuguese are machine-made, and no native speaker has checked them.
+- **Words held on a full disk don't outlast Gooseberry.** If it quits, or the
+  computer restarts, before there is room, words marked "Not kept yet" are lost.
 
 ## Not planned
 

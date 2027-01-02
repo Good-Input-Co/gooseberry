@@ -77,6 +77,14 @@ public:
 
     // Keeps a new note and returns its id, or an empty string with lastError.
     QString create(Note note);
+    // Holds words that create() or save() just failed to write, as on a full
+    // disk: every view shows the note with them, and they are written once
+    // they can be. Returns the note's id, a new one for a new note.
+    QString hold(Note note);
+    // Why a held note could not be written; empty when nothing of it waits.
+    QString whyUnwritten(const QString &id) const { return m_unwritten.value(id); }
+    void setRetryMs(int ms) { m_retry.setInterval(ms); }
+    static constexpr int RetryMs = 5000;
     enum class Touch {
         Changed, // The person changed the note: its changed time is set here.
         Kept, // Gooseberry recorded something about it, as a reminder shown.
@@ -126,6 +134,9 @@ private:
         bool operator==(const Seen &) const = default;
     };
 
+    // Gives a note made here its times, format, folder and id.
+    Note made(Note note) const;
+    void writeHeld();
     bool write(const Note &note);
     bool writeFile(const QString &path, const QByteArray &bytes);
     // Keeps the version on disk as a note of its own when another program
@@ -166,9 +177,12 @@ private:
         qint64 since = 0;
     };
     QHash<QString, Held> m_held;
+    // Notes whose words are only in memory, and why.
+    QHash<QString, QString> m_unwritten;
     QFileSystemWatcher m_watcher;
     QTimer m_rescan;
     QTimer m_settle;
+    QTimer m_retry;
 };
 
 } // namespace Gooseberry

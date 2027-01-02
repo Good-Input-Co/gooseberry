@@ -112,7 +112,7 @@ void Capture::reset(const Note &note, bool editing)
     m_keptText = note.text;
     m_textFromDisk = editing;
     m_editing = editing;
-    setProblem({});
+    setProblem(m_store->whyUnwritten(note.id));
     Q_EMIT noteChanged();
     Q_EMIT textChanged();
     Q_EMIT colourChanged();
@@ -164,6 +164,8 @@ void Capture::startNewIn(const QString &placeKey)
 
 bool Capture::open(const QString &id)
 {
+    // Typing waiting here may be this note's own.
+    flush();
     const auto found = m_store->note(id);
     if (!found) {
         return false;
@@ -181,7 +183,7 @@ void Capture::stopWaiting()
 
 void Capture::flush()
 {
-    if (m_waiting) {
+    if (m_waiting || !m_store->whyUnwritten(m_note.id).isEmpty()) {
         keep();
     }
 }
@@ -223,24 +225,23 @@ void Capture::keep()
             // the first letter.
             return;
         }
-        const QString id = m_store->create(m_note);
+        QString id = m_store->create(m_note);
         if (id.isEmpty()) {
-            setProblem(m_store->lastError());
-            return;
+            id = m_store->hold(m_note);
         }
         m_note = *m_store->note(id);
         m_keptText = m_note.text;
-        setProblem({});
+        setProblem(m_store->whyUnwritten(id));
         Q_EMIT noteChanged();
         return;
     }
     if (!m_store->save(m_note)) {
-        setProblem(m_store->lastError());
-        return;
+        // The card can go before there is room: the store holds the words.
+        m_store->hold(m_note);
     }
     m_note.changed = m_store->note(m_note.id)->changed;
     m_keptText = m_note.text;
-    setProblem({});
+    setProblem(m_store->whyUnwritten(m_note.id));
 }
 
 void Capture::setText(const QString &text)
@@ -251,8 +252,9 @@ void Capture::setText(const QString &text)
     m_note.text = text;
     m_textFromDisk = false;
     Q_EMIT textChanged();
-    if (!kept()) {
-        // The first letter makes the note, at once.
+    if (!kept() || !m_problem.isEmpty()) {
+        // The first letter makes the note, at once. After a problem, the next
+        // change tries again at once.
         keep();
         return;
     }
@@ -394,7 +396,7 @@ void Capture::setFolder(const QString &folder)
         }
         m_note.folder = folder;
         m_note.changed = m_store->note(m_note.id)->changed;
-        setProblem({});
+        setProblem(m_store->whyUnwritten(m_note.id));
     } else {
         m_note.folder = folder;
     }
@@ -602,6 +604,7 @@ void Capture::storeChanged(const QString &id)
     if (reminder) {
         Q_EMIT reminderChanged();
     }
+    setProblem(m_store->whyUnwritten(id));
 }
 
 } // namespace Gooseberry

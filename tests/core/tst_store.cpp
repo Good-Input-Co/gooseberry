@@ -7,6 +7,7 @@
 
 #include <QCoreApplication>
 #include <QDirIterator>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QTest>
 
@@ -961,16 +962,128 @@ private Q_SLOTS:
         capture.startNew({});
         QFile::setPermissions(m_folder, QFile::ReadOwner | QFile::ExeOwner);
         capture.setText(QStringLiteral("cannot be kept"));
-        const bool failed = !capture.kept();
+        const bool failed = !capture.problem().isEmpty();
         QFile::setPermissions(m_folder, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
         if (!failed) {
             QSKIP("Running with permission to write anywhere");
         }
-        QVERIFY(!capture.problem().isEmpty());
         // The text is held, and the next change keeps it.
         capture.setText(QStringLiteral("cannot be kept yet"));
         QVERIFY(capture.kept());
         QVERIFY(capture.problem().isEmpty());
+    }
+
+    // Words that cannot be written, as on a full disk, are there when the
+    // note opens again, and are written once they can be.
+    void unwrittenWordsOutliveTheCard_data()
+    {
+        QTest::addColumn<bool>("fresh");
+        QTest::addColumn<QString>("leave");
+        for (const QByteArray leave : {"finish", "startNew", "open", "tuckAway", "letGo"}) {
+            QTest::newRow(QByteArray("new note, " + leave).constData()) << true << QString::fromLatin1(leave);
+            QTest::newRow(QByteArray("kept note, " + leave).constData()) << false << QString::fromLatin1(leave);
+        }
+    }
+
+    void unwrittenWordsOutliveTheCard()
+    {
+        QFETCH(bool, fresh);
+        QFETCH(QString, leave);
+        Note another;
+        another.text = QStringLiteral("another note");
+        const QString other = m_store->create(another);
+        Capture capture(m_store.get());
+        capture.startNew({});
+        if (!fresh) {
+            capture.setText(QStringLiteral("before"));
+        }
+        const QString words = QStringLiteral("written while the disk was full");
+        QFile::setPermissions(m_folder, QFile::ReadOwner | QFile::ExeOwner);
+        const auto writable = qScopeGuard([this] {
+            QFile::setPermissions(m_folder, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+        });
+        if (QFile probe(m_folder + QStringLiteral("/probe")); probe.open(QIODevice::WriteOnly)) {
+            QSKIP("Running with permission to write anywhere");
+        }
+        capture.setText(words);
+        capture.flush();
+        QVERIFY(!capture.problem().isEmpty());
+        const QString id = capture.noteId();
+        if (leave == QLatin1String("finish")) {
+            capture.finish();
+            capture.startNew({});
+        } else if (leave == QLatin1String("startNew")) {
+            capture.startNew({});
+        } else if (leave == QLatin1String("open")) {
+            QVERIFY(capture.open(other));
+        } else if (leave == QLatin1String("tuckAway")) {
+            capture.tuckAway();
+            capture.startNew({});
+        } else {
+            capture.letGo();
+            capture.startNew({});
+        }
+        QVERIFY(capture.problem().isEmpty());
+
+        // Read again, as when another program changes the folder.
+        m_store->rescan();
+        {
+            Capture again(m_store.get());
+            QVERIFY(again.open(id));
+            QCOMPARE(again.text(), words);
+            QVERIFY(!again.problem().isEmpty());
+            QCOMPARE(m_store->notes().size(), 2);
+
+            // Room again: the words are written with nobody touching the
+            // note, and the card stops saying they are not.
+            QFile::setPermissions(m_folder, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+            m_store->setRetryMs(10);
+            QTRY_VERIFY(readFile(m_store->pathFor(id)).contains(words.toUtf8()));
+            QVERIFY(again.problem().isEmpty());
+        }
+        QCOMPARE(noteFiles(m_folder).size(), 2);
+    }
+
+    void unwrittenNoteIsNeverDeletedOutright()
+    {
+        Capture capture(m_store.get());
+        capture.startNew({});
+        QFile::setPermissions(m_folder, QFile::ReadOwner | QFile::ExeOwner);
+        const auto writable = qScopeGuard([this] {
+            QFile::setPermissions(m_folder, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+        });
+        capture.setText(QStringLiteral("only ever here"));
+        if (capture.problem().isEmpty()) {
+            QSKIP("Running with permission to write anywhere");
+        }
+        const QString id = capture.noteId();
+        // It has no file for the trash to hold, so it stays.
+        capture.remove();
+        QVERIFY(m_store->note(id));
+        QCOMPARE(capture.text(), QStringLiteral("only ever here"));
+        // Emptied by the person, it leaves nothing behind.
+        capture.setText({});
+        capture.finish();
+        QVERIFY(m_store->notes().isEmpty());
+    }
+
+    void unwrittenNoteTakesAFolder()
+    {
+        QVERIFY(m_store->makeFolder(QStringLiteral("Home")));
+        Capture capture(m_store.get());
+        capture.startNew({});
+        QFile::setPermissions(m_folder, QFile::ReadOwner | QFile::ExeOwner);
+        const auto writable = qScopeGuard([this] {
+            QFile::setPermissions(m_folder, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+        });
+        capture.setText(QStringLiteral("for home"));
+        if (capture.problem().isEmpty()) {
+            QSKIP("Running with permission to write anywhere");
+        }
+        capture.setFolder(QStringLiteral("Home"));
+        QCOMPARE(capture.folder(), QStringLiteral("Home"));
+        capture.finish();
+        QVERIFY(readFile(m_folder + QStringLiteral("/Home/") + capture.noteId() + QStringLiteral(".md")).contains("for home"));
     }
 
     // One note is pinned at a time; pinning changes no note's changed time,

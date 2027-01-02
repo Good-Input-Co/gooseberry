@@ -198,6 +198,10 @@ note closed with nothing in it leaves no file.
 
 - **Whole files only.** Gooseberry writes a new file beside the note, then puts
   it in the note's place in one step. A crash never leaves a half-written note.
+- **When a save fails,** as on a full disk, Gooseberry holds the note's words in
+  memory, closed or open, and tries again every five seconds, at the next change
+  and when the note closes. A held note isn't removed until its words are saved,
+  because the trash would have no file with them.
 - **Removed notes go to the trash,** with their drawings, as the freedesktop.org
   trash specification describes: the file goes in `Trash/files` in the person's
   data folder, with a `.trashinfo` record of where it came from. The desktop's
