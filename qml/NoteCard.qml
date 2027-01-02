@@ -67,7 +67,7 @@ Rectangle {
         if (days <= 0) return Qt.locale().toString(at, Qt.locale().timeFormat(Locale.ShortFormat));
         if (days === 1) return i18n("Yesterday");
         if (days < 7) return Qt.locale().toString(at, "dddd");
-        return Qt.locale().toString(at, "d MMM");
+        return Qt.locale().toString(at, i18nc("@label the format of a day, as Qt spells it", "d MMM"));
     }
 
     objectName: "note-" + noteId

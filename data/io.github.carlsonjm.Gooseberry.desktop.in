@@ -2,11 +2,23 @@
 Type=Application
 Name=Gooseberry
 GenericName=Notes
+GenericName[de]=Notizen
+GenericName[es]=Notas
+GenericName[fr]=Notes
+GenericName[pt_BR]=Notas
 Comment=Write a thought down in one tap
+Comment[de]=Einen Gedanken mit einem Tippen aufschreiben
+Comment[es]=Anota una idea con un toque
+Comment[fr]=Noter une idée d'un seul toucher
+Comment[pt_BR]=Anote uma ideia com um toque
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/gooseberry
 Icon=@GOOSEBERRY_APP_ID@
 Categories=Utility;Office;
 Keywords=note;notes;sticky;stickies;memo;jot;
+Keywords[de]=Notiz;Notizen;Notizzettel;Haftnotiz;Merkzettel;note;notes;sticky;stickies;memo;jot;
+Keywords[es]=nota;notas;apuntes;recordatorio;notas adhesivas;note;notes;sticky;stickies;memo;jot;
+Keywords[fr]=note;notes;pense-bête;mémo;carnet;noter;sticky;stickies;memo;jot;
+Keywords[pt_BR]=nota;notas;nota adesiva;lembrete;anotar;anotação;caderno;note;notes;sticky;stickies;memo;jot;
 StartupNotify=true
 SingleMainWindow=true
 X-KDE-Wayland-Interfaces=org_kde_plasma_window_management,org_kde_plasma_virtual_desktop_management
@@ -14,8 +26,16 @@ Actions=Capture;Board;
 
 [Desktop Action Capture]
 Name=New note
+Name[de]=Neue Notiz
+Name[es]=Nueva nota
+Name[fr]=Nouvelle note
+Name[pt_BR]=Nova nota
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/gooseberry --capture
 
 [Desktop Action Board]
 Name=All notes
+Name[de]=Alle Notizen
+Name[es]=Todas las notas
+Name[fr]=Toutes les notes
+Name[pt_BR]=Todas as notas
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/gooseberry --board
