@@ -175,7 +175,8 @@ void StuckNotes::refresh()
     const QSet<QString> before = m_shownKeys;
     m_shownKeys.intersect(open);
     for (const QString &gone : before - m_shownKeys) {
-        qCInfo(DESKTOP) << "stuck notes put away: their window closed, or its notes came off:" << gone;
+        // Log lines never name the window: its title can be a document's.
+        qCInfo(DESKTOP) << "stuck notes put away: their window closed, or its notes came off";
         m_shownDocuments.remove(gone);
     }
     m_foldedKeys.intersect(m_shownKeys);
@@ -417,7 +418,7 @@ void StuckNotes::keysLeft()
     // The notes stay open beside the work: going back to the window, to
     // select, copy or type there, leaves them as they are. They fold or go
     // only when the person asks (Toggle, Hide, the dot).
-    qCInfo(DESKTOP) << "stuck notes gave the keys to the work and stay open on" << m_drawnKey;
+    qCInfo(DESKTOP) << "stuck notes gave the keys to the work and stay open";
 }
 
 void StuckNotes::unfold()
@@ -481,7 +482,7 @@ void StuckNotes::drawOver(const QString &key)
     // Notes left open over a window that goes behind another stay open, and
     // are drawn open again when it comes back to the front.
     if (key != m_drawnKey) {
-        qCInfo(DESKTOP) << "stuck notes drawn over" << (key.isEmpty() ? QStringLiteral("no window") : key);
+        qCInfo(DESKTOP) << "stuck notes drawn over" << (key.isEmpty() ? "no window" : "a window");
     }
     m_drawnKey = key;
 }
@@ -559,7 +560,7 @@ void StuckNotes::followRenamedWindows()
             // Which window a note is on is not a change to its words.
             m_store->save(note, NoteStore::Touch::Kept);
         }
-        qCInfo(DESKTOP) << "stuck notes follow their window from" << before.window << "to" << window.window << ":" << notes.size();
+        qCInfo(DESKTOP) << "stuck notes follow their window to its new title:" << notes.size();
         m_shownDocuments.insert(key, window.window);
     }
 }
@@ -584,7 +585,7 @@ void StuckNotes::setShown(const OpenWindow &window, bool shown)
         m_shownKeys.remove(window.key());
         m_shownDocuments.remove(window.key());
     }
-    qCInfo(DESKTOP) << "stuck notes" << (shown ? "up on" : "put away from") << window.caption;
+    qCInfo(DESKTOP) << "stuck notes" << (shown ? "up on a window" : "put away from a window");
     refresh();
 }
 
