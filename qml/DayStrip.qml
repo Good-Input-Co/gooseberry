@@ -37,7 +37,7 @@ Row {
             readonly property bool chosen: modelData.chosen
             objectName: "day-" + Qt.formatDate(modelData.date, "yyyy-MM-dd")
             width: 64
-            height: 64
+            height: Letters.room(64)
             focusPolicy: Qt.TabFocus
             Keys.onReturnPressed: click()
             Keys.onEnterPressed: click()
@@ -78,7 +78,7 @@ Row {
                         anchors.horizontalCenter: parent.horizontalCenter
                         textFormat: Text.PlainText
                         text: Qt.locale().toString(day.modelData.date, "ddd").toUpperCase()
-                        font.pixelSize: 11
+                        font.pixelSize: Letters.size(11)
                         font.weight: Font.Bold
                         color: day.chosen ? Kirigami.Theme.backgroundColor : Kirigami.Theme.textColor
                     }
@@ -86,7 +86,7 @@ Row {
                         anchors.horizontalCenter: parent.horizontalCenter
                         textFormat: Text.PlainText
                         text: day.modelData.date.getDate()
-                        font.pixelSize: 20
+                        font.pixelSize: Letters.size(20)
                         font.weight: Font.Bold
                         color: day.chosen ? Kirigami.Theme.backgroundColor : Kirigami.Theme.textColor
                     }

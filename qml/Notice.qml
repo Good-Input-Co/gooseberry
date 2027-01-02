@@ -25,7 +25,7 @@ Rectangle {
     Kirigami.Theme.inherit: false
     color: Kirigami.Theme.backgroundColor
     radius: height / 2
-    implicitHeight: 56
+    implicitHeight: Letters.room(56)
     implicitWidth: row.implicitWidth + 2 * 18
 
     Timer {
@@ -45,7 +45,7 @@ Rectangle {
             id: label
             textFormat: Text.PlainText
             Layout.fillWidth: true
-            font.pixelSize: 15
+            font.pixelSize: Letters.size(15)
             font.weight: Font.DemiBold
             color: Kirigami.Theme.textColor
         }

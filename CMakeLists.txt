@@ -45,6 +45,7 @@ target_compile_definitions(gooseberry-core PRIVATE TRANSLATION_DOMAIN="gooseberr
 
 # The screens, in Kirigami, shared by the program and the screen tests.
 qt_add_library(gooseberry-screens STATIC)
+set_source_files_properties(qml/Letters.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_qml_module(gooseberry-screens
     URI io.github.carlsonjm.gooseberry
     VERSION 1.0
@@ -62,6 +63,7 @@ qt_add_qml_module(gooseberry-screens
         qml/InkIcon.qml
         qml/InkCursor.qml
         qml/KeysOnTap.qml
+        qml/Letters.qml
         qml/NoteWindow.qml
         qml/NoteCard.qml
         qml/Notice.qml

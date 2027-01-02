@@ -622,7 +622,7 @@ Window {
                                     textFormat: Text.PlainText
                                     text: "✓" // not translated: a tick
                                     color: note.modelData.colourHex
-                                    font.pixelSize: 12
+                                    font.pixelSize: Letters.size(12)
                                     font.weight: Font.Bold
                                 }
                                 // Taller and wider than drawn, for a finger.
@@ -652,7 +652,7 @@ Window {
                                 opacity: line.checked ? 0.5 : 1
                                 selectionColor: Qt.rgba(0, 0, 0, 0.2)
                                 selectedTextColor: "#1A1A1A"
-                                font.pixelSize: 14
+                                font.pixelSize: Letters.size(14)
                                 font.weight: line.item ? Font.Medium : Font.Bold
                                 font.strikeout: line.checked
                                 wrapMode: TextEdit.Wrap
@@ -709,7 +709,7 @@ Window {
                     color: "#1A1A1A"
                     selectionColor: Qt.rgba(0, 0, 0, 0.2)
                     selectedTextColor: "#1A1A1A"
-                    font.pixelSize: 14
+                    font.pixelSize: Letters.size(14)
                     font.weight: Font.Medium
                     wrapMode: TextEdit.Wrap
                     textFormat: TextEdit.PlainText
@@ -883,7 +883,7 @@ Window {
                             textFormat: Text.PlainText
                             text: parent.modelData.label
                             color: "#FFFFFF"
-                            font.pixelSize: 12
+                            font.pixelSize: Letters.size(12)
                             font.weight: Font.DemiBold
                         }
 
@@ -941,7 +941,7 @@ Window {
                             textFormat: Text.PlainText
                             text: parent.modelData.label
                             color: parent.modelData.name === "learn" ? Qt.rgba(0.1, 0.1, 0.1, 0.7) : "#FFFFFF"
-                            font.pixelSize: 12
+                            font.pixelSize: Letters.size(12)
                             font.weight: Font.DemiBold
                         }
 
@@ -1090,7 +1090,7 @@ Window {
                 textFormat: Text.PlainText
                 text: root.notes.length > 9 ? i18nc("more than nine notes", "9+") : root.notes.length
                 color: dot.light ? "#1A1A1A" : "#FFFFFF"
-                font.pixelSize: 11
+                font.pixelSize: Letters.size(11)
                 font.weight: Font.DemiBold
             }
         }

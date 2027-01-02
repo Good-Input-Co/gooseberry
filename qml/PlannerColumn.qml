@@ -51,7 +51,7 @@ QQC2.ScrollView {
                     Layout.bottomMargin: 4
                     textFormat: Text.PlainText
                     text: column.heading(dayBlock.modelData, dayBlock.index === 0)
-                    font.pixelSize: 13
+                    font.pixelSize: Letters.size(13)
                     font.weight: Font.ExtraBold
                     font.letterSpacing: 0.8
                     color: column.quietText
@@ -69,7 +69,7 @@ QQC2.ScrollView {
                     leftPadding: 16
                     rightPadding: 16
                     wrapMode: Text.Wrap
-                    font.pixelSize: 14
+                    font.pixelSize: Letters.size(14)
                     color: column.quietText
                     textFormat: Text.PlainText
                     text: dayBlock.modelData.today
@@ -120,7 +120,7 @@ QQC2.ScrollView {
                                 textFormat: Text.PlainText
                                 text: row.modelData.done ? i18n("Done")
                                     : Qt.locale().toString(row.modelData.time, column.timeFormat)
-                                font.pixelSize: 13
+                                font.pixelSize: Letters.size(13)
                                 font.weight: row.modelData.next ? Font.ExtraBold : Font.Bold
                                 color: row.modelData.next ? column.mark : column.quietText
                             }
@@ -137,7 +137,7 @@ QQC2.ScrollView {
                                     wrapMode: Text.Wrap
                                     maximumLineCount: 3
                                     elide: Text.ElideRight
-                                    font.pixelSize: 15
+                                    font.pixelSize: Letters.size(15)
                                     font.weight: Font.DemiBold
                                     font.strikeout: row.modelData.done
                                     color: row.modelData.done ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.textColor
@@ -156,7 +156,7 @@ QQC2.ScrollView {
                                         textFormat: Text.PlainText
                                         text: row.modelData.place
                                         elide: Text.ElideRight
-                                        font.pixelSize: 11
+                                        font.pixelSize: Letters.size(11)
                                         font.weight: Font.Bold
                                         color: Kirigami.Theme.textColor
                                         opacity: 0.8
@@ -193,7 +193,7 @@ QQC2.ScrollView {
                                             anchors.centerIn: parent
                                             visible: row.modelData.done
                                             text: "✓"
-                                            font.pixelSize: 16
+                                            font.pixelSize: Letters.size(16)
                                             font.weight: Font.Bold
                                             color: Kirigami.Theme.backgroundColor
                                         }

@@ -67,11 +67,11 @@ QQC2.AbstractButton {
                 visible: button.showText
                 textFormat: Text.PlainText
                 text: button.text
-                font.pixelSize: 13
+                font.pixelSize: Letters.size(13)
                 font.weight: Font.DemiBold
                 color: button.ink
                 elide: Text.ElideMiddle
-                Layout.maximumWidth: 260
+                Layout.maximumWidth: Letters.room(260)
             }
         }
     }
