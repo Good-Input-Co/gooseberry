@@ -273,6 +273,8 @@ Item {
         focusText();
     }
 
+    // Setting this makes the offers again, for the time it is by then.
+    property date offeredAt: new Date()
     // What the words ask for and the note does not have yet, each with its
     // words and what a tap does.
     readonly property var offers: {
@@ -291,8 +293,8 @@ Item {
             found.push({ kind: "learn", label: i18n("Add to dictionary"), quiet: true });
         }
         const day = quick.dayNamed(text, quick.dayWords);
-        if (day && !capture.hasReminder) {
-            const at = quick.dayFor(day);
+        const at = day && !capture.hasReminder ? quick.dayFor(day, new Date(Math.max(Date.now(), quick.offeredAt))) : null;
+        if (at) {
             const label = words && words.reminderLabel ? words.reminderLabel(at, false)
                                                        : Qt.locale().toString(at, Locale.ShortFormat);
             found.push({ kind: "remind", label: i18nc("offer to remind at a time", "Remind %1", label), at: at });
@@ -343,13 +345,19 @@ Item {
         return found;
     }
 
-    // The time a day's word means: this evening at six, else nine in the
-    // morning of the day named, the next one when it is today.
-    function dayFor(word) {
-        const at = new Date();
+    // The time a day's word means, said at "now": this evening at six, else
+    // nine in the morning of the day named, the next one when it is today. From
+    // six on, "tonight" is the next full hour at least an hour away, and null
+    // once that would be tomorrow.
+    function dayFor(word, now) {
+        const at = new Date(now);
         at.setSeconds(0, 0);
         if (word === "tonight") {
-            at.setHours(18, 0);
+            const hour = at.getHours() < 18 ? 18 : at.getHours() + (at.getMinutes() > 0 ? 2 : 1);
+            if (hour > 23) {
+                return null;
+            }
+            at.setHours(hour, 0);
             return at;
         }
         at.setHours(9, 0);
@@ -378,6 +386,11 @@ Item {
             return;
         }
         if (offer.kind === "remind") {
+            // A note left open past the time offered gets a later one to tap.
+            if (offer.at <= new Date()) {
+                offeredAt = new Date();
+                return;
+            }
             capture.setRemindAt(offer.at);
         } else if (offer.kind === "checklist") {
             // The lines' own "- " gives way to the checklist's boxes.

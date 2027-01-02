@@ -1601,6 +1601,22 @@ private Q_SLOTS:
         QCOMPARE(named_(QStringLiteral("- Terça-feira, amanhã")), QStringLiteral("tuesday"));
         QCOMPARE(named_(QStringLiteral("Guten Morgen, übermorgen")), QStringLiteral("tomorrow"));
         QVERIFY(named_(QStringLiteral("übermorgen, morgens")).isEmpty());
+        // "Tonight" is six, and from six on a later hour of the same evening.
+        const auto tonight = [this](int hour, int minute) {
+            QVariant at;
+            QMetaObject::invokeMethod(note(), "dayFor", Q_RETURN_ARG(QVariant, at), Q_ARG(QVariant, QStringLiteral("tonight")),
+                                      Q_ARG(QVariant, QDateTime(QDate(2027, 1, 4), QTime(hour, minute, 30))));
+            return at.toDateTime();
+        };
+        const auto evening = [](int hour) { return QDateTime(QDate(2027, 1, 4), QTime(hour, 0)); };
+        QCOMPARE(tonight(9, 15), evening(18));
+        QCOMPARE(tonight(17, 59), evening(18));
+        QCOMPARE(tonight(18, 0), evening(19));
+        QCOMPARE(tonight(18, 1), evening(20));
+        QCOMPARE(tonight(21, 10), evening(23));
+        QCOMPARE(tonight(22, 0), evening(23));
+        QVERIFY(!tonight(22, 1).isValid());
+        QVERIFY(!tonight(23, 30).isValid());
         m_capture->setText(QStringLiteral("Call Sam tomorrow\n- parking\n- deposit\nKeep it in #cabin."));
         QTRY_VERIFY(named(QStringLiteral("offers"))->isVisible());
         QQuickItem *remind = named(QStringLiteral("offer-remind"));
